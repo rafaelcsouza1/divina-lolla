@@ -535,6 +535,17 @@
       "images": [
         "images/c1e6ea5d-13bf-4416-8d27-0e810d61d391-49731ffc.png"
       ]
+    },
+    {
+      "id": "311fdabf-16a8-45e8-95c4-0653ce30e7cb",
+      "name": "Brinco sol",
+      "description": "",
+      "price": "10",
+      "category": "Brincos 3D",
+      "image": "images/311fdabf-16a8-45e8-95c4-0653ce30e7cb-c25f9174.png",
+      "images": [
+        "images/311fdabf-16a8-45e8-95c4-0653ce30e7cb-c25f9174.png"
+      ]
     }
   ]
 }

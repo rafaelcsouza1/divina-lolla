@@ -546,6 +546,17 @@
       "images": [
         "images/311fdabf-16a8-45e8-95c4-0653ce30e7cb-c25f9174.png"
       ]
+    },
+    {
+      "id": "9b28310a-b893-4517-8e2c-0e2a9010af7a",
+      "name": "Brinco amarelo",
+      "description": "",
+      "price": "10",
+      "category": "Brincos 3D",
+      "image": "images/9b28310a-b893-4517-8e2c-0e2a9010af7a-e7462517.png",
+      "images": [
+        "images/9b28310a-b893-4517-8e2c-0e2a9010af7a-e7462517.png"
+      ]
     }
   ]
 }

@@ -524,6 +524,17 @@
       "images": [
         "images/da59aa0f-5e76-4376-8133-16264a380474-2b72d257.png"
       ]
+    },
+    {
+      "id": "c1e6ea5d-13bf-4416-8d27-0e810d61d391",
+      "name": "Brinco elegante",
+      "description": "",
+      "price": "10",
+      "category": "Brincos 3D",
+      "image": "images/c1e6ea5d-13bf-4416-8d27-0e810d61d391-49731ffc.png",
+      "images": [
+        "images/c1e6ea5d-13bf-4416-8d27-0e810d61d391-49731ffc.png"
+      ]
     }
   ]
 }

@@ -557,6 +557,17 @@
       "images": [
         "images/9b28310a-b893-4517-8e2c-0e2a9010af7a-e7462517.png"
       ]
+    },
+    {
+      "id": "bcf1abbd-3c69-45c0-9abc-e603e928a0e0",
+      "name": "Brinco flor",
+      "description": "",
+      "price": "10",
+      "category": "Brincos 3D",
+      "image": "images/bcf1abbd-3c69-45c0-9abc-e603e928a0e0-d02e3384.png",
+      "images": [
+        "images/bcf1abbd-3c69-45c0-9abc-e603e928a0e0-d02e3384.png"
+      ]
     }
   ]
 }

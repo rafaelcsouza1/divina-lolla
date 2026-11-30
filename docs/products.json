@@ -568,6 +568,17 @@
       "images": [
         "images/bcf1abbd-3c69-45c0-9abc-e603e928a0e0-d02e3384.png"
       ]
+    },
+    {
+      "id": "81c6e113-711c-4ed9-93bc-9e0b52da2455",
+      "name": "Brinco",
+      "description": "",
+      "price": "10",
+      "category": "Brincos 3D",
+      "image": "images/81c6e113-711c-4ed9-93bc-9e0b52da2455-2611c06f.png",
+      "images": [
+        "images/81c6e113-711c-4ed9-93bc-9e0b52da2455-2611c06f.png"
+      ]
     }
   ]
 }

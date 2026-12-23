@@ -18,7 +18,8 @@
     "Conjuntos",
     "Marcador de páginas",
     "Pulseiras de aço inox",
-    "Phone strap"
+    "Phone strap",
+    "Colares"
   ],
   "products": [
     {
@@ -671,136 +672,136 @@
       "price": "10"
     },
     {
-      "id": "2b9408a4-37bb-4886-a2b7-9a25ca6d8a8c",
-      "name": "Phone strap star",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "2b9408a4-37bb-4886-a2b7-9a25ca6d8a8c",
       "image": "images/2b9408a4-37bb-4886-a2b7-9a25ca6d8a8c-47809145.jpg",
       "images": [
         "images/2b9408a4-37bb-4886-a2b7-9a25ca6d8a8c-47809145.jpg"
-      ]
+      ],
+      "name": "Phone strap star",
+      "price": "10"
     },
     {
-      "id": "c9eeb509-ca13-4bd4-8223-c88abfa9b19b",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "c9eeb509-ca13-4bd4-8223-c88abfa9b19b",
       "image": "images/c9eeb509-ca13-4bd4-8223-c88abfa9b19b-78e0c7d2.jpg",
       "images": [
         "images/c9eeb509-ca13-4bd4-8223-c88abfa9b19b-78e0c7d2.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "f970b02a-dcae-4e75-8c2c-481fee9f7e76",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "f970b02a-dcae-4e75-8c2c-481fee9f7e76",
       "image": "images/f970b02a-dcae-4e75-8c2c-481fee9f7e76-a13f99df.jpg",
       "images": [
         "images/f970b02a-dcae-4e75-8c2c-481fee9f7e76-a13f99df.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "ae8099a1-3020-4d09-8066-94f586270299",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "ae8099a1-3020-4d09-8066-94f586270299",
       "image": "images/ae8099a1-3020-4d09-8066-94f586270299-272a1995.jpg",
       "images": [
         "images/ae8099a1-3020-4d09-8066-94f586270299-272a1995.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "b9cd9ec6-3c3d-46ba-b71d-701d48d317b1",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "b9cd9ec6-3c3d-46ba-b71d-701d48d317b1",
       "image": "images/b9cd9ec6-3c3d-46ba-b71d-701d48d317b1-2fceae5a.jpg",
       "images": [
         "images/b9cd9ec6-3c3d-46ba-b71d-701d48d317b1-2fceae5a.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "887c69f7-9584-4060-869a-5d51919400db",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "887c69f7-9584-4060-869a-5d51919400db",
       "image": "images/887c69f7-9584-4060-869a-5d51919400db-379738b8.jpg",
       "images": [
         "images/887c69f7-9584-4060-869a-5d51919400db-379738b8.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "6deab35c-19b2-420d-901f-0d66a02ddcff",
-      "name": "Phone strap smile",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "6deab35c-19b2-420d-901f-0d66a02ddcff",
       "image": "images/6deab35c-19b2-420d-901f-0d66a02ddcff-79610d83.jpg",
       "images": [
         "images/6deab35c-19b2-420d-901f-0d66a02ddcff-79610d83.jpg"
-      ]
+      ],
+      "name": "Phone strap smile",
+      "price": "10"
     },
     {
-      "id": "21ec58b0-2b56-46cb-9267-d9fd4706b14c",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "21ec58b0-2b56-46cb-9267-d9fd4706b14c",
       "image": "images/21ec58b0-2b56-46cb-9267-d9fd4706b14c-44958697.jpg",
       "images": [
         "images/21ec58b0-2b56-46cb-9267-d9fd4706b14c-44958697.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "511f8178-0bc6-427f-b072-26510b1827e1",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "511f8178-0bc6-427f-b072-26510b1827e1",
       "image": "images/511f8178-0bc6-427f-b072-26510b1827e1-1168e916.jpg",
       "images": [
         "images/511f8178-0bc6-427f-b072-26510b1827e1-1168e916.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "7719184d-b9a9-4191-907d-8608dffc8ee5",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "7719184d-b9a9-4191-907d-8608dffc8ee5",
       "image": "images/7719184d-b9a9-4191-907d-8608dffc8ee5-403ba5fd.jpg",
       "images": [
         "images/7719184d-b9a9-4191-907d-8608dffc8ee5-403ba5fd.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "344f48da-8e17-430e-b146-e4df4c2b5138",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "344f48da-8e17-430e-b146-e4df4c2b5138",
       "image": "images/344f48da-8e17-430e-b146-e4df4c2b5138-8ebfa0cd.jpg",
       "images": [
         "images/344f48da-8e17-430e-b146-e4df4c2b5138-8ebfa0cd.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     },
     {
-      "id": "935665bd-7231-46a5-8182-a3512a731344",
-      "name": "Phone strap",
-      "description": "",
-      "price": "10",
       "category": "Phone strap",
+      "description": "",
+      "id": "935665bd-7231-46a5-8182-a3512a731344",
       "image": "images/935665bd-7231-46a5-8182-a3512a731344-d1242f0b.jpg",
       "images": [
         "images/935665bd-7231-46a5-8182-a3512a731344-d1242f0b.jpg"
-      ]
+      ],
+      "name": "Phone strap",
+      "price": "10"
     }
   ]
 }

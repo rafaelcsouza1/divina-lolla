@@ -655,6 +655,17 @@
       "images": [
         "images/47805ac7-0539-4ab2-893d-508fe29e420a-2581d06d.jpg"
       ]
+    },
+    {
+      "id": "a66f835c-ff0c-4fa4-b541-89b573e71dcf",
+      "name": "Chaveiro coraçao",
+      "description": "",
+      "price": "10",
+      "category": "Chaveiros",
+      "image": "images/a66f835c-ff0c-4fa4-b541-89b573e71dcf-adfc6832.jpg",
+      "images": [
+        "images/a66f835c-ff0c-4fa4-b541-89b573e71dcf-adfc6832.jpg"
+      ]
     }
   ]
 }

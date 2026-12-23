@@ -591,6 +591,17 @@
       "images": [
         "images/da579813-dfba-4897-8472-e45794f74b5b-8fdc1034.jpg"
       ]
+    },
+    {
+      "id": "11129f65-76e0-4f98-86a5-6efd23bb60c2",
+      "name": "Chaveiro urso",
+      "description": "",
+      "price": "10",
+      "category": "Chaveiros",
+      "image": "images/11129f65-76e0-4f98-86a5-6efd23bb60c2-04a7ba7b.jpg",
+      "images": [
+        "images/11129f65-76e0-4f98-86a5-6efd23bb60c2-04a7ba7b.jpg"
+      ]
     }
   ]
 }

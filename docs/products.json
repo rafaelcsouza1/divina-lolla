@@ -669,6 +669,17 @@
       ],
       "name": "Chaveiro coraçao",
       "price": "10"
+    },
+    {
+      "id": "2b9408a4-37bb-4886-a2b7-9a25ca6d8a8c",
+      "name": "Phone strap star",
+      "description": "",
+      "price": "10",
+      "category": "Phone strap",
+      "image": "images/2b9408a4-37bb-4886-a2b7-9a25ca6d8a8c-47809145.jpg",
+      "images": [
+        "images/2b9408a4-37bb-4886-a2b7-9a25ca6d8a8c-47809145.jpg"
+      ]
     }
   ]
 }

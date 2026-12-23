@@ -580,6 +580,17 @@
       ],
       "name": "Brinco",
       "price": "10"
+    },
+    {
+      "id": "da579813-dfba-4897-8472-e45794f74b5b",
+      "name": "Gengar",
+      "description": "",
+      "price": "10",
+      "category": "Chaveiros",
+      "image": "images/da579813-dfba-4897-8472-e45794f74b5b-8fdc1034.jpg",
+      "images": [
+        "images/da579813-dfba-4897-8472-e45794f74b5b-8fdc1034.jpg"
+      ]
     }
   ]
 }

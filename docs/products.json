@@ -644,6 +644,17 @@
       "images": [
         "images/25118159-217d-4cb8-b758-fbe5f5e79e50-f6d4fb01.jpg"
       ]
+    },
+    {
+      "id": "47805ac7-0539-4ab2-893d-508fe29e420a",
+      "name": "Chaveiro Lilo Stitch",
+      "description": "",
+      "price": "10",
+      "category": "Chaveiros",
+      "image": "images/47805ac7-0539-4ab2-893d-508fe29e420a-2581d06d.jpg",
+      "images": [
+        "images/47805ac7-0539-4ab2-893d-508fe29e420a-2581d06d.jpg"
+      ]
     }
   ]
 }

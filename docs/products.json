@@ -602,6 +602,15 @@
       "images": [
         "images/11129f65-76e0-4f98-86a5-6efd23bb60c2-04a7ba7b.jpg"
       ]
+    },
+    {
+      "id": "cec5e6e7-b251-41ce-b9a8-d6052cbb4455",
+      "name": "Chaveiro cachorrinho",
+      "description": "",
+      "price": "10",
+      "category": "Chaveiros",
+      "image": "",
+      "images": []
     }
   ]
 }

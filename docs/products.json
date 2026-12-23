@@ -824,6 +824,17 @@
       "images": [
         "images/bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f-3435a2b3.png"
       ]
+    },
+    {
+      "id": "888429e3-f624-4683-b205-4ae396007ee0",
+      "name": "Colar olho de tigre",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/888429e3-f624-4683-b205-4ae396007ee0-7c090fa0.png",
+      "images": [
+        "images/888429e3-f624-4683-b205-4ae396007ee0-7c090fa0.png"
+      ]
     }
   ]
 }

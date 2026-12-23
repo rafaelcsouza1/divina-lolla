@@ -633,6 +633,17 @@
       "images": [
         "images/316cfea0-d79e-4036-a7d8-82c885c64058-d167a8f3.jpg"
       ]
+    },
+    {
+      "id": "25118159-217d-4cb8-b758-fbe5f5e79e50",
+      "name": "Chaveiro gato preto",
+      "description": "",
+      "price": "10",
+      "category": "Chaveiros",
+      "image": "images/25118159-217d-4cb8-b758-fbe5f5e79e50-f6d4fb01.jpg",
+      "images": [
+        "images/25118159-217d-4cb8-b758-fbe5f5e79e50-f6d4fb01.jpg"
+      ]
     }
   ]
 }

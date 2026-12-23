@@ -14,10 +14,10 @@
     "Amuletos",
     "Brincos 3D",
     "Brincos divertidos",
+    "Chaveiros",
     "Conjuntos",
     "Marcador de páginas",
-    "Pulseiras de aço inox",
-    "Chaveiros"
+    "Pulseiras de aço inox"
   ],
   "products": [
     {
@@ -609,8 +609,10 @@
       "description": "",
       "price": "10",
       "category": "Chaveiros",
-      "image": "",
-      "images": []
+      "image": "images/cec5e6e7-b251-41ce-b9a8-d6052cbb4455-39ec9e8c.jpg",
+      "images": [
+        "images/cec5e6e7-b251-41ce-b9a8-d6052cbb4455-39ec9e8c.jpg"
+      ]
     },
     {
       "id": "2df4280b-65d2-4eaa-b217-69d104c59aef",

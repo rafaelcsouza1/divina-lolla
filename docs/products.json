@@ -15,11 +15,11 @@
     "Brincos 3D",
     "Brincos divertidos",
     "Chaveiros",
+    "Colares",
     "Conjuntos",
     "Marcador de páginas",
-    "Pulseiras de aço inox",
     "Phone strap",
-    "Colares"
+    "Pulseiras de aço inox"
   ],
   "products": [
     {
@@ -820,8 +820,10 @@
       "description": "",
       "price": "20",
       "category": "Colares",
-      "image": "",
-      "images": []
+      "image": "images/bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f-3435a2b3.png",
+      "images": [
+        "images/bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f-3435a2b3.png"
+      ]
     }
   ]
 }

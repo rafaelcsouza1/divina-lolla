@@ -735,6 +735,17 @@
       "images": [
         "images/887c69f7-9584-4060-869a-5d51919400db-379738b8.jpg"
       ]
+    },
+    {
+      "id": "6deab35c-19b2-420d-901f-0d66a02ddcff",
+      "name": "Phone strap smile",
+      "description": "",
+      "price": "10",
+      "category": "Phone strap",
+      "image": "images/6deab35c-19b2-420d-901f-0d66a02ddcff-79610d83.jpg",
+      "images": [
+        "images/6deab35c-19b2-420d-901f-0d66a02ddcff-79610d83.jpg"
+      ]
     }
   ]
 }

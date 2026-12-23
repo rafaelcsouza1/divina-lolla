@@ -835,6 +835,17 @@
       "images": [
         "images/888429e3-f624-4683-b205-4ae396007ee0-7c090fa0.png"
       ]
+    },
+    {
+      "id": "2c2ee3af-8691-4287-bafb-c45aff3d4e36",
+      "name": "Colar Lua mistica 3D",
+      "description": "",
+      "price": "19.90",
+      "category": "Colares",
+      "image": "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg",
+      "images": [
+        "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg"
+      ]
     }
   ]
 }

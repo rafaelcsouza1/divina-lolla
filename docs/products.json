@@ -746,6 +746,17 @@
       "images": [
         "images/6deab35c-19b2-420d-901f-0d66a02ddcff-79610d83.jpg"
       ]
+    },
+    {
+      "id": "21ec58b0-2b56-46cb-9267-d9fd4706b14c",
+      "name": "Phone strap",
+      "description": "",
+      "price": "10",
+      "category": "Phone strap",
+      "image": "images/21ec58b0-2b56-46cb-9267-d9fd4706b14c-44958697.jpg",
+      "images": [
+        "images/21ec58b0-2b56-46cb-9267-d9fd4706b14c-44958697.jpg"
+      ]
     }
   ]
 }

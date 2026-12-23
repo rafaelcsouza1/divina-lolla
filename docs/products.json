@@ -813,6 +813,15 @@
       "images": [
         "images/cb905265-e934-4fdc-b2bb-524ee9e724f6-1df36f0e.png"
       ]
+    },
+    {
+      "id": "bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f",
+      "name": "Colar quartzo rosa",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "",
+      "images": []
     }
   ]
 }

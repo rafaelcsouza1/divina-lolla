@@ -622,6 +622,17 @@
       "images": [
         "images/2df4280b-65d2-4eaa-b217-69d104c59aef-a0c15e8c.jpg"
       ]
+    },
+    {
+      "id": "316cfea0-d79e-4036-a7d8-82c885c64058",
+      "name": "Chaveiro psiduck",
+      "description": "",
+      "price": "10",
+      "category": "Chaveiros",
+      "image": "images/316cfea0-d79e-4036-a7d8-82c885c64058-d167a8f3.jpg",
+      "images": [
+        "images/316cfea0-d79e-4036-a7d8-82c885c64058-d167a8f3.jpg"
+      ]
     }
   ]
 }

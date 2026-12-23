@@ -17,7 +17,8 @@
     "Chaveiros",
     "Conjuntos",
     "Marcador de páginas",
-    "Pulseiras de aço inox"
+    "Pulseiras de aço inox",
+    "Phone strap"
   ],
   "products": [
     {
@@ -582,92 +583,92 @@
       "price": "10"
     },
     {
-      "id": "da579813-dfba-4897-8472-e45794f74b5b",
-      "name": "Gengar",
-      "description": "",
-      "price": "10",
       "category": "Chaveiros",
+      "description": "",
+      "id": "da579813-dfba-4897-8472-e45794f74b5b",
       "image": "images/da579813-dfba-4897-8472-e45794f74b5b-8fdc1034.jpg",
       "images": [
         "images/da579813-dfba-4897-8472-e45794f74b5b-8fdc1034.jpg"
-      ]
+      ],
+      "name": "Gengar",
+      "price": "10"
     },
     {
-      "id": "11129f65-76e0-4f98-86a5-6efd23bb60c2",
-      "name": "Chaveiro urso",
-      "description": "",
-      "price": "10",
       "category": "Chaveiros",
+      "description": "",
+      "id": "11129f65-76e0-4f98-86a5-6efd23bb60c2",
       "image": "images/11129f65-76e0-4f98-86a5-6efd23bb60c2-04a7ba7b.jpg",
       "images": [
         "images/11129f65-76e0-4f98-86a5-6efd23bb60c2-04a7ba7b.jpg"
-      ]
+      ],
+      "name": "Chaveiro urso",
+      "price": "10"
     },
     {
-      "id": "cec5e6e7-b251-41ce-b9a8-d6052cbb4455",
-      "name": "Chaveiro cachorrinho",
-      "description": "",
-      "price": "10",
       "category": "Chaveiros",
+      "description": "",
+      "id": "cec5e6e7-b251-41ce-b9a8-d6052cbb4455",
       "image": "images/cec5e6e7-b251-41ce-b9a8-d6052cbb4455-39ec9e8c.jpg",
       "images": [
         "images/cec5e6e7-b251-41ce-b9a8-d6052cbb4455-39ec9e8c.jpg"
-      ]
+      ],
+      "name": "Chaveiro cachorrinho",
+      "price": "10"
     },
     {
-      "id": "2df4280b-65d2-4eaa-b217-69d104c59aef",
-      "name": "Chaveiro raposa",
-      "description": "",
-      "price": "10",
       "category": "Chaveiros",
+      "description": "",
+      "id": "2df4280b-65d2-4eaa-b217-69d104c59aef",
       "image": "images/2df4280b-65d2-4eaa-b217-69d104c59aef-a0c15e8c.jpg",
       "images": [
         "images/2df4280b-65d2-4eaa-b217-69d104c59aef-a0c15e8c.jpg"
-      ]
+      ],
+      "name": "Chaveiro raposa",
+      "price": "10"
     },
     {
-      "id": "316cfea0-d79e-4036-a7d8-82c885c64058",
-      "name": "Chaveiro psiduck",
-      "description": "",
-      "price": "10",
       "category": "Chaveiros",
+      "description": "",
+      "id": "316cfea0-d79e-4036-a7d8-82c885c64058",
       "image": "images/316cfea0-d79e-4036-a7d8-82c885c64058-d167a8f3.jpg",
       "images": [
         "images/316cfea0-d79e-4036-a7d8-82c885c64058-d167a8f3.jpg"
-      ]
+      ],
+      "name": "Chaveiro psiduck",
+      "price": "10"
     },
     {
-      "id": "25118159-217d-4cb8-b758-fbe5f5e79e50",
-      "name": "Chaveiro gato preto",
-      "description": "",
-      "price": "10",
       "category": "Chaveiros",
+      "description": "",
+      "id": "25118159-217d-4cb8-b758-fbe5f5e79e50",
       "image": "images/25118159-217d-4cb8-b758-fbe5f5e79e50-f6d4fb01.jpg",
       "images": [
         "images/25118159-217d-4cb8-b758-fbe5f5e79e50-f6d4fb01.jpg"
-      ]
+      ],
+      "name": "Chaveiro gato preto",
+      "price": "10"
     },
     {
-      "id": "47805ac7-0539-4ab2-893d-508fe29e420a",
-      "name": "Chaveiro Lilo Stitch",
-      "description": "",
-      "price": "10",
       "category": "Chaveiros",
+      "description": "",
+      "id": "47805ac7-0539-4ab2-893d-508fe29e420a",
       "image": "images/47805ac7-0539-4ab2-893d-508fe29e420a-2581d06d.jpg",
       "images": [
         "images/47805ac7-0539-4ab2-893d-508fe29e420a-2581d06d.jpg"
-      ]
+      ],
+      "name": "Chaveiro Lilo Stitch",
+      "price": "10"
     },
     {
-      "id": "a66f835c-ff0c-4fa4-b541-89b573e71dcf",
-      "name": "Chaveiro coraçao",
-      "description": "",
-      "price": "10",
       "category": "Chaveiros",
+      "description": "",
+      "id": "a66f835c-ff0c-4fa4-b541-89b573e71dcf",
       "image": "images/a66f835c-ff0c-4fa4-b541-89b573e71dcf-adfc6832.jpg",
       "images": [
         "images/a66f835c-ff0c-4fa4-b541-89b573e71dcf-adfc6832.jpg"
-      ]
+      ],
+      "name": "Chaveiro coraçao",
+      "price": "10"
     }
   ]
 }

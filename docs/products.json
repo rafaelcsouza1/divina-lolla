@@ -611,6 +611,17 @@
       "category": "Chaveiros",
       "image": "",
       "images": []
+    },
+    {
+      "id": "2df4280b-65d2-4eaa-b217-69d104c59aef",
+      "name": "Chaveiro raposa",
+      "description": "",
+      "price": "10",
+      "category": "Chaveiros",
+      "image": "images/2df4280b-65d2-4eaa-b217-69d104c59aef-a0c15e8c.jpg",
+      "images": [
+        "images/2df4280b-65d2-4eaa-b217-69d104c59aef-a0c15e8c.jpg"
+      ]
     }
   ]
 }

@@ -16,7 +16,8 @@
     "Brincos divertidos",
     "Conjuntos",
     "Marcador de páginas",
-    "Pulseiras de aço inox"
+    "Pulseiras de aço inox",
+    "Chaveiros"
   ],
   "products": [
     {
@@ -460,125 +461,125 @@
       "price": "35"
     },
     {
-      "id": "8dc5927e-7039-4a0f-98ec-0a678c55eaa8",
-      "name": "Conjunto quartzo rosa",
-      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Quartzo rosa natural de 8mm.",
-      "price": "35",
       "category": "Conjuntos",
+      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Quartzo rosa natural de 8mm.",
+      "id": "8dc5927e-7039-4a0f-98ec-0a678c55eaa8",
       "image": "images/8dc5927e-7039-4a0f-98ec-0a678c55eaa8-02e436f6.png",
       "images": [
         "images/8dc5927e-7039-4a0f-98ec-0a678c55eaa8-02e436f6.png"
-      ]
+      ],
+      "name": "Conjunto quartzo rosa",
+      "price": "35"
     },
     {
-      "id": "acdff3e6-1125-4e69-8977-07d9fbce1e9f",
-      "name": "Conjunto Jade verde",
-      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Jade verde de 8mm.",
-      "price": "35",
       "category": "Conjuntos",
+      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Jade verde de 8mm.",
+      "id": "acdff3e6-1125-4e69-8977-07d9fbce1e9f",
       "image": "images/acdff3e6-1125-4e69-8977-07d9fbce1e9f-743df93b.png",
       "images": [
         "images/acdff3e6-1125-4e69-8977-07d9fbce1e9f-743df93b.png"
-      ]
+      ],
+      "name": "Conjunto Jade verde",
+      "price": "35"
     },
     {
-      "id": "3eb40f1e-2219-43b5-8e20-6a9d444ea283",
-      "name": "Conjunto Howlita turquesa",
-      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Howlita turquesade 8mm.",
-      "price": "35",
       "category": "Conjuntos",
+      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Howlita turquesade 8mm.",
+      "id": "3eb40f1e-2219-43b5-8e20-6a9d444ea283",
       "image": "images/3eb40f1e-2219-43b5-8e20-6a9d444ea283-30a6c3c9.png",
       "images": [
         "images/3eb40f1e-2219-43b5-8e20-6a9d444ea283-30a6c3c9.png"
-      ]
+      ],
+      "name": "Conjunto Howlita turquesa",
+      "price": "35"
     },
     {
-      "id": "25b3b207-7736-4544-8425-86d58def55fe",
-      "name": "Conjunto Olho de tigre",
-      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Olho de Tigre de 8mm.",
-      "price": "35",
       "category": "Conjuntos",
+      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Olho de Tigre de 8mm.",
+      "id": "25b3b207-7736-4544-8425-86d58def55fe",
       "image": "images/25b3b207-7736-4544-8425-86d58def55fe-b5939158.png",
       "images": [
         "images/25b3b207-7736-4544-8425-86d58def55fe-b5939158.png"
-      ]
+      ],
+      "name": "Conjunto Olho de tigre",
+      "price": "35"
     },
     {
-      "id": "c8901c7e-dcf5-43f2-9a8d-820853b380ba",
-      "name": "Conjunto Hematita mão de Fátima",
-      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Hematita natural de 8mm.\r\n\r\nPingente aço inoxidável",
-      "price": "35",
       "category": "Conjuntos",
+      "description": "✨ Detalhes do Produto:\r\n\r\n· Pulseira: Fio de elástico de alta durabilidade (super confortável).\r\n· Brinco: Anzol na cor prata, leve e delicado.\r\n· Pedra: Hematita natural de 8mm.\r\n\r\nPingente aço inoxidável",
+      "id": "c8901c7e-dcf5-43f2-9a8d-820853b380ba",
       "image": "images/c8901c7e-dcf5-43f2-9a8d-820853b380ba-7f43029b.png",
       "images": [
         "images/c8901c7e-dcf5-43f2-9a8d-820853b380ba-7f43029b.png"
-      ]
+      ],
+      "name": "Conjunto Hematita mão de Fátima",
+      "price": "35"
     },
     {
-      "id": "da59aa0f-5e76-4376-8133-16264a380474",
-      "name": "Brinco 3D azul",
-      "description": "",
-      "price": "10",
       "category": "Brincos 3D",
+      "description": "",
+      "id": "da59aa0f-5e76-4376-8133-16264a380474",
       "image": "images/da59aa0f-5e76-4376-8133-16264a380474-2b72d257.png",
       "images": [
         "images/da59aa0f-5e76-4376-8133-16264a380474-2b72d257.png"
-      ]
+      ],
+      "name": "Brinco 3D azul",
+      "price": "10"
     },
     {
-      "id": "c1e6ea5d-13bf-4416-8d27-0e810d61d391",
-      "name": "Brinco elegante",
-      "description": "",
-      "price": "10",
       "category": "Brincos 3D",
+      "description": "",
+      "id": "c1e6ea5d-13bf-4416-8d27-0e810d61d391",
       "image": "images/c1e6ea5d-13bf-4416-8d27-0e810d61d391-49731ffc.png",
       "images": [
         "images/c1e6ea5d-13bf-4416-8d27-0e810d61d391-49731ffc.png"
-      ]
+      ],
+      "name": "Brinco elegante",
+      "price": "10"
     },
     {
-      "id": "311fdabf-16a8-45e8-95c4-0653ce30e7cb",
-      "name": "Brinco sol",
-      "description": "",
-      "price": "10",
       "category": "Brincos 3D",
+      "description": "",
+      "id": "311fdabf-16a8-45e8-95c4-0653ce30e7cb",
       "image": "images/311fdabf-16a8-45e8-95c4-0653ce30e7cb-c25f9174.png",
       "images": [
         "images/311fdabf-16a8-45e8-95c4-0653ce30e7cb-c25f9174.png"
-      ]
+      ],
+      "name": "Brinco sol",
+      "price": "10"
     },
     {
-      "id": "9b28310a-b893-4517-8e2c-0e2a9010af7a",
-      "name": "Brinco amarelo",
-      "description": "",
-      "price": "10",
       "category": "Brincos 3D",
+      "description": "",
+      "id": "9b28310a-b893-4517-8e2c-0e2a9010af7a",
       "image": "images/9b28310a-b893-4517-8e2c-0e2a9010af7a-e7462517.png",
       "images": [
         "images/9b28310a-b893-4517-8e2c-0e2a9010af7a-e7462517.png"
-      ]
+      ],
+      "name": "Brinco amarelo",
+      "price": "10"
     },
     {
-      "id": "bcf1abbd-3c69-45c0-9abc-e603e928a0e0",
-      "name": "Brinco flor",
-      "description": "",
-      "price": "10",
       "category": "Brincos 3D",
+      "description": "",
+      "id": "bcf1abbd-3c69-45c0-9abc-e603e928a0e0",
       "image": "images/bcf1abbd-3c69-45c0-9abc-e603e928a0e0-d02e3384.png",
       "images": [
         "images/bcf1abbd-3c69-45c0-9abc-e603e928a0e0-d02e3384.png"
-      ]
+      ],
+      "name": "Brinco flor",
+      "price": "10"
     },
     {
-      "id": "81c6e113-711c-4ed9-93bc-9e0b52da2455",
-      "name": "Brinco",
-      "description": "",
-      "price": "10",
       "category": "Brincos 3D",
+      "description": "",
+      "id": "81c6e113-711c-4ed9-93bc-9e0b52da2455",
       "image": "images/81c6e113-711c-4ed9-93bc-9e0b52da2455-2611c06f.png",
       "images": [
         "images/81c6e113-711c-4ed9-93bc-9e0b52da2455-2611c06f.png"
-      ]
+      ],
+      "name": "Brinco",
+      "price": "10"
     }
   ]
 }

@@ -802,6 +802,17 @@
       ],
       "name": "Phone strap",
       "price": "10"
+    },
+    {
+      "id": "cb905265-e934-4fdc-b2bb-524ee9e724f6",
+      "name": "Colar ônix",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/cb905265-e934-4fdc-b2bb-524ee9e724f6-1df36f0e.png",
+      "images": [
+        "images/cb905265-e934-4fdc-b2bb-524ee9e724f6-1df36f0e.png"
+      ]
     }
   ]
 }

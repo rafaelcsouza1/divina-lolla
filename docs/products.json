@@ -914,6 +914,17 @@
       ],
       "name": "Conjunto Lua com pedra da Lua",
       "price": "39.90"
+    },
+    {
+      "id": "cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88",
+      "name": "Brinco àgata vermelha 8mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg",
+      "images": [
+        "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg"
+      ]
     }
   ]
 }

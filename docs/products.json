@@ -991,6 +991,17 @@
       "images": [
         "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg"
       ]
+    },
+    {
+      "id": "04dab7fc-0b78-4377-99ef-c27ef87834e5",
+      "name": "Brinco jade verde",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg",
+      "images": [
+        "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg"
+      ]
     }
   ]
 }

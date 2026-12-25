@@ -1035,6 +1035,17 @@
       "images": [
         "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg"
       ]
+    },
+    {
+      "id": "fdde1b4d-a54f-4a3b-94b2-b8148cac703f",
+      "name": "Brinco rosa",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg",
+      "images": [
+        "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg"
+      ]
     }
   ]
 }

@@ -1046,6 +1046,17 @@
       "images": [
         "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg"
       ]
+    },
+    {
+      "id": "4510c883-ba8a-4899-a5ce-348b703c8a32",
+      "name": "Brinco azuk clari",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
+      "images": [
+        "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
+      ]
     }
   ]
 }

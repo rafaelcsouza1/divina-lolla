@@ -1024,6 +1024,17 @@
       "images": [
         "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
       ]
+    },
+    {
+      "id": "e2dc280c-2361-42f6-968a-0cfced3c4530",
+      "name": "Brinco howlita branca",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg",
+      "images": [
+        "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg"
+      ]
     }
   ]
 }

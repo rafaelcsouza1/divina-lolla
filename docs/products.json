@@ -980,6 +980,17 @@
       "images": [
         "images/138c5069-caa3-4b72-8495-dbfe8552eab8-38a244bc.jpg"
       ]
+    },
+    {
+      "id": "86dccd42-b24a-4b34-a825-504c465c2f04",
+      "name": "Brinco pedra da lua",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg",
+      "images": [
+        "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg"
+      ]
     }
   ]
 }

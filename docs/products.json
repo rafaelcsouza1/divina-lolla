@@ -12,6 +12,7 @@
   "categories": [
     "Acessórios de cabelo",
     "Amuletos",
+    "Bolsinhas",
     "Brincos 3D",
     "Brincos divertidos",
     "Chaveiros",
@@ -19,8 +20,7 @@
     "Conjuntos",
     "Marcador de páginas",
     "Phone strap",
-    "Pulseiras de aço inox",
-    "Bolsinhas"
+    "Pulseiras de aço inox"
   ],
   "products": [
     {
@@ -850,7 +850,7 @@
     },
     {
       "id": "80b24e67-10a1-4702-9a36-7f873ff7b5ed",
-      "name": "Cachorro azul",
+      "name": "Cachorro azul patchwork",
       "description": "",
       "price": "20",
       "category": "Bolsinhas",

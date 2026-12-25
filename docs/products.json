@@ -880,6 +880,17 @@
       "images": [
         "images/b1ee66b5-7202-43ef-99cb-b981c230fbea-c2f11a51.png"
       ]
+    },
+    {
+      "id": "7616170a-0567-48b8-9393-ead3863ddda1",
+      "name": "Colar abalone",
+      "description": "",
+      "price": "49.90",
+      "category": "Colares",
+      "image": "images/7616170a-0567-48b8-9393-ead3863ddda1-066953de.jpg",
+      "images": [
+        "images/7616170a-0567-48b8-9393-ead3863ddda1-066953de.jpg"
+      ]
     }
   ]
 }

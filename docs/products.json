@@ -947,6 +947,17 @@
       "images": [
         "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg"
       ]
+    },
+    {
+      "id": "c191b087-093d-4a62-b6e1-62246f6e1a69",
+      "name": "Brinco rodonita",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg",
+      "images": [
+        "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
+      ]
     }
   ]
 }

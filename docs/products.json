@@ -847,6 +847,17 @@
       ],
       "name": "Colar Lua mistica 3D",
       "price": "19.90"
+    },
+    {
+      "id": "80b24e67-10a1-4702-9a36-7f873ff7b5ed",
+      "name": "Cachorro azul",
+      "description": "",
+      "price": "20",
+      "category": "Bolsinhas",
+      "image": "images/80b24e67-10a1-4702-9a36-7f873ff7b5ed-7bb7d3ad.png",
+      "images": [
+        "images/80b24e67-10a1-4702-9a36-7f873ff7b5ed-7bb7d3ad.png"
+      ]
     }
   ]
 }

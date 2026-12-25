@@ -969,6 +969,17 @@
       "images": [
         "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg"
       ]
+    },
+    {
+      "id": "138c5069-caa3-4b72-8495-dbfe8552eab8",
+      "name": "Brinco àgata vermelha",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/138c5069-caa3-4b72-8495-dbfe8552eab8-38a244bc.jpg",
+      "images": [
+        "images/138c5069-caa3-4b72-8495-dbfe8552eab8-38a244bc.jpg"
+      ]
     }
   ]
 }

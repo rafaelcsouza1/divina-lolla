@@ -936,6 +936,17 @@
       "images": [
         "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg"
       ]
+    },
+    {
+      "id": "620b68a9-24a5-4ab5-afa2-e3a55d733921",
+      "name": "Brinco quartzo Rosa 6mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg",
+      "images": [
+        "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg"
+      ]
     }
   ]
 }

@@ -925,6 +925,17 @@
       "images": [
         "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg"
       ]
+    },
+    {
+      "id": "56ab9602-ce8e-4083-bd52-f7a575c7b511",
+      "name": "Brinco olho de tiger 8mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg",
+      "images": [
+        "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg"
+      ]
     }
   ]
 }

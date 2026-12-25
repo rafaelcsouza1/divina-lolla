@@ -19,7 +19,8 @@
     "Conjuntos",
     "Marcador de páginas",
     "Phone strap",
-    "Pulseiras de aço inox"
+    "Pulseiras de aço inox",
+    "Bolsinhas"
   ],
   "products": [
     {
@@ -804,48 +805,48 @@
       "price": "10"
     },
     {
-      "id": "cb905265-e934-4fdc-b2bb-524ee9e724f6",
-      "name": "Colar ônix",
-      "description": "",
-      "price": "20",
       "category": "Colares",
+      "description": "",
+      "id": "cb905265-e934-4fdc-b2bb-524ee9e724f6",
       "image": "images/cb905265-e934-4fdc-b2bb-524ee9e724f6-1df36f0e.png",
       "images": [
         "images/cb905265-e934-4fdc-b2bb-524ee9e724f6-1df36f0e.png"
-      ]
+      ],
+      "name": "Colar ônix",
+      "price": "20"
     },
     {
-      "id": "bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f",
-      "name": "Colar quartzo rosa",
-      "description": "",
-      "price": "20",
       "category": "Colares",
+      "description": "",
+      "id": "bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f",
       "image": "images/bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f-3435a2b3.png",
       "images": [
         "images/bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f-3435a2b3.png"
-      ]
+      ],
+      "name": "Colar quartzo rosa",
+      "price": "20"
     },
     {
-      "id": "888429e3-f624-4683-b205-4ae396007ee0",
-      "name": "Colar olho de tigre",
-      "description": "",
-      "price": "20",
       "category": "Colares",
+      "description": "",
+      "id": "888429e3-f624-4683-b205-4ae396007ee0",
       "image": "images/888429e3-f624-4683-b205-4ae396007ee0-7c090fa0.png",
       "images": [
         "images/888429e3-f624-4683-b205-4ae396007ee0-7c090fa0.png"
-      ]
+      ],
+      "name": "Colar olho de tigre",
+      "price": "20"
     },
     {
-      "id": "2c2ee3af-8691-4287-bafb-c45aff3d4e36",
-      "name": "Colar Lua mistica 3D",
-      "description": "",
-      "price": "19.90",
       "category": "Colares",
+      "description": "",
+      "id": "2c2ee3af-8691-4287-bafb-c45aff3d4e36",
       "image": "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg",
       "images": [
         "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg"
-      ]
+      ],
+      "name": "Colar Lua mistica 3D",
+      "price": "19.90"
     }
   ]
 }

@@ -1002,6 +1002,17 @@
       "images": [
         "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg"
       ]
+    },
+    {
+      "id": "21fbad0a-7dd6-4d6c-849b-589e199b9f83",
+      "name": "Brinco ônix 8mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg",
+      "images": [
+        "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg"
+      ]
     }
   ]
 }

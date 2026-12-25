@@ -1013,6 +1013,17 @@
       "images": [
         "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg"
       ]
+    },
+    {
+      "id": "5651b7dc-8480-4a55-9b44-5fd408ebe892",
+      "name": "Brinco Azul escuro",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg",
+      "images": [
+        "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
+      ]
     }
   ]
 }

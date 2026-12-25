@@ -869,6 +869,17 @@
       "images": [
         "images/5ec65f20-1cca-41ec-b7db-d16aaedf767e-a74e7137.png"
       ]
+    },
+    {
+      "id": "b1ee66b5-7202-43ef-99cb-b981c230fbea",
+      "name": "Necessarie patchwork",
+      "description": "",
+      "price": "20",
+      "category": "Bolsinhas",
+      "image": "images/b1ee66b5-7202-43ef-99cb-b981c230fbea-c2f11a51.png",
+      "images": [
+        "images/b1ee66b5-7202-43ef-99cb-b981c230fbea-c2f11a51.png"
+      ]
     }
   ]
 }

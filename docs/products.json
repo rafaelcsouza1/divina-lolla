@@ -958,6 +958,17 @@
       "images": [
         "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
       ]
+    },
+    {
+      "id": "b56bd797-65c0-4cce-be61-961c33dd2d8e",
+      "name": "Brinco cristal",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg",
+      "images": [
+        "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg"
+      ]
     }
   ]
 }

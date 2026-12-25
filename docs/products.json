@@ -902,6 +902,17 @@
       "images": [
         "images/b205de60-4464-491b-a3e2-b4fe70a541ac-ddb9de25.jpg"
       ]
+    },
+    {
+      "id": "c5abb7e3-9fbc-4146-a7c1-c0d89623e3d6",
+      "name": "Conjunto Lua com pedra da Lua",
+      "description": "",
+      "price": "39.90",
+      "category": "Conjuntos",
+      "image": "images/c5abb7e3-9fbc-4146-a7c1-c0d89623e3d6-831200bd.png",
+      "images": [
+        "images/c5abb7e3-9fbc-4146-a7c1-c0d89623e3d6-831200bd.png"
+      ]
     }
   ]
 }

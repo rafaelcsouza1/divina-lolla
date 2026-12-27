@@ -298,88 +298,64 @@
     .form-group select:focus { border-color: var(--primary); }
     .form-group textarea { resize: vertical; min-height: 80px; }
 
-    .image-upload-area {
-      border: 2px dashed var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-    .image-upload-area:hover { border-color: var(--primary); }
-    .image-upload-area input { display: none; }
-    .image-upload-area .preview {
-      max-width: 100%;
-      max-height: 160px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      display: none;
-    }
-    .image-upload-area .placeholder-text { color: var(--text-muted); font-size: 0.88rem; }
-    .image-upload-area .icon { font-size: 2rem; margin-bottom: 6px; }
-
-    /* ── Grade de fotos do produto ── */
-    .fotos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .fotos-grid:empty { display: none; }
-
+    /* ── Fotos do produto ──
+       Cinco lugares fixos: a capa ocupa quatro quadros e as outras, um cada. */
+    .fotos-zona { border-radius: 12px; }
+    .fotos-zona.soltar { outline: 3px dashed var(--primary); outline-offset: 5px; }
+    .fotos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .foto-item {
       position: relative;
       aspect-ratio: 1;
-      border-radius: 8px;
-      overflow: hidden;
+      padding: 0;
       border: 2px solid var(--border);
-      cursor: pointer;
+      border-radius: 10px;
+      overflow: hidden;
       background: var(--bg);
+      font: inherit;
+      cursor: pointer;
     }
+    .foto-item:first-child { grid-column: span 2; grid-row: span 2; }
     .foto-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* A capa é a que vai para a vitrine: precisa se distinguir de relance. */
-    .foto-item.capa { border-color: var(--primary); }
+    .foto-item.vazia { border-style: dashed; color: var(--primary-dark); font-size: 1.5rem; }
+    .foto-item.vazia:hover { border-color: var(--primary); background: var(--primary-light); }
+    .foto-item.vazia small { display: block; margin-top: 6px; padding: 0 10px; font-size: 0.86rem; font-weight: 600; line-height: 1.4; }
+    .foto-item.escolhida { border-color: var(--primary-dark); box-shadow: 0 0 0 3px var(--primary); }
+    .foto-item.alvo { border-color: var(--success); box-shadow: 0 0 0 3px var(--success); }
+    .foto-item.preparando { display: grid; place-items: center; cursor: wait; color: var(--text-muted); font-size: 0.75rem; }
     .foto-item .capa-tag {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      background: var(--primary);
+      padding: 5px;
+      background: var(--primary-dark);
       color: #fff;
-      font-size: 0.62rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 3px;
     }
+    .foto-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding: 10px; border-radius: 10px; background: var(--primary-light); }
+    .foto-acoes[hidden] { display: none; }
+    .foto-acoes strong { flex: 1 0 100%; font-size: 0.85rem; }
+    .foto-acoes .btn, .fotos-botoes .btn { min-height: 44px; }
+    .foto-acoes .btn:disabled { opacity: 0.35; cursor: default; }
+    .fotos-botoes { display: flex; gap: 8px; margin-top: 12px; }
+    .fotos-botoes .btn { flex: 1; }
+    .fotos-botoes .btn:disabled { opacity: 0.45; cursor: default; }
+    #btn-camera, .so-toque { display: none; }
+    @media (pointer: coarse) { #btn-camera, .so-toque { display: inline-block; } .so-mouse { display: none; } }
 
-    .foto-item .remover {
-      position: absolute;
-      top: 4px; right: 4px;
-      width: 24px; height: 24px;
-      border: none;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.6);
-      color: #fff;
-      font-size: 0.8rem;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .foto-item .remover:hover { background: var(--danger); }
-
-    .foto-item .nova-tag {
-      position: absolute;
-      top: 4px; left: 4px;
-      background: var(--success);
-      color: #fff;
-      font-size: 0.58rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 50px;
-    }
+    /* ── Desenho da categoria ── */
+    .icone-cat { flex-shrink: 0; width: 52px; height: 52px; padding: 8px; border: 1.5px solid var(--border); border-radius: 50%; background: #fff5f8; cursor: pointer; }
+    .icone-cat:hover { border-color: #d4607e; }
+    .icone-cat.escolhido { border-color: #a8395a; box-shadow: 0 0 0 2px #a8395a; }
+    .icone-sugestoes { max-width: 560px; margin: -8px 0 22px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .icone-sugestoes[hidden] { display: none; }
+    .icone-sugestoes p { margin-bottom: 10px; font-size: 0.85rem; }
+    .icone-sugestoes div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .icone-banco { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 14px; }
+    .icone-banco button { padding: 10px 6px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: 500 0.76rem/1.3 inherit; font-family: inherit; cursor: pointer; }
+    .icone-banco button:hover { border-color: #d4607e; background: #fff5f8; }
+    .icone-banco button.escolhido { border-color: #a8395a; box-shadow: 0 0 0 1px #a8395a; background: #fff5f8; }
+    .icone-banco .ic { width: 58px; height: 58px; margin: 0 auto 6px; }
+    .icone-banco p { grid-column: 1 / -1; padding: 20px; text-align: center; color: var(--text-muted); }
 
     .modal-footer {
       padding: 0 24px 24px;
@@ -478,7 +454,7 @@
     .category-row:last-child { border-bottom: none; }
     .category-row.pinned { background: #fff5f8; }
     .category-row { gap: 10px; }
-    .category-info { min-width: 0; overflow-wrap: anywhere; }
+    .category-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .category-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .category-actions .btn:disabled { opacity: 0.3; cursor: default; }
     .category-actions [aria-pressed="false"] { filter: grayscale(1); opacity: 0.55; }
@@ -602,7 +578,7 @@
       .modal-footer { padding: 0 18px 18px; }
 
       .category-row { flex-wrap: wrap; }
-      .category-info { flex: 1 1 100%; }
+      .category-info { flex: 1 1 60%; }
 
       .settings-card { max-width: 100%; }
       .btn-row { flex-wrap: wrap; }
@@ -690,7 +666,11 @@
           <input type="text" id="new-category-input" placeholder="Nome da nova categoria...">
           <button class="btn btn-primary" id="btn-add-category">Adicionar</button>
         </div>
-        <p class="category-hint">As categorias aparecem no site nesta ordem. Use as setas para mudar a prioridade e o &#128204; para fixar no topo.</p>
+        <div class="icone-sugestoes" id="icone-sugestoes" hidden>
+          <p>Desenho sugerido para <strong id="icone-sug-nome"></strong>. Toque em outro para trocar.</p>
+          <div id="icone-sug-lista"></div>
+        </div>
+        <p class="category-hint">As categorias aparecem no site nesta ordem. Use as setas para mudar a prioridade e o &#128204; para fixar no topo. Toque no desenho para trocá-lo.</p>
         <div class="category-order-bar" id="category-order-bar" hidden>
           <span>A nova ordem será salva em instantes.</span>
           <button class="btn btn-secondary btn-sm" id="btn-discard-order">Desfazer</button>
@@ -826,6 +806,23 @@
     <div class="modal-body">
       <input type="hidden" id="product-id">
       <div class="form-group">
+        <label>Fotos <span id="fotos-conta"></span></label>
+        <div class="fotos-zona" id="fotos-zona">
+          <div class="fotos-grid" id="fotos-grid"></div>
+          <div class="foto-acoes" id="foto-acoes" hidden></div>
+          <div class="fotos-botoes">
+            <button type="button" class="btn btn-secondary" id="btn-galeria">&#128444;&#65039; Escolher fotos</button>
+            <button type="button" class="btn btn-secondary" id="btn-camera">&#128247; Tirar foto</button>
+          </div>
+        </div>
+        <input type="file" id="field-image" accept="image/*" multiple hidden>
+        <input type="file" id="field-camera" accept="image/*" capture="environment" hidden>
+        <div class="field-hint">
+          <span class="so-mouse">Você também pode arrastar as fotos para cá ou colar com Ctrl+V. Arraste uma sobre a outra para mudar a ordem.</span>
+          <span class="so-toque">Toque em uma foto para virar capa, mudar a ordem, girar ou remover.</span>
+        </div>
+      </div>
+      <div class="form-group">
         <label>Nome *</label>
         <input type="text" id="field-name" placeholder="Nome do produto">
       </div>
@@ -843,23 +840,24 @@
           <option value="">Sem categoria</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>Fotos</label>
-        <div class="fotos-grid" id="fotos-grid"></div>
-        <div class="image-upload-area" id="upload-area" onclick="document.getElementById('field-image').click()">
-          <input type="file" id="field-image" accept="image/*" multiple>
-          <div class="placeholder-text">
-            <div class="icon">&#128247;</div>
-            <div id="upload-label">Clique para escolher as fotos</div>
-            <div style="font-size:0.78rem;margin-top:4px;color:#aaa">JPG, PNG, WEBP &middot; pode escolher várias de uma vez</div>
-          </div>
-        </div>
-        <div class="field-hint">A primeira é a capa, que aparece na vitrine. Toque em outra para promovê-la.</div>
-      </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeProductModal()">Cancelar</button>
       <button class="btn btn-primary" id="btn-save-product">Salvar produto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Banco de desenhos das categorias -->
+<div class="modal-overlay" id="icon-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="icon-title">
+    <div class="modal-header">
+      <h2 id="icon-title"></h2>
+      <button id="icon-close" aria-label="Fechar">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="search-wrap"><span>&#128269;</span><input type="text" id="icon-search" placeholder="Buscar: brinco, flor, natal..." aria-label="Buscar desenho"></div>
+      <div class="icone-banco" id="icone-banco"></div>
     </div>
   </div>
 </div>
@@ -899,6 +897,7 @@
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
+<script src="/site/icones.js?v=1"></script>
 <script>
 let storeData = { store: {}, categories: [], products: [] };
 let editingId = null;
@@ -989,68 +988,208 @@ function openProductModal(product = null) {
   fotos = ((product && product.images) || []).map(ref => ({
     nova: false, ref, url: '/site/' + ref
   }));
-  document.getElementById('field-image').value = '';
+  fotoSel = null;
+  fotosMudaram = false;
+  sessaoFotos++;
   renderFotos();
 
   document.getElementById('product-modal').classList.add('open');
-  setTimeout(() => document.getElementById('field-name').focus(), 100);
+  // No celular o teclado cobriria as fotos.
+  if (matchMedia('(pointer: fine)').matches) setTimeout(() => document.getElementById('field-name').focus(), 100);
 }
 
-function closeProductModal() {
+// Fechar sem querer jogaria fora as fotos recém-escolhidas.
+function closeProductModal(salvou) {
+  if (salvou !== true && fotosMudaram && !confirm('As mudanças nas fotos ainda não foram salvas. Fechar mesmo assim?')) return;
+  sessaoFotos++;
   document.getElementById('product-modal').classList.remove('open');
 }
 
 // ─── Fotos do produto ────────────────────────────────────────
 // Uma lista só, misturando o que já está salvo e o que acabou de ser escolhido.
 // Guardar os dois juntos é o que permite promover a capa antes de salvar.
-let fotos = [];
+const MAX_FOTOS = 5;        // o mesmo de admin/app.py
+const LADO_MAX = 1600;      // sobra para ampliar no site e pesa pouco no celular
+let fotos = [];             // { nova, ref | file, url } ou { preparando: true }
+let fotoSel = null;         // foto tocada, com as ações abertas
+let fotosMudaram = false;
+let sessaoFotos = 0;        // muda ao abrir ou fechar, para descartar o que chegar tarde
+let arrastando = null;
+
+const el = id => document.getElementById(id);
+const soltarUrl = f => { if (f.url && f.url.startsWith('blob:')) URL.revokeObjectURL(f.url); };
 
 function renderFotos() {
-  const grid = document.getElementById('fotos-grid');
-  grid.innerHTML = fotos.map((f, i) => `
-    <div class="foto-item${i === 0 ? ' capa' : ''}" data-i="${i}"
-         title="${i === 0 ? 'Esta é a capa' : 'Tornar capa'}">
-      <img src="${f.url}" alt="">
-      ${f.nova ? '<span class="nova-tag">nova</span>' : ''}
-      <button type="button" class="remover" data-rem="${i}" title="Remover">&times;</button>
-      ${i === 0 ? '<span class="capa-tag">Capa</span>' : ''}
-    </div>`).join('');
+  if (!fotos.includes(fotoSel)) fotoSel = null;
+  const cheia = fotos.length >= MAX_FOTOS;
+  el('fotos-conta').textContent = `(${fotos.length} de ${MAX_FOTOS})`;
+  el('btn-galeria').disabled = el('btn-camera').disabled = cheia;
 
-  grid.querySelectorAll('.foto-item').forEach(el => {
-    el.onclick = ev => {
-      if (ev.target.closest('.remover')) return;
-      const i = +el.dataset.i;
-      if (i === 0) return;
-      fotos.unshift(fotos.splice(i, 1)[0]);
-      renderFotos();
-    };
-  });
+  el('fotos-grid').innerHTML = Array.from({ length: Math.max(MAX_FOTOS, fotos.length) }, (_, i) => {
+    const f = fotos[i];
+    if (!f) return `<button type="button" class="foto-item vazia" data-vazia aria-label="Adicionar foto">${
+      fotos.length ? '+' : i ? '+' : '&#128247;<small>Toque para escolher até 5 fotos</small>'}</button>`;
+    if (f.preparando) return '<div class="foto-item preparando">Carregando...</div>';
+    return `<button type="button" class="foto-item${f === fotoSel ? ' escolhida' : ''}" data-i="${i}" draggable="true"
+        aria-pressed="${f === fotoSel}" aria-label="Foto ${i + 1}${i ? '' : ', capa'}">
+      <img src="${esc(f.url)}" alt="" draggable="false">${i ? '' : '<span class="capa-tag">Capa</span>'}</button>`;
+  }).join('');
 
-  grid.querySelectorAll('.remover').forEach(b => {
-    b.onclick = ev => {
-      ev.stopPropagation();
-      const f = fotos[+b.dataset.rem];
-      // Libera a URL temporária para o navegador não segurar o arquivo.
-      if (f.nova && f.url.startsWith('blob:')) URL.revokeObjectURL(f.url);
-      fotos.splice(+b.dataset.rem, 1);
-      renderFotos();
-    };
-  });
-
-  document.getElementById('upload-label').textContent =
-    fotos.length ? 'Adicionar mais fotos' : 'Clique para escolher as fotos';
+  const i = fotos.indexOf(fotoSel);
+  el('foto-acoes').hidden = i < 0;
+  if (i < 0) return;
+  const b = (acao, texto, trava) => `<button type="button" class="btn btn-secondary btn-sm" data-foto="${acao}" ${trava ? 'disabled' : ''}>${texto}</button>`;
+  el('foto-acoes').innerHTML = `<strong>Foto ${i + 1} de ${fotos.length}${i ? '' : ' · é a capa, a que aparece na vitrine'}</strong>
+    ${b('capa', '&#11088; Usar como capa', !i)}
+    ${b('antes', '&larr; Antes', !i)}
+    ${b('depois', 'Depois &rarr;', i === fotos.length - 1)}
+    ${b('girar', '&#8635; Girar')}
+    <button type="button" class="btn btn-danger btn-sm" data-foto="remover">Remover</button>`;
 }
 
-document.getElementById('field-image').addEventListener('change', e => {
-  Array.from(e.target.files).forEach(file => {
-    fotos.push({ nova: true, file, url: URL.createObjectURL(file) });
-  });
-  // Limpa para que escolher o mesmo arquivo de novo volte a disparar o evento.
-  e.target.value = '';
+function moverFoto(f, para) {
+  fotos.splice(fotos.indexOf(f), 1);
+  fotos.splice(para, 0, f);
+  fotosMudaram = true;
+}
+
+// Reduz e converte para JPG no próprio aparelho: a foto da câmera sobe em
+// segundos, o site abre mais rápido, e fotos do iPhone (HEIC) passam a servir.
+async function prepararFoto(origem, giro = 0) {
+  const url = typeof origem === 'string' ? origem : URL.createObjectURL(origem);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const escala = Math.min(1, LADO_MAX / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.round(img.naturalWidth * escala), h = Math.round(img.naturalHeight * escala);
+    const tela = document.createElement('canvas');
+    [tela.width, tela.height] = giro ? [h, w] : [w, h];
+    const c = tela.getContext('2d');
+    c.fillStyle = '#fff';   // JPG não tem transparência
+    c.fillRect(0, 0, tela.width, tela.height);
+    if (giro) { c.translate(h, 0); c.rotate(Math.PI / 2); }
+    c.drawImage(img, 0, 0, w, h);
+    const blob = await new Promise(r => tela.toBlob(r, 'image/jpeg', 0.84));
+    if (!blob) throw new Error('sem imagem');
+    return { nova: true, file: new File([blob], 'foto.jpg', { type: 'image/jpeg' }), url: URL.createObjectURL(blob) };
+  } finally {
+    if (typeof origem !== 'string') URL.revokeObjectURL(url);
+  }
+}
+
+async function adicionarFotos(arquivos) {
+  const sessao = sessaoFotos;
+  const cabem = MAX_FOTOS - fotos.length;
+  const lista = [...arquivos].slice(0, Math.max(0, cabem));
+  const aviso = arquivos.length > cabem ? `Cada peça pode ter até ${MAX_FOTOS} fotos. As que passaram ficaram de fora.` : '';
+  if (aviso) showToast(aviso, 'error');
+  const vagas = lista.map(() => ({ preparando: true }));
+  fotos.push(...vagas);
+  if (lista.length) fotosMudaram = true;
+  renderFotos();
+  const ruins = [];
+  // Uma por vez: várias fotos grandes abertas juntas travam celular simples.
+  for (const [n, arquivo] of lista.entries()) {
+    let pronta = null;
+    try { pronta = await prepararFoto(arquivo); } catch { ruins.push(arquivo.name || 'colada'); }
+    if (sessao !== sessaoFotos) { if (pronta) soltarUrl(pronta); return; }
+    fotos.splice(fotos.indexOf(vagas[n]), 1, ...(pronta ? [pronta] : []));
+    renderFotos();
+  }
+  if (ruins.length) showToast(`Não deu para abrir: ${ruins.join(', ')}. Tente em JPG ou PNG.`, 'error');
+}
+
+async function girarFoto(f) {
+  const sessao = sessaoFotos, vaga = { preparando: true };
+  fotos[fotos.indexOf(f)] = vaga;
+  renderFotos();
+  let nova = f;
+  try { nova = await prepararFoto(f.url, 1); } catch { showToast('Não deu para girar esta foto.', 'error'); }
+  if (sessao !== sessaoFotos) return;
+  if (nova !== f) { soltarUrl(f); fotosMudaram = true; }
+  fotos[fotos.indexOf(vaga)] = fotoSel = nova;
+  renderFotos();
+}
+
+el('fotos-grid').addEventListener('click', e => {
+  const item = e.target.closest('.foto-item');
+  if (!item) return;
+  if ('vazia' in item.dataset) return el('field-image').click();
+  const f = fotos[item.dataset.i];
+  if (!f) return;
+  fotoSel = f === fotoSel ? null : f;
   renderFotos();
 });
 
+el('foto-acoes').addEventListener('click', e => {
+  const b = e.target.closest('[data-foto]');
+  if (!b || !fotoSel) return;
+  const i = fotos.indexOf(fotoSel), acao = b.dataset.foto;
+  if (acao === 'girar') return girarFoto(fotoSel);
+  if (acao === 'capa') moverFoto(fotoSel, 0);
+  if (acao === 'antes') moverFoto(fotoSel, i - 1);
+  if (acao === 'depois') moverFoto(fotoSel, i + 1);
+  if (acao === 'remover') { soltarUrl(fotoSel); fotos.splice(i, 1); fotosMudaram = true; }
+  renderFotos();
+});
+
+el('btn-galeria').onclick = () => el('field-image').click();
+el('btn-camera').onclick = () => el('field-camera').click();
+['field-image', 'field-camera'].forEach(id => el(id).addEventListener('change', e => {
+  const arquivos = [...e.target.files];
+  // Limpa para que escolher o mesmo arquivo de novo volte a disparar o evento.
+  e.target.value = '';
+  adicionarFotos(arquivos);
+}));
+
+// Arrastar: de fora traz fotos novas; entre os quadros, muda a ordem.
+{
+  const zona = el('product-modal');
+  const limpar = () => {
+    el('fotos-zona').classList.remove('soltar');
+    document.querySelectorAll('.foto-item.alvo').forEach(x => x.classList.remove('alvo'));
+  };
+  const deFora = e => !arrastando && [...e.dataTransfer.types].includes('Files');
+  zona.addEventListener('dragstart', e => {
+    const item = e.target.closest && e.target.closest('.foto-item[data-i]');
+    if (!item) return;
+    arrastando = fotos[item.dataset.i];
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', '');   // o Firefox exige algum dado
+  });
+  zona.addEventListener('dragover', e => {
+    if (!arrastando && !deFora(e)) return;
+    e.preventDefault();
+    limpar();
+    const item = e.target.closest('.foto-item[data-i]');
+    if (deFora(e)) el('fotos-zona').classList.add('soltar');
+    else if (item && fotos[item.dataset.i] !== arrastando) item.classList.add('alvo');
+  });
+  zona.addEventListener('dragleave', e => { if (!zona.contains(e.relatedTarget)) limpar(); });
+  zona.addEventListener('drop', e => {
+    if (!arrastando && !deFora(e)) return;
+    e.preventDefault();
+    limpar();
+    const item = e.target.closest('.foto-item[data-i]');
+    if (!arrastando) return adicionarFotos([...e.dataTransfer.files]);
+    if (item && fotos.includes(arrastando)) moverFoto(arrastando, +item.dataset.i);
+    arrastando = null;
+    renderFotos();
+  });
+  zona.addEventListener('dragend', () => { arrastando = null; limpar(); });
+}
+
+document.addEventListener('paste', e => {
+  if (!el('product-modal').classList.contains('open')) return;
+  const imagens = [...e.clipboardData.files].filter(f => f.type.startsWith('image/'));
+  if (!imagens.length) return;   // colar texto num campo segue normal
+  e.preventDefault();
+  adicionarFotos(imagens);
+});
+
 document.getElementById('btn-save-product').onclick = async () => {
+  if (fotos.some(f => f.preparando)) { showToast('Espere as fotos terminarem de carregar.', 'error'); return; }
   const name = document.getElementById('field-name').value.trim();
   if (!name) { showToast('Informe o nome do produto.', 'error'); return; }
 
@@ -1077,11 +1216,13 @@ document.getElementById('btn-save-product').onclick = async () => {
     const data = await res.json();
     if (data.ok) {
       await loadData();
-      closeProductModal();
+      closeProductModal(true);
       showToast(editingId ? 'Produto atualizado!' : 'Produto adicionado!', 'success');
     } else {
       showToast(data.error || 'Erro ao salvar.', 'error');
     }
+  } catch {
+    showToast('Não deu para enviar. Confira a internet e toque em Salvar de novo.', 'error');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Salvar produto';
@@ -1176,6 +1317,7 @@ function renderCategories() {
       `<button class="btn btn-secondary btn-sm" data-acao="${acao}" data-i="${i}" title="${rotulo}" aria-label="${rotulo} ${esc(cat)}"`;
     return `
       <div class="category-row${fixa(cat) ? ' pinned' : ''}">
+        <button class="icone-cat" data-acao="icone" data-i="${i}" title="Trocar o desenho" aria-label="Trocar o desenho de ${esc(cat)}">${Icones.svg(iconeDe(cat))}</button>
         <div class="category-info">
           <div class="category-name">${esc(cat)}</div>
           <div class="category-count">${count} produto${count !== 1 ? 's' : ''}${fixa(cat) ? ' · fixada no topo' : ''}</div>
@@ -1214,6 +1356,9 @@ document.getElementById('categories-list').addEventListener('click', e => {
       ? fixadas.filter(c => c !== cat) : [...fixadas, cat];
     ordemPendente = true;
     agendarOrdem();
+  } else if (acao === 'icone') {
+    abrirBanco(cat);
+    return;
   } else if (acao === 'renomear') {
     renomeando = cat;
   } else if (acao === 'cancelar') {
@@ -1291,8 +1436,77 @@ document.getElementById('btn-add-category').onclick = async () => {
   const input = document.getElementById('new-category-input');
   const name = input.value.trim();
   if (!name) return;
-  if (await gravarCategorias('Categoria adicionada!', '/api/categories', 'POST', { name })) input.value = '';
+  // Sem escolha própria não grava nada: o desenho segue o nome, mesmo depois
+  // de renomear.
+  const icon = novoIcone === Icones.sugerir(name)[0] ? '' : novoIcone;
+  if (await gravarCategorias('Categoria adicionada!', '/api/categories', 'POST', { name, icon })) {
+    input.value = novoIcone = '';
+    renderSugestoes();
+  }
 };
+
+// ─── Desenho da categoria ────────────────────────────────────
+let novoIcone = '';       // escolhido à mão para a categoria que está sendo criada
+let bancoPara = null;     // categoria em edição no banco; null = a nova
+
+const iconeDe = cat => Icones.chave(cat, storeData.categoryIcons);
+
+function renderSugestoes() {
+  const nome = document.getElementById('new-category-input').value.trim();
+  document.getElementById('icone-sugestoes').hidden = !nome;
+  if (!nome) return;
+  const sug = Icones.sugerir(nome, 5);
+  const atual = novoIcone || sug[0];
+  if (!sug.includes(atual)) sug[4] = atual;
+  document.getElementById('icone-sug-nome').textContent = nome;
+  document.getElementById('icone-sug-lista').innerHTML = sug.map(k =>
+    `<button class="icone-cat${k === atual ? ' escolhido' : ''}" data-icone="${k}" title="${Icones.nome(k)}" aria-label="${Icones.nome(k)}" aria-pressed="${k === atual}">${Icones.svg(k)}</button>`
+  ).join('') + '<button class="btn btn-secondary btn-sm" data-todos>Ver todos</button>';
+}
+
+document.getElementById('new-category-input').addEventListener('input', e => {
+  if (!e.target.value.trim()) novoIcone = '';
+  renderSugestoes();
+});
+document.getElementById('icone-sug-lista').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (!b.dataset.icone) return abrirBanco(null);
+  novoIcone = b.dataset.icone;
+  renderSugestoes();
+});
+
+function abrirBanco(cat) {
+  bancoPara = cat;
+  document.getElementById('icon-title').textContent = 'Desenho de ' + (cat || document.getElementById('new-category-input').value.trim());
+  document.getElementById('icon-search').value = '';
+  renderBanco();
+  document.getElementById('icon-modal').classList.add('open');
+}
+
+function renderBanco() {
+  const busca = document.getElementById('icon-search').value.trim();
+  const nome = bancoPara || document.getElementById('new-category-input').value;
+  const atual = bancoPara ? iconeDe(bancoPara) : novoIcone || Icones.sugerir(nome)[0];
+  // Sem busca, os que combinam com o nome vêm na frente.
+  const lista = busca ? Icones.buscar(busca) : [...new Set([...Icones.sugerir(nome, 6), ...Icones.todas()])];
+  document.getElementById('icone-banco').innerHTML = lista.map(k =>
+    `<button data-icone="${k}" class="${k === atual ? 'escolhido' : ''}" aria-pressed="${k === atual}">${Icones.svg(k)}${Icones.nome(k)}</button>`
+  ).join('') || '<p>Nenhum desenho com esse nome.</p>';
+}
+
+document.getElementById('icon-search').addEventListener('input', renderBanco);
+document.getElementById('icon-close').onclick = () => document.getElementById('icon-modal').classList.remove('open');
+document.getElementById('icone-banco').addEventListener('click', e => {
+  const b = e.target.closest('[data-icone]');
+  if (!b) return;
+  document.getElementById('icon-modal').classList.remove('open');
+  const k = b.dataset.icone;
+  if (!bancoPara) { novoIcone = k; renderSugestoes(); return; }
+  if (k === iconeDe(bancoPara)) return;
+  gravarCategorias('Desenho trocado!', '/api/categories/icon', 'POST',
+    { name: bancoPara, icon: k === Icones.sugerir(bancoPara)[0] ? '' : k });
+});
 
 document.getElementById('new-category-input').addEventListener('keydown', e => {
   if (e.key === 'Enter') document.getElementById('btn-add-category').click();
@@ -1549,15 +1763,16 @@ function showToast(msg, type = '') {
 }
 
 // Close modals on overlay click
-['product-modal', 'publish-modal'].forEach(id => {
+const fecharModal = m => m.id === 'product-modal' ? closeProductModal() : m.classList.remove('open');
+['product-modal', 'publish-modal', 'icon-modal'].forEach(id => {
   document.getElementById(id).addEventListener('click', e => {
-    if (e.target.id === id) e.target.classList.remove('open');
+    if (e.target.id === id) fecharModal(e.target);
   });
 });
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+    document.querySelectorAll('.modal-overlay.open').forEach(fecharModal);
   }
 });
 

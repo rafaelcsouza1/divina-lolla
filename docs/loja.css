@@ -91,3 +91,40 @@
   .loja-add { padding: 10px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .loja-painel, .loja-fundo, .loja-aviso { transition: none; } }
+
+/* ── Favoritos ── */
+.loja-coracao { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: none; border-radius: 50%; background: none; cursor: pointer; }
+.loja-coracao svg { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 2px 10px rgba(42,21,32,.14); fill: none; stroke: var(--pink-dark); stroke-width: 1.9; stroke-linejoin: round; transition: transform .25s var(--ease), fill .2s; }
+.loja-coracao:hover svg { transform: scale(1.1); fill: var(--pink-light); }
+.loja-coracao[aria-pressed=true] svg { fill: var(--pink); stroke: var(--pink); animation: loja-pulo .4s var(--ease); }
+.loja-coracao:focus-visible { outline: 2px solid var(--pink); }
+@keyframes loja-pulo { 40% { transform: scale(1.3); } }
+.loja-ver { flex-shrink: 0; height: 68px; padding: 0; border: none; border-radius: 12px; background: none; cursor: pointer; }
+.loja-guardar { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 12px; border-radius: 16px; background: var(--pink-pale); color: var(--text-soft); font-size: .88rem; line-height: 1.45; }
+.loja-guardar img, .loja-guardar .sem-foto { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; object-fit: cover; }
+
+.loja-convite { position: fixed; inset: 0; z-index: 520; display: grid; place-items: center; padding: 20px; background: rgba(42,21,32,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.loja-convite.aberto { opacity: 1; visibility: visible; transition: opacity .25s; }
+.loja-convite .cartao { position: relative; width: 100%; max-width: 400px; max-height: calc(100vh - 40px); overflow-y: auto; padding: 0 28px 26px; border-radius: 28px; background: var(--white); text-align: center; box-shadow: 0 40px 100px rgba(42,21,32,.35); transform: translateY(24px) scale(.96); transition: transform .4s var(--ease); }
+.loja-convite.aberto .cartao { transform: none; }
+.loja-convite .fechar { position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; border: none; border-radius: 50%; background: rgba(255,255,255,.75); color: var(--pink-dark); font-size: 1rem; cursor: pointer; }
+.loja-convite .arte { position: relative; display: grid; place-items: center; height: 168px; margin: 0 -28px 24px; background: radial-gradient(circle at 50% 120%, #fff 0 34%, transparent 35%), linear-gradient(140deg, #f9cbd8, var(--pink-light) 55%, #f6e6c6); }
+.loja-convite .arte img { width: 122px; height: 122px; border: 4px solid #fff; border-radius: 50%; object-fit: cover; background: var(--pink-pale); box-shadow: 0 12px 30px rgba(168,57,90,.28); }
+.loja-convite .arte b { position: absolute; top: 104px; left: calc(50% + 26px); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--pink-dark); box-shadow: 0 6px 16px rgba(168,57,90,.4); animation: loja-bate 1.6s ease-in-out infinite; }
+.loja-convite .arte.so b { top: 42px; left: calc(50% - 44px); width: 88px; height: 88px; }
+.loja-convite .arte svg { width: 54%; fill: #fff; }
+.loja-convite .arte i { position: absolute; width: 20px; opacity: .85; }
+.loja-convite .arte i svg { width: 100%; fill: var(--pink-mid); }
+.loja-convite .arte i:nth-child(1) { left: 15%; top: 34px; transform: rotate(-16deg); }
+.loja-convite .arte i:nth-child(2) { left: 24%; top: 96px; width: 13px; }
+.loja-convite .arte i:nth-child(3) { right: 19%; top: 50px; width: 16px; transform: rotate(14deg); }
+@keyframes loja-bate { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.12); } }
+.loja-convite h2 { font: 600 1.85rem/1.15 'Cormorant Garamond', serif; color: var(--text); }
+.loja-convite p { margin: 10px 0 18px; color: var(--text-soft); font-size: .96rem; line-height: 1.55; }
+.loja-convite p strong { color: var(--pink-dark); }
+.loja-convite ul { display: grid; gap: 8px; margin-bottom: 14px; list-style: none; text-align: left; }
+.loja-convite li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--pink-pale); color: var(--text); font-size: .9rem; }
+.loja-convite small { display: block; margin-top: 14px; color: var(--text-soft); font-size: .8rem; line-height: 1.5; }
+.loja-convite :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+@media (max-height: 620px) { .loja-convite ul { display: none; } }
+@media (prefers-reduced-motion: reduce) { .loja-convite, .loja-convite .cartao { transition: none; } .loja-convite .arte b, .loja-coracao svg { animation: none !important; } }

@@ -28,6 +28,9 @@ window.Loja = (() => {
     .filter(i => i && typeof i.id === 'string' && Number.isInteger(i.qtd) && i.qtd > 0 && i.qtd <= MAX_QTD);
   let conta = ler('dl_conta', null);              // { token, customer }
   let rascunho = ler('dl_rascunho', {});          // nome e WhatsApp já digitados
+  let favoritos = ler('dl_favoritos', []);        // ids; cópia do que está na conta
+  if (!conta || !Array.isArray(favoritos)) favoritos = [];
+  let favPendente = null, filaFav = Promise.resolve();
   let precosNovos = {};                           // corrigidos pelo servidor
   let tela = null, dados = {}, voltarFoco = null, ocupado = false, pedidoDeTela = 0;
 
@@ -68,7 +71,7 @@ window.Loja = (() => {
       throw Object.assign(new Error('Não conseguimos falar com a loja agora. Confira sua internet e tente de novo.'), { fora: true });
     } finally { clearTimeout(relogio); }
     if (d.ok) return d;
-    if (d.codigo === 'sessao') { conta = null; gravar('dl_conta', null); }
+    if (d.codigo === 'sessao') { conta = null; gravar('dl_conta', null); guardarFavoritos([]); }
     throw Object.assign(new Error(d.error || 'Algo deu errado. Tente de novo.'),
       { fora: res.status >= 500, ...d });
   }
@@ -113,17 +116,91 @@ window.Loja = (() => {
     else if (carrinho.length >= 50) return avisar('O carrinho está cheio. Finalize este pedido primeiro.');
     else carrinho.push({ id, qtd: 1 });
     salvarCarrinho();
-    avisar('Adicionado ao carrinho', true);
+    avisar('Adicionado ao carrinho', 'carrinho');
   }
 
   let relogioAviso;
-  function avisar(texto, comBotao) {
+  function avisar(texto, ver) {
     const el = $('loja-aviso');
-    el.innerHTML = `<span>${esc(texto)}</span>${comBotao ? '<button data-acao="carrinho">Ver carrinho</button>' : ''}`;
+    el.innerHTML = `<span>${esc(texto)}</span>${ver ? `<button data-acao="${ver}">Ver ${ver}</button>` : ''}`;
     el.classList.add('aberto');
     clearTimeout(relogioAviso);
     relogioAviso = setTimeout(() => el.classList.remove('aberto'), 3500);
   }
+
+  // ── Favoritos ──
+  const CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300 2.500 5.500 4.700 3.500 7.200 3.500c2 0 3.700 1.100 4.800 3 1.100-1.900 2.800-3 4.800-3 2.500 0 4.700 2 4.700 4.800 0 3.700-2.500 7.200-9.500 12.200z"/></svg>';
+
+  function coracao(p, classe) {
+    const sim = favoritos.includes(p.id);
+    return `<button class="loja-coracao ${classe}" data-fav="${esc(p.id)}" aria-pressed="${sim}"
+      aria-label="Favoritar ${esc(p.name)}" onclick="event.stopPropagation();Loja.favoritar('${esc(p.id)}')">${CORACAO}</button>`;
+  }
+
+  function guardarFavoritos(lista) {
+    favoritos = lista;
+    gravar('dl_favoritos', lista.length ? lista : null);
+    document.querySelectorAll('[data-fav]').forEach(b => b.setAttribute('aria-pressed', lista.includes(b.dataset.fav)));
+  }
+  const definirFavorito = (id, sim) =>
+    guardarFavoritos(sim ? [id, ...favoritos.filter(f => f !== id)] : favoritos.filter(f => f !== id));
+
+  function favoritar(id) {
+    if (!conta) return convidar(id);
+    const sim = !favoritos.includes(id);
+    // O coração muda na hora; o servidor pode levar um minuto para acordar.
+    definirFavorito(id, sim);
+    avisar(sim ? 'Salvo nos seus favoritos' : 'Removido dos favoritos', sim && tela !== 'favoritos' ? 'favoritos' : '');
+    // Um de cada vez, para dois toques seguidos não chegarem trocados.
+    filaFav = filaFav.then(() => api('/favoritos', { id, on: sim })).catch(e => {
+      if (e.codigo === 'sessao') { if (!tela) convidar(id); return; }
+      if (favoritos.includes(id) === sim) definirFavorito(id, !sim);
+      avisar(e.message);
+    });
+  }
+
+  // Convite para quem ainda não entrou.
+  function convidar(id) {
+    const p = id && produto(id);
+    const el = $('loja-convite');
+    if (!tela) voltarFoco = document.activeElement;
+    favPendente = p ? id : null;
+    el.innerHTML = `<div class="cartao">
+      <button class="fechar" data-acao="fecharConvite" aria-label="Fechar">✕</button>
+      <div class="arte ${p && p.image ? '' : 'so'}">
+        <i>${CORACAO}</i><i>${CORACAO}</i><i>${CORACAO}</i>
+        ${p && p.image ? `<img src="${esc(p.image)}" alt="">` : ''}
+        <b>${CORACAO}</b>
+      </div>
+      <h2 id="loja-convite-titulo">${p ? 'Amou essa peça?' : 'Suas peças favoritas'}</h2>
+      <p>${p ? `Entre na sua conta e a gente guarda <strong>${esc(p.name)}</strong> nos seus favoritos.`
+        : 'Entre na sua conta para guardar as peças que você mais gostou.'}</p>
+      <ul><li><span>💗</span>Sua lista em qualquer aparelho</li><li><span>📦</span>Seus pedidos em um só lugar</li></ul>
+      <button class="loja-btn" data-acao="criarConta">Criar minha conta grátis</button>
+      <button class="loja-btn fraco" data-acao="jaTenho">Já tenho conta</button>
+      <small>Basta um e-mail ou telefone. Para comprar, a conta não é obrigatória.</small>
+    </div>`;
+    el.classList.add('aberto');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    el.querySelector('.loja-btn').focus({ preventScroll: true });
+  }
+
+  function esconderConvite() {
+    $('loja-convite').classList.remove('aberto');
+    $('loja-convite').setAttribute('aria-hidden', 'true');
+  }
+  function fecharConvite() {
+    esconderConvite();
+    favPendente = null;
+    if (tela) return;
+    soltarRolagem();
+    if (voltarFoco) voltarFoco.focus({ preventScroll: true });
+  }
+  // O detalhe da peça pode continuar aberto por baixo.
+  const soltarRolagem = () => {
+    document.body.style.overflow = $('modal-overlay').classList.contains('open') ? 'hidden' : '';
+  };
 
   // Chamado quando o catálogo termina de carregar.
   function catalogoPronto() {
@@ -131,7 +208,7 @@ window.Loja = (() => {
     carrinho = carrinho.filter(i => produto(i.id));
     salvarCarrinho();
     if (carrinho.length < antes) avisar('Uma peça do seu carrinho saiu do catálogo.');
-    if (tela === 'carrinho' || tela === 'finalizar') desenhar();
+    if (['carrinho', 'finalizar', 'favoritos'].includes(tela) && !$('loja-corpo').querySelector('.loja-giro')) desenhar();
   }
 
   // ── Telas ──
@@ -150,7 +227,31 @@ window.Loja = (() => {
       <span class="dir">${o.status ? etiqueta(o) : ''}<small>${reais(o.totalCents)}</small></span>
     </button>`).join('');
 
+  const abasConta = atual => `<div class="loja-abas">
+      <button aria-selected="${atual === 'conta'}" data-acao="conta">Meus pedidos</button>
+      <button aria-selected="${atual === 'favoritos'}" data-acao="favoritos">Favoritos</button></div>`;
+
   const TELAS = {
+    favoritos: {
+      titulo: 'Meus favoritos',
+      async carregar(eh) {
+        await filaFav;
+        const d = await api('/favoritos');
+        if (eh()) guardarFavoritos(d.favorites);
+      },
+      html() {
+        const ps = favoritos.map(produto).filter(Boolean);
+        return abasConta('favoritos') + (ps.length ? `<div class="loja-itens">${ps.map(p => `
+          <div class="loja-item">
+            <button class="loja-ver" data-acao="verPeca" data-id="${esc(p.id)}" aria-label="Ver ${esc(p.name)}">${foto(p.image, '')}</button>
+            <div class="meio"><strong>${esc(p.name)}</strong><small>${reais(precoDe(p))}</small>
+              <button class="loja-link" data-acao="comprar" data-id="${esc(p.id)}">Adicionar ao carrinho</button></div>
+            ${coracao(p, '')}
+          </div>`).join('')}</div>`
+          : `<div class="loja-vazio"><span>💗</span><p>Toque no coração das peças que você gostar e elas aparecem aqui.</p>
+            <button class="loja-btn" data-acao="fechar">Ver as peças</button></div>`);
+      },
+    },
     carrinho: {
       titulo: 'Seu carrinho',
       html() {
@@ -228,6 +329,7 @@ window.Loja = (() => {
         const d = await api('/meus-pedidos');
         if (!eh()) return;
         dados.pedidos = d.orders;
+        if (d.favorites) guardarFavoritos(d.favorites);
         conta.customer = d.customer;
         gravar('dl_conta', conta);
       },
@@ -236,6 +338,7 @@ window.Loja = (() => {
         const c = conta.customer;
         return `<div class="loja-cab"><div><h3>Olá, ${esc(c.name.split(' ')[0])}</h3><small>${esc(c.email || c.phone)}</small></div>
             <button class="loja-link" data-acao="sair">Sair</button></div>
+          ${abasConta('conta')}
           ${dados.pedidos.length ? listaPedidos(dados.pedidos)
             : '<div class="loja-vazio"><span>📦</span><p>Seus próximos pedidos aparecem aqui.</p></div>'}
           <button class="loja-link" data-acao="senha">Trocar minha senha</button>`;
@@ -245,7 +348,9 @@ window.Loja = (() => {
       titulo: 'Sua conta',
       html() {
         const nova = dados.nova, locais = ler('dl_pedidos', []);
-        return `<div class="loja-abas" role="tablist">
+        const p = favPendente && produto(favPendente);
+        return `${p ? `<div class="loja-guardar">${foto(p.image, '')}<span>Assim que você entrar, <strong>${esc(p.name)}</strong> vai para os seus favoritos.</span></div>` : ''}
+          <div class="loja-abas" role="tablist">
             <button role="tab" aria-selected="${!nova}" data-acao="aba" data-nova="">Entrar</button>
             <button role="tab" aria-selected="${!!nova}" data-acao="aba" data-nova="1">Criar conta</button></div>
           <form data-form="${nova ? 'criar' : 'entrar'}" novalidate>
@@ -309,12 +414,12 @@ window.Loja = (() => {
   function fechar() {
     if (!tela) return;
     tela = null;
+    favPendente = null;
     pedidoDeTela++;
     $('loja-painel').classList.remove('aberto');
     $('loja-painel').setAttribute('aria-hidden', 'true');
     $('loja-fundo').classList.remove('aberto');
-    // O detalhe da peça pode continuar aberto por baixo.
-    document.body.style.overflow = $('modal-overlay').classList.contains('open') ? 'hidden' : '';
+    soltarRolagem();
     if (location.hash.startsWith('#pedido=')) history.replaceState(null, '', location.pathname + location.search);
     if (voltarFoco) voltarFoco.focus({ preventScroll: true });
   }
@@ -370,6 +475,10 @@ window.Loja = (() => {
     const d = await api(caminho, corpo);
     conta = { token: d.token, customer: d.customer };
     gravar('dl_conta', conta);
+    guardarFavoritos(d.favorites || []);
+    const guardar = favPendente;
+    favPendente = null;
+    if (guardar && !favoritos.includes(guardar)) favoritar(guardar);
     await abrir(depois || 'conta');
   }
 
@@ -425,6 +534,12 @@ window.Loja = (() => {
   const ACOES = {
     fechar, carrinho: () => abrir('carrinho'), finalizar: () => abrir('finalizar'),
     voltar: () => abrir(TELAS[tela].volta),
+    favoritos: () => conta ? abrir('favoritos') : convidar(),
+    fecharConvite,
+    criarConta: () => { esconderConvite(); abrir('entrar', { depois: 'favoritos', nova: true }); },
+    jaTenho: () => { esconderConvite(); abrir('entrar', { depois: 'favoritos' }); },
+    comprar: b => adicionar(b.dataset.id),
+    verPeca: b => { fechar(); openModal(b.dataset.id); },
     conta: () => abrir('conta'), senha: () => abrir('senha'),
     entrar: b => abrir('entrar', { depois: b.dataset.depois }),
     aba: b => { dados.nova = !!b.dataset.nova; tela = 'entrar'; desenhar(); },
@@ -436,6 +551,7 @@ window.Loja = (() => {
       api('/sair', {}).catch(() => {});   // o cabeçalho é montado antes de limpar
       conta = null;
       gravar('dl_conta', null);
+      guardarFavoritos([]);
       // Aparelho pode ser compartilhado: some também com o nome e o telefone.
       rascunho = {};
       gravar('dl_rascunho', null);
@@ -465,11 +581,13 @@ window.Loja = (() => {
           <h2 id="loja-titulo"></h2><button id="loja-fechar" data-acao="fechar" aria-label="Fechar">✕</button></header>
         <div class="loja-corpo" id="loja-corpo"></div>
       </aside>
+      <div class="loja-convite" id="loja-convite" role="dialog" aria-modal="true" aria-labelledby="loja-convite-titulo" aria-hidden="true"></div>
       <div class="loja-aviso" id="loja-aviso" role="status"></div>`);
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-acao]');
       if (b && ACOES[b.dataset.acao]) { e.preventDefault(); ACOES[b.dataset.acao](b); }
     });
+    $('loja-convite').addEventListener('click', e => { if (e.target.id === 'loja-convite') fecharConvite(); });
     document.addEventListener('submit', e => {
       if (!e.target.dataset.form) return;
       e.preventDefault();
@@ -482,10 +600,11 @@ window.Loja = (() => {
       if (erro && !ocupado) erro.innerHTML = '';
     });
     document.addEventListener('keydown', e => {
-      if (!tela) return;
-      if (e.key === 'Escape') { e.stopPropagation(); fechar(); }
+      const convite = $('loja-convite').classList.contains('aberto');
+      if (!tela && !convite) return;
+      if (e.key === 'Escape') { e.stopPropagation(); convite ? fecharConvite() : fechar(); }
       if (e.key === 'Tab') {
-        const f = [...$('loja-painel').querySelectorAll('button, a[href], input, textarea')].filter(x => !x.disabled && x.offsetParent);
+        const f = [...$(convite ? 'loja-convite' : 'loja-painel').querySelectorAll('button, a[href], input, textarea')].filter(x => !x.disabled && x.offsetParent);
         const ponta = e.shiftKey ? f[0] : f[f.length - 1];
         if (document.activeElement === ponta) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
       }
@@ -505,7 +624,8 @@ window.Loja = (() => {
   });
 
   return {
-    abrir, catalogoPronto,
+    abrir, catalogoPronto, coracao, favoritar,
+    aberta: () => !!tela || $('loja-convite').classList.contains('aberto'),
     botao: (p, classe) => `<button class="loja-add ${classe}" aria-label="Adicionar ${esc(p.name)} ao carrinho"
       onclick="event.stopPropagation();Loja.adicionar('${esc(p.id)}')">🛍️ <span>Adicionar</span></button>`,
     adicionar,

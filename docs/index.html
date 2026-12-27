@@ -479,58 +479,75 @@
     }
 
     /* ── Categories ── */
+    /* O desenho da categoria mora num medalhão: o mesmo no filtro, na lista do
+       celular e no título de cada grupo de peças. */
+    .cat-medal {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: var(--medal, 84px);
+      height: var(--medal, 84px);
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(var(--white), var(--pink-pale)) padding-box,
+        linear-gradient(140deg, var(--gold), var(--pink-light) 45%, var(--pink-mid)) border-box;
+      box-shadow: 0 6px 18px rgba(168,57,90,0.10);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .cat-medal .ic { width: 62%; height: 62%; transition: transform 0.45s var(--ease); }
+
+    .active > .cat-medal {
+      --ic-linha: #fff;
+      --ic-rosa: rgba(255,255,255,0.25);
+      --ic-ouro: #f3dca8;
+      --ic-branco: rgba(255,255,255,0.12);
+      background:
+        linear-gradient(140deg, var(--pink-dark), var(--pink)) padding-box,
+        linear-gradient(140deg, var(--gold), #f3dca8, var(--gold)) border-box;
+      box-shadow: 0 10px 26px rgba(168,57,90,0.35);
+    }
+
     .categories-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 24px 12px;
       justify-content: center;
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
 
     .cat-btn {
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 7px;
-      padding: 10px 24px;
-      border-radius: 50px;
-      border: 1.5px solid var(--border);
-      background: var(--white);
+      gap: 10px;
+      width: 112px;
+      padding: 0;
+      border: none;
+      background: none;
       color: var(--text-soft);
       cursor: pointer;
-      font-size: 0.84rem;
-      font-family: inherit;
-      font-weight: 500;
-      transition: all 0.25s var(--ease);
-      position: relative;
-      overflow: hidden;
+      font: 500 0.82rem/1.3 'DM Sans', sans-serif;
+      text-align: center;
     }
+    .cat-btn:hover .cat-medal { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(168,57,90,0.2); }
+    .cat-btn:hover .ic { transform: rotate(-7deg) scale(1.08); }
+    .cat-btn.active { color: var(--pink-dark); font-weight: 600; }
+    .cat-btn:focus-visible, .cat-option:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 16px; }
 
-    .cat-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, var(--pink-dark), var(--pink));
-      opacity: 0;
-      transition: opacity 0.25s;
+    /* Título de cada grupo de peças na vitrine */
+    .cat-head {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 30px;
+      --medal: 66px;
     }
-
-    .cat-btn span { position: relative; z-index: 1; }
-
-    .cat-btn:hover {
-      border-color: var(--pink-mid);
-      color: var(--pink-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 16px rgba(212,96,126,0.15);
-    }
-
-    .cat-btn.active {
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(168,57,90,0.3);
-      transform: translateY(-2px);
-    }
-
-    .cat-btn.active::before { opacity: 1; }
+    .cat-head:first-child { margin-top: 0; }
+    .cat-head h3 { font: 400 1.75rem/1.15 'Cormorant Garamond', serif; color: var(--text); }
+    .cat-head small { font-size: 0.8rem; color: var(--text-soft); }
+    .cat-head::after { content: ''; flex: 1; min-width: 20px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
 
     /* ── Seletor de categoria (celular) ──────────────────────────────────
        Escondido no desktop, onde as pílulas acima cabem e funcionam bem. */
@@ -558,14 +575,11 @@
 
     .cat-trigger-icon {
       flex-shrink: 0;
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: var(--pink-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
+      width: 46px;
+      height: 46px;
+      padding: 7px;
+      border-radius: 50%;
+      background: var(--pink-pale);
     }
 
     .cat-trigger-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
@@ -677,71 +691,33 @@
     .cat-sheet-list {
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 8px 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 16px 12px 20px;
+      --medal: 68px;
     }
 
     .cat-option {
-      width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 13px;
-      /* 58px de altura: alvo de toque confortável, sem precisar mirar. */
-      padding: 10px 12px;
-      min-height: 58px;
+      padding: 10px 4px;
       border: none;
-      border-radius: 16px;
+      border-radius: 18px;
       background: transparent;
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.18s var(--ease);
-    }
-
-    .cat-option:active { background: var(--pink-pale); }
-
-    .cat-option-icon {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--pink-pale);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      transition: background 0.18s var(--ease);
-    }
-
-    .cat-option-name {
-      flex: 1;
-      min-width: 0;
-      font-size: 0.95rem;
-      font-weight: 500;
       color: var(--text);
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
     }
-
-    .cat-option-count {
-      flex-shrink: 0;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cat-option-check {
-      flex-shrink: 0;
-      width: 20px;
-      opacity: 0;
-      color: var(--pink-dark);
-      font-weight: 700;
-    }
-
-    .cat-option.active { background: var(--pink-light); }
-    .cat-option.active .cat-option-icon { background: var(--white); }
-    .cat-option.active .cat-option-name { color: var(--pink-dark); font-weight: 600; }
-    .cat-option.active .cat-option-check { opacity: 1; }
+    .cat-option:active { background: var(--pink-pale); }
+    .cat-option-name { margin-top: 9px; font-size: 0.82rem; font-weight: 500; line-height: 1.25; }
+    .cat-option-count { margin-top: 2px; font-size: 0.74rem; color: var(--text-soft); }
+    .cat-option.active .cat-option-name { color: var(--pink-dark); font-weight: 700; }
 
     @media (prefers-reduced-motion: reduce) {
-      .cat-sheet, .cat-sheet-backdrop { transition: none; }
+      .cat-sheet, .cat-sheet-backdrop, .cat-medal, .cat-medal .ic { transition: none; }
     }
 
     /* ── Products grid ── */
@@ -809,6 +785,62 @@
     }
 
     .product-card:hover .img-placeholder { transform: scale(1.06); }
+    .img-placeholder .ic { width: 46%; height: 46%; }
+
+    /* Várias fotos no cartão: desliza com o dedo ou pelas setas. */
+    .card-fotos {
+      display: flex;
+      height: 100%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .card-fotos::-webkit-scrollbar { display: none; }
+    .card-fotos .product-img { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+    .product-card:hover .card-fotos .product-img { transform: none; }
+
+    .card-seta {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 44px; height: 56px;
+      margin-top: -28px;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: grid; place-items: center;
+    }
+    /* O círculo é menor que a área de toque. */
+    .card-seta span {
+      display: grid; place-items: center;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      color: var(--pink-dark);
+      font-size: 0.8rem;
+      box-shadow: 0 2px 10px rgba(42,21,32,0.18);
+      transition: background 0.2s, color 0.2s;
+    }
+    .card-seta:hover span, .card-seta:focus-visible span { background: var(--pink-dark); color: #fff; }
+    .card-seta.ant { left: 2px; }
+    .card-seta.prox { right: 2px; }
+
+    .card-pontos {
+      position: absolute;
+      left: 50%; bottom: 10px;
+      z-index: 2;
+      display: flex;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 20px;
+      background: rgba(42,21,32,0.35);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .card-pontos i { width: 6px; height: 6px; border-radius: 6px; background: rgba(255,255,255,0.6); transition: width 0.25s, background 0.25s; }
+    .card-pontos i.on { width: 15px; background: #fff; }
 
     .card-overlay {
       position: absolute;
@@ -819,7 +851,9 @@
       display: flex;
       align-items: flex-end;
       padding: 20px;
+      pointer-events: none;   /* o dedo precisa alcançar as fotos embaixo */
     }
+    .card-fotos ~ .card-overlay { padding-bottom: 34px; }
 
     .product-card:hover .card-overlay { opacity: 1; }
 
@@ -865,21 +899,9 @@
 
     .card-fav {
       position: absolute;
-      top: 14px; right: 14px;
-      width: 34px; height: 34px;
-      background: rgba(255,255,255,0.9);
-      backdrop-filter: blur(8px);
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem;
-      transition: all 0.2s;
-      opacity: 0;
+      top: 8px; right: 8px;
+      z-index: 3;
     }
-
-    .product-card:hover .card-fav { opacity: 1; }
-    .card-fav:hover { background: var(--pink-light); transform: scale(1.1); }
 
     .product-info { padding: 18px 20px 22px; }
 
@@ -1039,6 +1061,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 6rem;
     }
+    .modal-img-placeholder .ic { width: 34%; height: 60%; }
 
     /* ── Galeria do produto ─────────────────────────────────────────────── */
     .modal-img-wrap { cursor: zoom-in; }
@@ -1686,9 +1709,23 @@
       .section-heading { margin-bottom: 32px; }
       .section-heading h2 { font-size: 1.9rem; }
 
-      /* No celular as pílulas dão lugar ao seletor em folha: a faixa rolável
-         mostrava duas categorias por vez e escondia o resto. */
-      .categories-bar { display: none; }
+      /* No celular os medalhões viram uma faixa que desliza, e o seletor logo
+         abaixo abre a lista inteira de uma vez. */
+      .categories-bar {
+        --medal: 64px;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 4px;
+        margin: 0 -16px 18px;
+        padding: 6px 12px 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .categories-bar::-webkit-scrollbar { display: none; }
+      .cat-btn { flex: 0 0 82px; width: 82px; gap: 7px; font-size: 0.72rem; }
+      .cat-head { --medal: 54px; gap: 12px; margin-top: 22px; }
+      .cat-head h3 { font-size: 1.4rem; }
+      .card-badge { top: 10px; left: 10px; padding: 4px 9px; font-size: 0.58rem; }
       .cat-trigger { display: flex; margin-bottom: 26px; }
       .cat-sheet, .cat-sheet-backdrop { display: block; }
       .cat-sheet { display: flex; }
@@ -1727,8 +1764,9 @@
     /* Smooth momentum scroll */
     .categories-bar, .modal { -webkit-overflow-scrolling: touch; }
   </style>
-  <link rel="stylesheet" href="loja.css?v=1">
-  <script src="loja.js?v=1"></script>
+  <link rel="stylesheet" href="loja.css?v=2">
+  <script src="icones.js?v=1"></script>
+  <script src="loja.js?v=2"></script>
 </head>
 <body>
 
@@ -1757,6 +1795,7 @@
       <a href="#historia">Nossa história</a>
     </nav>
     <div class="loja-topo">
+      <button data-acao="favoritos" aria-label="Meus favoritos" title="Meus favoritos">🤍</button>
       <button data-acao="conta" aria-label="Minha conta e pedidos" title="Minha conta e pedidos">👤</button>
       <button data-acao="carrinho" aria-label="Carrinho" title="Carrinho">🛍️<span class="loja-badge" hidden></span></button>
     </div>
@@ -1778,6 +1817,9 @@
     <nav class="drawer-nav">
       <a href="#catalogo" class="ripple-container" onclick="closeDrawer()">
         <span class="nav-icon">💍</span> Catálogo
+      </a>
+      <a href="#" class="ripple-container" data-acao="favoritos" onclick="closeDrawer()">
+        <span class="nav-icon">💗</span> Meus favoritos
       </a>
       <a href="#historia" class="ripple-container" onclick="closeDrawer()">
         <span class="nav-icon">🤍</span> Nossa história
@@ -1888,7 +1930,7 @@
          categorias por vez numa tela de telefone, então não dá para descobrir
          o que existe sem arrastar. Aqui um toque abre a lista inteira. -->
     <button class="cat-trigger" id="cat-trigger" aria-haspopup="dialog" aria-expanded="false">
-      <span class="cat-trigger-icon" id="cat-trigger-icon">✨</span>
+      <span class="cat-trigger-icon" id="cat-trigger-icon"></span>
       <span class="cat-trigger-text">
         <span class="cat-trigger-label">Categoria</span>
         <span class="cat-trigger-value" id="cat-trigger-value">Todos</span>
@@ -2121,28 +2163,11 @@
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
   // ── Data ──
-  const CATEGORY_ICONS = {
-    'Pulseiras':'📿','Colares':'📿','Chaveiros':'🔑',
-    'Brincos':'✨','Japamalas':'🧿','Enfeites 3D':'🎀',
-    // Categorias em uso hoje. Sem entrada aqui, a categoria cai no 💍 genérico
-    // — o que ficava evidente no seletor novo, onde o ícone aparece grande.
-    'Acessórios de cabelo':'🎀','Amuletos':'🧿','Brincos 3D':'💎',
-    'Brincos divertidos':'🌈','Marcador de páginas':'🔖',
-    'Pulseiras de aço inox':'📿'
-  };
-  const DEFAULT_ICON = '💍';
-
-  // As categorias podem ser renomeadas no painel; sem nome exato na tabela, o
-  // ícone sai da primeira palavra reconhecida.
-  const ICON_HINTS = [
-    [/cabelo/i, '🎀'], [/amuleto|japamala/i, '🧿'], [/pulseira|colar/i, '📿'],
-    [/chaveiro/i, '🔑'], [/marcador/i, '🔖'], [/brinco/i, '✨'],
-  ];
-  function iconFor(cat) {
-    if (CATEGORY_ICONS[cat]) return CATEGORY_ICONS[cat];
-    const dica = ICON_HINTS.find(([re]) => re.test(cat || ''));
-    return dica ? dica[1] : DEFAULT_ICON;
-  }
+  // Os desenhos ficam em icones.js. Vale o escolhido no painel; sem escolha,
+  // o que combina com o nome da categoria.
+  let categoryIcons = {};
+  const ICONE_TODOS = Icones.svg('novidade');
+  const iconFor = cat => Icones.svg(Icones.chave(cat, categoryIcons));
 
   function esc(texto) {
     return String(texto).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -2173,6 +2198,7 @@
       const res = await fetch('products.json?v=' + Date.now());
       const data = await res.json();
       allProducts = data.products || [];
+      categoryIcons = data.categoryIcons || {};
       if (data.contact) storeContact = Object.assign(storeContact, data.contact);
       applyStoreInfo(data.store || {});
       const cats = orderedCategories(data);
@@ -2205,9 +2231,9 @@
   function renderCategories(cats) {
     const bar = document.getElementById('categories-bar');
     bar.innerHTML = '';
-    const all = btn('all', '✨', 'Todos', true);
+    const all = btn('all', ICONE_TODOS, 'Todos', activeCategory === 'all');
     bar.appendChild(all);
-    cats.forEach(cat => bar.appendChild(btn(cat, iconFor(cat), cat, false)));
+    cats.forEach(cat => bar.appendChild(btn(cat, iconFor(cat), cat, cat === activeCategory)));
     renderCategorySheet(cats);
   }
 
@@ -2218,20 +2244,21 @@
       : allProducts.filter(p => p.category === cat).length;
   }
 
+  const pecas = n => n === 1 ? '1 peça' : n + ' peças';
+
   function renderCategorySheet(cats) {
     const list = document.getElementById('cat-sheet-list');
     if (!list) return;
 
-    const opcoes = [['all', '✨', 'Todos os produtos']].concat(
+    const opcoes = [['all', ICONE_TODOS, 'Todas']].concat(
       cats.map(c => [c, iconFor(c), c])
     );
 
     list.innerHTML = opcoes.map(([cat, icon, label]) => `
       <button class="cat-option${cat === activeCategory ? ' active' : ''}" data-cat="${esc(cat)}">
-        <span class="cat-option-icon">${icon}</span>
+        <span class="cat-medal">${icon}</span>
         <span class="cat-option-name">${esc(label)}</span>
-        <span class="cat-option-count">${countFor(cat)}</span>
-        <span class="cat-option-check" aria-hidden="true">✓</span>
+        <span class="cat-option-count">${pecas(countFor(cat))}</span>
       </button>`).join('');
 
     list.querySelectorAll('.cat-option').forEach(op => {
@@ -2248,10 +2275,9 @@
     if (!icon || !valor || !contagem) return;
 
     const todos = activeCategory === 'all';
-    icon.textContent = todos ? '✨' : iconFor(activeCategory);
+    icon.innerHTML = todos ? ICONE_TODOS : iconFor(activeCategory);
     valor.textContent = todos ? 'Todos os produtos' : activeCategory;
-    const n = countFor(activeCategory);
-    contagem.textContent = n === 1 ? '1 peça' : n + ' peças';
+    contagem.textContent = pecas(countFor(activeCategory));
   }
 
   function openCategorySheet() {
@@ -2281,9 +2307,10 @@
 
   function btn(cat, icon, label, active) {
     const b = document.createElement('button');
-    b.className = 'cat-btn ripple-container' + (active ? ' active' : '');
+    b.className = 'cat-btn' + (active ? ' active' : '');
+    b.setAttribute('aria-pressed', active);
     b.dataset.cat = cat;
-    b.innerHTML = `<span>${icon}</span><span>${esc(label)}</span>`;
+    b.innerHTML = `<span class="cat-medal">${icon}</span><span>${esc(label)}</span>`;
     b.onclick = () => setCategory(cat);
     return b;
   }
@@ -2296,9 +2323,14 @@
 
   function setCategory(cat) {
     activeCategory = cat;
-    document.querySelectorAll('.cat-btn').forEach(b =>
-      b.classList.toggle('active', b.dataset.cat === cat)
-    );
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      const ativa = b.dataset.cat === cat;
+      b.classList.toggle('active', ativa);
+      b.setAttribute('aria-pressed', ativa);
+      // Na faixa do celular, traz a escolhida para o meio. scrollIntoView
+      // moveria também a página.
+      if (ativa) b.parentNode.scrollTo({ left: b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    });
     document.querySelectorAll('.cat-option').forEach(o =>
       o.classList.toggle('active', o.dataset.cat === cat)
     );
@@ -2382,16 +2414,16 @@
       return;
     }
 
+    let grupo = null;
     grid.innerHTML = filtered.map((p, i) => {
       const icon = iconFor(p.category);
       const isNew = i < 2;
-      return `<div class="product-card ripple-container" id="produto-${p.id}" style="animation-delay:${i * 60}ms" onclick="openModal('${p.id}')">
+      // Na busca as categorias se misturam, então não há grupo para intitular.
+      const titulo = !searchTerm && p.category !== grupo ? tituloCategoria(p.category, filtered) : '';
+      grupo = p.category;
+      return titulo + `<div class="product-card ripple-container" id="produto-${p.id}" style="animation-delay:${i % 8 * 60}ms" onclick="openModal('${p.id}')">
         <div class="card-img-wrap">
-          ${p.image
-            ? (p.image.startsWith('data:image/svg')
-                ? `<div class="product-img svg-bg" style="background-image:url('${p.image}')"></div>`
-                : `<img class="product-img" src="${p.image}" alt="${p.name}" loading="lazy">`)
-            : `<div class="img-placeholder">${icon}</div>`}
+          ${fotosDoCartao(p, icon)}
           <div class="card-overlay">
             <div class="overlay-cta">
               Ver detalhes
@@ -2399,11 +2431,11 @@
             </div>
           </div>
           ${isNew ? `<span class="card-badge">Novo</span>` : ''}
-          <button class="card-fav" onclick="event.stopPropagation()">🤍</button>
+          ${Loja.coracao(p, 'card-fav')}
         </div>
         <div class="product-info">
           ${p.category ? `<div class="product-cat">${esc(p.category)}</div>` : ''}
-          <div class="product-name">${p.name}</div>
+          <div class="product-name">${esc(p.name)}</div>
           ${p.description ? `<div class="product-desc">${p.description}</div>` : ''}
           <div class="product-footer">
             ${p.price ? `<div class="product-price">${formatPrice(p.price)}</div>` : ''}
@@ -2427,34 +2459,102 @@
     });
   }
 
+  function tituloCategoria(cat, lista) {
+    return `<div class="cat-head">
+      <span class="cat-medal">${iconFor(cat)}</span>
+      <div><h3>${esc(cat || 'Outras peças')}</h3><small>${pecas(lista.filter(p => p.category === cat).length)}</small></div>
+    </div>`;
+  }
+
+  // ─── Fotos no cartão ───────────────────────────────────────────────────
+  const fotosDe = p => (p.images && p.images.length) ? p.images : (p.image ? [p.image] : []);
+
+  function fotosDoCartao(p, icon) {
+    const fotos = fotosDe(p);
+    if (!fotos.length) return `<div class="img-placeholder">${icon}</div>`;
+    const capa = `<img class="product-img" src="${esc(fotos[0])}" alt="${esc(p.name)}" loading="lazy">`;
+    if (fotos.length === 1) return capa;
+    // As demais só baixam quando alguém mexe no cartão: a vitrine tem muitas
+    // peças, e carregar tudo pesaria no plano de dados de quem visita.
+    return `<div class="card-fotos">${capa}${fotos.slice(1).map((f, i) =>
+        `<img class="product-img" data-src="${esc(f)}" alt="${esc(p.name)}, foto ${i + 2}">`).join('')}</div>
+      <button class="card-seta ant" aria-label="Foto anterior de ${esc(p.name)}" onclick="event.stopPropagation();trocarFoto(this,-1)"><span>&#10094;</span></button>
+      <button class="card-seta prox" aria-label="Próxima foto de ${esc(p.name)}" onclick="event.stopPropagation();trocarFoto(this,1)"><span>&#10095;</span></button>
+      <div class="card-pontos" aria-hidden="true">${fotos.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>`;
+  }
+
+  function carregarFotos(trilho) {
+    trilho.querySelectorAll('[data-src]').forEach(img => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+  }
+
+  const fotoAtual = trilho => Math.round(trilho.scrollLeft / (trilho.clientWidth || 1));
+
+  function trocarFoto(botao, passo) {
+    const trilho = botao.parentNode.querySelector('.card-fotos');
+    carregarFotos(trilho);
+    // Toques seguidos contam a partir do destino, não de onde a animação está.
+    const de = Date.now() < (trilho.fim || 0) ? trilho.alvo : fotoAtual(trilho);
+    const total = trilho.children.length;
+    trilho.alvo = (de + passo + total) % total;
+    trilho.fim = Date.now() + 600;
+    trilho.scrollTo({
+      left: trilho.alvo * trilho.clientWidth,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+
+  {
+    const grid = document.getElementById('products-grid');
+    const acordar = e => {
+      const wrap = e.target.closest('.card-img-wrap');
+      const trilho = wrap && wrap.querySelector('.card-fotos');
+      if (trilho) carregarFotos(trilho);
+    };
+    grid.addEventListener('pointerover', acordar);
+    grid.addEventListener('touchstart', acordar, { passive: true });
+    // "scroll" não sobe pela página; por isso a captura.
+    grid.addEventListener('scroll', e => {
+      if (!e.target.classList.contains('card-fotos')) return;
+      const i = fotoAtual(e.target);
+      e.target.parentNode.querySelectorAll('.card-pontos i').forEach((p, j) => p.classList.toggle('on', i === j));
+    }, true);
+  }
+
   function openModal(id) {
     const p = allProducts.find(x => x.id === id);
     if (!p) return;
+    // O detalhe abre na foto que a pessoa estava vendo no cartão.
+    const cartao = document.getElementById('produto-' + id);
+    const trilho = cartao && cartao.querySelector('.card-fotos');
     const icon = iconFor(p.category);
     document.getElementById('modal-content').innerHTML = `
       <div class="modal-img-wrap" id="gal-wrap"></div>
       <div class="gal-thumbs" id="gal-thumbs"></div>
       <div class="modal-body">
         ${p.category ? `<div class="modal-cat">${esc(p.category)}</div>` : ''}
-        <div class="modal-name">${p.name}</div>
+        <div class="modal-name">${esc(p.name)}</div>
         ${p.description ? `<div class="modal-desc">${p.description}</div>` : ''}
         <div class="modal-footer-row">
-          ${p.price ? `<div class="modal-price">${formatPrice(p.price)}</div>` : ''}
+          ${p.price ? `<div class="modal-price">${formatPrice(p.price)}</div>` : '<span></span>'}
+          ${Loja.coracao(p, '')}
         </div>
         ${Loja.botao(p, 'grande')}
         ${interestButtonHTML(p, 'modal-interest')}
       </div>`;
     document.getElementById('modal-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
-    montarGaleria(p, icon);
+    montarGaleria(p, icon, trilho ? fotoAtual(trilho) : 0);
   }
 
   // ─── Galeria do produto ────────────────────────────────────────────────
-  let galFotos = [], galIdx = 0, galNome = '', galIcone = '';
+  let galFotos = [], galIdx = 0, galNome = '', galIcone = '', galToque = null;
 
-  function montarGaleria(p, icon) {
-    galFotos = (p.images && p.images.length) ? p.images : (p.image ? [p.image] : []);
-    galIdx = 0;
+  function montarGaleria(p, icon, inicio) {
+    galFotos = fotosDe(p);
+    galIdx = Math.min(inicio, Math.max(0, galFotos.length - 1));
     galNome = p.name || '';
     galIcone = icon;
     desenharGaleria();
@@ -2478,12 +2578,23 @@
     wrap.innerHTML = `
       ${ehSvg
         ? `<div class="modal-img svg-bg" style="background-image:url('${src}')"></div>`
-        : `<img class="modal-img" src="${src}" alt="${galNome}">`}
+        : `<img class="modal-img" src="${esc(src)}" alt="${esc(galNome)}">`}
       ${galFotos.length > 1 ? `
         <button class="gal-seta ant" data-passo="-1" aria-label="Foto anterior">&#10094;</button>
         <button class="gal-seta prox" data-passo="1" aria-label="Próxima foto">&#10095;</button>
         <span class="gal-contador">${galIdx + 1}/${galFotos.length}</span>` : ''}
       <span class="gal-lupa">&#128269; ampliar</span>`;
+
+    // Deslizar com o dedo troca a foto; o toque simples continua ampliando.
+    wrap.ontouchstart = e => { galToque = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; };
+    wrap.ontouchend = e => {
+      if (!galToque) return;
+      const dx = e.changedTouches[0].clientX - galToque[0], dy = e.changedTouches[0].clientY - galToque[1];
+      galToque = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      e.preventDefault();
+      passarFoto(dx < 0 ? 1 : -1);
+    };
 
     wrap.onclick = e => {
       const seta = e.target.closest('.gal-seta');
@@ -2493,8 +2604,8 @@
 
     thumbs.innerHTML = galFotos.length > 1
       ? galFotos.map((f, i) => `
-          <button class="gal-thumb${i === galIdx ? ' ativa' : ''}" data-i="${i}">
-            <img src="${f}" alt="">
+          <button class="gal-thumb${i === galIdx ? ' ativa' : ''}" data-i="${i}" aria-label="Ver foto ${i + 1}">
+            <img src="${esc(f)}" alt="">
           </button>`).join('')
       : '';
     thumbs.querySelectorAll('.gal-thumb').forEach(b => {
@@ -2512,7 +2623,12 @@
   document.getElementById('modal-overlay').addEventListener('click', e => {
     if (e.target === document.getElementById('modal-overlay')) closeModal();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (!document.getElementById('modal-overlay').classList.contains('open') || Loja.aberta()) return;
+    if (e.key === 'ArrowRight') passarFoto(1);
+    if (e.key === 'ArrowLeft') passarFoto(-1);
+  });
 
   function closeModal() {
     document.getElementById('modal-overlay').classList.remove('open');
@@ -2647,8 +2763,8 @@
     document.addEventListener('keydown', e => {
       if (!zOverlay().classList.contains('open')) return;
       if (e.key === 'Escape') { e.stopPropagation(); fecharZoom(); }
-      if (e.key === 'ArrowRight') zoomIr(galIdx + 1);
-      if (e.key === 'ArrowLeft') zoomIr(galIdx - 1);
+      if (e.key === 'ArrowRight') { e.stopPropagation(); zoomIr(galIdx + 1); }
+      if (e.key === 'ArrowLeft') { e.stopPropagation(); zoomIr(galIdx - 1); }
     }, true);
   }
 

@@ -1,5 +1,6 @@
 import os
 import io
+import re
 import json
 import hmac
 import time
@@ -39,6 +40,7 @@ CONFIG_JSON = BASE_DIR / "config.json"
 _key_path = os.environ.get("PUBLISH_KEY_PATH", "").strip()
 PUBLISH_KEY = Path(_key_path).expanduser() if _key_path else BASE_DIR.parent / "chave" / "publicar"
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+MAX_FOTOS = 5  # por peça; a tela do painel usa o mesmo número
 
 # ─── Config (admin-only settings; NÃO publicado no site público) ──────────────
 DEFAULT_CONFIG = {
@@ -66,6 +68,7 @@ DEFAULT_CATALOG = {
     },
     "categories": [],         # a ordem da lista é a prioridade no site
     "pinnedCategories": [],   # fixadas: aparecem antes das demais
+    "categoryIcons": {},      # desenho escolhido; sem ele, o site sugere pelo nome
     "products": [],
 }
 
@@ -267,6 +270,8 @@ def _normalize(data):
     data["categories"] = list(dict.fromkeys((data.get("categories") or []) + usadas))
     fixadas = data.get("pinnedCategories") or []
     data["pinnedCategories"] = [c for c in data["categories"] if c in fixadas]
+    icones = data.get("categoryIcons") or {}
+    data["categoryIcons"] = {c: icones[c] for c in data["categories"] if icones.get(c)}
     return data
 
 
@@ -384,13 +389,20 @@ def _store_images(product_id, files):
     return refs
 
 
-def _uploaded_photos(product_id):
-    """Fotos enviadas no formulário, aceitando o campo antigo de foto única."""
-    arquivos = list(request.files.getlist("images"))
-    unica = request.files.get("image")
-    if unica and unica.filename:
-        arquivos.append(unica)
-    return _store_images(product_id, arquivos)
+def _arquivos_enviados():
+    """Fotos do formulário, aceitando o campo antigo de foto única."""
+    arquivos = request.files.getlist("images") + request.files.getlist("image")
+    return [f for f in arquivos if f and f.filename]
+
+
+def _problema_nas_fotos(arquivos, mantidas=0, limite=MAX_FOTOS):
+    """Confere antes de gravar: recusar depois deixaria arquivo solto no disco."""
+    for f in arquivos:
+        if Path(f.filename).suffix.lower() not in ALLOWED_EXTENSIONS:
+            return f"A foto {f.filename} está num formato que o site não abre. Use JPG, PNG ou WEBP."
+    if mantidas + len(arquivos) > limite:
+        return f"Cada peça pode ter até {MAX_FOTOS} fotos."
+    return None
 
 
 def _remove_image(image_ref):
@@ -471,6 +483,10 @@ def update_story_photo():
 
 @app.route("/api/products", methods=["POST"])
 def add_product():
+    arquivos = _arquivos_enviados()
+    problema = _problema_nas_fotos(arquivos)
+    if problema:
+        return _erro(problema)
     data = load_data()
     product = {
         "id": str(uuid.uuid4()),
@@ -482,7 +498,7 @@ def add_product():
         "images": [],
     }
 
-    product["images"] = _uploaded_photos(product["id"])
+    product["images"] = _store_images(product["id"], arquivos)
     product["image"] = product["images"][0] if product["images"] else ""
 
     data["products"].append(product)
@@ -499,26 +515,34 @@ def update_product(product_id):
     if not product:
         return jsonify({"error": "Produto não encontrado"}), 404
 
+    # A tela manda, em imageOrder, as fotos que ficam e em que ordem. O que
+    # sumir dessa lista é apagado do disco. Assim remover, reordenar e
+    # acrescentar acontecem numa gravação só, sem rota separada para cada caso.
+    atuais = product.get("images") or []
+    ordem = request.form.get("imageOrder")
+    try:
+        pedidas = json.loads(ordem) if ordem is not None else atuais
+    except (ValueError, TypeError):
+        pedidas = atuais
+    if not isinstance(pedidas, list):
+        pedidas = atuais
+
+    arquivos = _arquivos_enviados()
+    # Peça antiga com fotos demais ainda pode ser editada, só não cresce.
+    problema = _problema_nas_fotos(
+        arquivos, sum(1 for ref in atuais if ref in pedidas), max(MAX_FOTOS, len(atuais)))
+    if problema:
+        return _erro(problema)
+
     product["name"] = request.form.get("name", product["name"]).strip()
     product["description"] = request.form.get("description", product["description"]).strip()
     product["price"] = request.form.get("price", product["price"]).strip()
     product["category"] = request.form.get("category", product["category"]).strip()
 
-    # A tela manda, em imageOrder, as fotos que ficam e em que ordem. O que
-    # sumir dessa lista é apagado do disco. Assim remover, reordenar e
-    # acrescentar acontecem numa gravação só, sem rota separada para cada caso.
-    atuais = product.get("images") or []
-    novas = _uploaded_photos(product_id)
-
-    ordem = request.form.get("imageOrder")
+    novas = _store_images(product_id, arquivos)
     if ordem is None:
         final = atuais + novas
     else:
-        try:
-            pedidas = json.loads(ordem)
-        except (ValueError, TypeError):
-            pedidas = atuais
-
         # A tela não conhece o nome das fotos que estão subindo agora, então
         # marca o lugar delas com __nova__N, na ordem em que foram anexadas.
         # É isso que permite uma foto recém-escolhida já entrar como capa.
@@ -582,17 +606,47 @@ def _categoria_igual(data, nome, ignorar=None):
                  if c != ignorar and c.casefold() == nome.casefold()), None)
 
 
+def _guardar_icone(data, nome, icone):
+    """Vazio volta para a sugestão pelo nome, que é feita em docs/icones.js."""
+    if icone:
+        data["categoryIcons"][nome] = icone
+    else:
+        data["categoryIcons"].pop(nome, None)
+
+
+def _icone_valido(icone):
+    return isinstance(icone, str) and re.fullmatch(r"[a-z0-9-]{0,40}", icone)
+
+
 @app.route("/api/categories", methods=["POST"])
 def add_category():
-    nome = _nome_categoria((request.json or {}).get("name"))
+    body = request.json or {}
+    nome, icone = _nome_categoria(body.get("name")), body.get("icon", "")
     if not nome:
         return _erro("Informe o nome da categoria.")
+    if not _icone_valido(icone):
+        return _erro("Desenho inválido.")
     data = load_data()
     if _categoria_igual(data, nome):
         return _erro("Já existe uma categoria com esse nome.", 409)
     data["categories"].append(nome)
+    _guardar_icone(data, nome, icone)
     save_data(data)
     return jsonify({"ok": True, "aviso": _auto_publicar(f"Criar categoria {nome}")})
+
+
+@app.route("/api/categories/icon", methods=["POST"])
+def set_category_icon():
+    body = request.json or {}
+    nome, icone = body.get("name"), body.get("icon", "")
+    if not _icone_valido(icone):
+        return _erro("Desenho inválido.")
+    data = load_data()
+    if nome not in data["categories"]:
+        return _erro("Categoria não encontrada. Recarregue a página.", 404)
+    _guardar_icone(data, nome, icone)
+    save_data(data)
+    return jsonify({"ok": True, "aviso": _auto_publicar(f"Trocar o desenho de {nome}")})
 
 
 @app.route("/api/categories", methods=["PUT"])
@@ -627,6 +681,8 @@ def rename_category():
 
     for chave in ("categories", "pinnedCategories"):
         data[chave] = [novo if c == antigo else c for c in data[chave]]
+    if antigo in data["categoryIcons"]:
+        data["categoryIcons"][novo] = data["categoryIcons"].pop(antigo)
     for p in data["products"]:
         if p.get("category") == antigo:
             p["category"] = novo
@@ -795,6 +851,11 @@ def _merge_catalog(base, remote, local):
 
     bp, rp, lp = (c.get("pinnedCategories", []) for c in (base, remote, local))
     merged["pinnedCategories"] = lp if set(lp) != set(bp) else rp
+
+    # Desenhos: cada categoria segue o lado que mexeu nela; nos dois, quem publica.
+    bi, ri, li = (c.get("categoryIcons", {}) for c in (base, remote, local))
+    merged["categoryIcons"] = {c: (li if li.get(c) != bi.get(c) else ri).get(c)
+                               for c in {**ri, **li}}
     return _normalize(merged)
 
 

@@ -3,7 +3,7 @@
 Ao contrário do catálogo, nada daqui vai para o GitHub: o repositório é
 público, e estes são dados pessoais. Tudo vive num Postgres apontado por
 DATABASE_URL, que só é acionado quando alguém compra, entra na conta,
-acompanha um pedido ou abre a página Pedidos do painel.
+acompanha um pedido, marca um favorito ou abre a página Pedidos do painel.
 
 Dois grupos de rotas:
   /loja/api/...     públicas, chamadas pelo site (outro domínio, via CORS)
@@ -34,6 +34,7 @@ STATUS = {
 
 MAX_ITENS = 50
 MAX_QTD = 99
+MAX_FAVORITOS = 300
 SENHA_MIN = 8
 SESSAO_DIAS = 90
 POR_PAGINA = 50
@@ -123,6 +124,12 @@ CREATE TABLE IF NOT EXISTS order_events (
     created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS order_events_order ON order_events (order_id, id);
+CREATE TABLE IF NOT EXISTS favorites (
+    customer_id bigint NOT NULL REFERENCES customers ON DELETE CASCADE,
+    product_id  text NOT NULL,
+    created_at  timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (customer_id, product_id)
+);
 """
 
 _esquema_pronto = False
@@ -307,6 +314,18 @@ def _cliente(conn, obrigatorio=True):
     return linha
 
 
+def _favoritos(conn, c):
+    return [r["product_id"] for r in conn.execute(
+        "SELECT product_id FROM favorites WHERE customer_id = %s "
+        "ORDER BY created_at DESC, product_id", (c["id"],)).fetchall()]
+
+
+def _entrou(conn, c):
+    # Os favoritos vão junto para o site não precisar de outra ida ao banco.
+    return jsonify({"ok": True, "token": _abrir_sessao(conn, c["id"]),
+                    "customer": _cliente_json(c), "favorites": _favoritos(conn, c)})
+
+
 def _cliente_json(c):
     return {"name": c["name"], "email": c["email"], "phone": c["phone"]}
 
@@ -457,7 +476,7 @@ def criar_conta():
         if not c:
             raise Falha("Já existe uma conta com esse "
                         + ("e-mail" if email else "telefone") + ". Tente entrar.", 409)
-        return jsonify({"ok": True, "token": _abrir_sessao(conn, c["id"]), "customer": _cliente_json(c)})
+        return _entrou(conn, c)
 
 
 @loja.route("/entrar", methods=["POST"])
@@ -473,7 +492,7 @@ def entrar():
                          (email, tel)).fetchone()
         if not check_password_hash(c["password_hash"] if c else _HASH_FALSO, senha) or not c:
             raise Falha("E-mail, telefone ou senha incorretos.", 401)
-        return jsonify({"ok": True, "token": _abrir_sessao(conn, c["id"]), "customer": _cliente_json(c)})
+        return _entrou(conn, c)
 
 
 @loja.route("/sair", methods=["POST"])
@@ -507,7 +526,37 @@ def meus_pedidos():
         linhas = conn.execute(
             "SELECT * FROM orders WHERE customer_id = %s ORDER BY id DESC LIMIT 200",
             (c["id"],)).fetchall()
-        return jsonify({"ok": True, "customer": _cliente_json(c), "orders": [_resumo(o) for o in linhas]})
+        return jsonify({"ok": True, "customer": _cliente_json(c), "orders": [_resumo(o) for o in linhas],
+                        "favorites": _favoritos(conn, c)})
+
+
+@loja.route("/favoritos")
+def ver_favoritos():
+    with banco() as conn:
+        return jsonify({"ok": True, "favorites": _favoritos(conn, _cliente(conn))})
+
+
+@loja.route("/favoritos", methods=["POST"])
+def marcar_favorito():
+    """Recebe o estado desejado (on), então repetir o envio não desfaz nada."""
+    d = _corpo()
+    pid, marcar = d.get("id"), d.get("on")
+    if not isinstance(pid, str) or not 0 < len(pid) <= 80 or "\x00" in pid or not isinstance(marcar, bool):
+        raise Falha("Dados inválidos.")
+    _limitar(("favorito", _ip()), 200, 600)
+    if marcar and not any(p.get("id") == pid for p in _ler_catalogo()["products"]):
+        raise Falha("Essa peça saiu do catálogo.", 404)
+    with banco() as conn:
+        c = _cliente(conn)
+        if marcar:
+            if len(_favoritos(conn, c)) >= MAX_FAVORITOS:
+                raise Falha("Sua lista de favoritos está cheia. Remova alguma peça primeiro.")
+            conn.execute("INSERT INTO favorites (customer_id, product_id) VALUES (%s, %s) "
+                         "ON CONFLICT DO NOTHING", (c["id"], pid))
+        else:
+            conn.execute("DELETE FROM favorites WHERE customer_id = %s AND product_id = %s",
+                         (c["id"], pid))
+        return jsonify({"ok": True})
 
 
 # ─── Rotas do operador (atrás da senha do painel) ─────────────────────────────

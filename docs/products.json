@@ -30,7 +30,8 @@
       "id": "a42fdd50-c0e7-4959-85cc-c0c93aafa589",
       "image": "images/a42fdd50-c0e7-4959-85cc-c0c93aafa589.png",
       "images": [
-        "images/a42fdd50-c0e7-4959-85cc-c0c93aafa589.png"
+        "images/a42fdd50-c0e7-4959-85cc-c0c93aafa589.png",
+        "images/a42fdd50-c0e7-4959-85cc-c0c93aafa589-ce0656cc.jpg"
       ],
       "name": "Brinco urso verde",
       "price": "10"
@@ -1065,5 +1066,6 @@
     "Conjuntos",
     "Pulseiras de aço inox",
     "Brincos 3D"
-  ]
+  ],
+  "categoryIcons": {}
 }

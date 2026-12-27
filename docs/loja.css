@@ -128,3 +128,5 @@
 .loja-convite :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 @media (max-height: 620px) { .loja-convite ul { display: none; } }
 @media (prefers-reduced-motion: reduce) { .loja-convite, .loja-convite .cartao { transition: none; } .loja-convite .arte b, .loja-coracao svg { animation: none !important; } }
+
+.loja-cod { margin-left: 8px; font-size: .72rem; letter-spacing: .05em; opacity: .8; }

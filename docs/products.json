@@ -34,7 +34,8 @@
         "images/a42fdd50-c0e7-4959-85cc-c0c93aafa589-ce0656cc.jpg"
       ],
       "name": "Brinco urso verde",
-      "price": "10"
+      "price": "10",
+      "code": "DL001"
     },
     {
       "category": "Brincos divertidos",
@@ -45,7 +46,8 @@
         "images/7a16f953-3726-4c46-a2d3-0fa0cb290bc7.png"
       ],
       "name": "Brinco gato roxo",
-      "price": "10"
+      "price": "10",
+      "code": "DL002"
     },
     {
       "category": "Brincos divertidos",
@@ -56,7 +58,8 @@
         "images/552e987d-b6d5-4f26-aee2-fddbe7e0f1c5.png"
       ],
       "name": "Brinco coelho",
-      "price": "10"
+      "price": "10",
+      "code": "DL003"
     },
     {
       "category": "Brincos divertidos",
@@ -67,7 +70,8 @@
         "images/f212d2fe-dc35-4314-bb4d-e0ee65979a1d.png"
       ],
       "name": "Brinco urso lilás",
-      "price": "10"
+      "price": "10",
+      "code": "DL004"
     },
     {
       "category": "Brincos divertidos",
@@ -78,7 +82,8 @@
         "images/c059c129-b84a-4e3e-99a0-19313f64871d.png"
       ],
       "name": "Brinco smile",
-      "price": "10"
+      "price": "10",
+      "code": "DL005"
     },
     {
       "category": "Brincos divertidos",
@@ -89,7 +94,8 @@
         "images/0ea71e9c-5b3a-4265-ba04-9df8e47f9434.png"
       ],
       "name": "Brinco guaraná",
-      "price": "10"
+      "price": "10",
+      "code": "DL006"
     },
     {
       "category": "Brincos divertidos",
@@ -100,7 +106,8 @@
         "images/552e920b-3e44-465e-a491-f0e248636000.png"
       ],
       "name": "Brinco sukita",
-      "price": "10"
+      "price": "10",
+      "code": "DL007"
     },
     {
       "category": "Brincos divertidos",
@@ -111,7 +118,8 @@
         "images/e92742b4-a1f2-4016-815f-c7b916a23927.png"
       ],
       "name": "Brinco coca",
-      "price": "10"
+      "price": "10",
+      "code": "DL008"
     },
     {
       "category": "Brincos divertidos",
@@ -122,7 +130,8 @@
         "images/428b90cb-e6a3-43ef-8e11-8bf112ed5ec8.png"
       ],
       "name": "Brinco sapo",
-      "price": "10"
+      "price": "10",
+      "code": "DL009"
     },
     {
       "category": "Acessórios de cabelo",
@@ -133,7 +142,8 @@
         "images/f6db0f00-e023-4379-a5a3-77c382684b92.png"
       ],
       "name": "Presilha urso",
-      "price": "10"
+      "price": "10",
+      "code": "DL010"
     },
     {
       "category": "Acessórios de cabelo",
@@ -144,7 +154,8 @@
         "images/f93bdfaa-1b15-44aa-9298-94438e971524.png"
       ],
       "name": "Presilha coelhinho cherry",
-      "price": "10"
+      "price": "10",
+      "code": "DL011"
     },
     {
       "category": "Acessórios de cabelo",
@@ -155,7 +166,8 @@
         "images/4e8ad137-7518-43f4-b62f-0b45d6e35695.png"
       ],
       "name": "Mini piranha cereja",
-      "price": "10"
+      "price": "10",
+      "code": "DL012"
     },
     {
       "category": "Amuletos",
@@ -166,7 +178,8 @@
         "images/88efd832-b140-4087-be35-4439da3dcee5.png"
       ],
       "name": "Amuleto prosperidade",
-      "price": "18"
+      "price": "18",
+      "code": "DL013"
     },
     {
       "category": "Amuletos",
@@ -177,7 +190,8 @@
         "images/cdecbeb8-3511-4015-9765-1621c5749385.png"
       ],
       "name": "Amuleto de proteção e boas energias",
-      "price": "18"
+      "price": "18",
+      "code": "DL014"
     },
     {
       "category": "Pulseiras de aço inox",
@@ -188,7 +202,8 @@
         "images/679e58ea-f8ad-42e1-9482-4414b7f43fc7.png"
       ],
       "name": "Pulseira coração vazado",
-      "price": "20"
+      "price": "20",
+      "code": "DL015"
     },
     {
       "category": "Pulseiras de aço inox",
@@ -199,7 +214,8 @@
         "images/61fb8b03-240d-4f8d-9de8-03facb58a5ca.png"
       ],
       "name": "Pulseira coração",
-      "price": "20"
+      "price": "20",
+      "code": "DL016"
     },
     {
       "category": "Pulseiras de aço inox",
@@ -210,7 +226,8 @@
         "images/3c4462d7-83e6-4a9a-a47f-14658d55cb67.png"
       ],
       "name": "Pulseira trevo",
-      "price": "20"
+      "price": "20",
+      "code": "DL017"
     },
     {
       "category": "Pulseiras de aço inox",
@@ -221,7 +238,8 @@
         "images/892530d2-8b1b-454c-beea-c673556f1eb4.png"
       ],
       "name": "Pulseira coroa",
-      "price": "20"
+      "price": "20",
+      "code": "DL018"
     },
     {
       "category": "Pulseiras de aço inox",
@@ -232,7 +250,8 @@
         "images/a675fce8-d02a-43b3-bfaa-99a0550caf60.png"
       ],
       "name": "Pulseira estrela",
-      "price": "20"
+      "price": "20",
+      "code": "DL019"
     },
     {
       "category": "Pulseiras de aço inox",
@@ -243,7 +262,8 @@
         "images/a01dc26a-7fc8-4a7b-92be-66465ad43952.png"
       ],
       "name": "Pulseira Butterfly",
-      "price": "20"
+      "price": "20",
+      "code": "DL020"
     },
     {
       "category": "Pulseiras de aço inox",
@@ -254,7 +274,8 @@
         "images/0bb7ca7f-c644-4628-ac86-ff9693e1681d.png"
       ],
       "name": "Pulseira cereja",
-      "price": "20"
+      "price": "20",
+      "code": "DL021"
     },
     {
       "category": "Acessórios de cabelo",
@@ -265,7 +286,8 @@
         "images/8ae3084a-ed5f-4a81-b1f0-8b7a50da96e2.png"
       ],
       "name": "Kit presilhas oncinha",
-      "price": "10"
+      "price": "10",
+      "code": "DL022"
     },
     {
       "category": "Acessórios de cabelo",
@@ -276,7 +298,8 @@
         "images/c6c1810c-4d10-4111-842b-f34af7cb8c7f.png"
       ],
       "name": "Kit elásticos de cabelo tons neutros",
-      "price": "5"
+      "price": "5",
+      "code": "DL023"
     },
     {
       "category": "Acessórios de cabelo",
@@ -287,7 +310,8 @@
         "images/4e829472-5390-4cf9-a4f1-9fb5411b361e.png"
       ],
       "name": "Piranha com cristais roxo",
-      "price": "10"
+      "price": "10",
+      "code": "DL024"
     },
     {
       "category": "Brincos 3D",
@@ -298,7 +322,8 @@
         "images/fc2d03de-74b0-4cfe-ade9-5c5446c2d307.png"
       ],
       "name": "Brinco patinha",
-      "price": "10"
+      "price": "10",
+      "code": "DL025"
     },
     {
       "category": "Brincos 3D",
@@ -309,7 +334,8 @@
         "images/09c7fb75-6482-409a-9268-f70db1286de8.png"
       ],
       "name": "Brinco sereia",
-      "price": "10"
+      "price": "10",
+      "code": "DL026"
     },
     {
       "category": "Brincos 3D",
@@ -320,7 +346,8 @@
         "images/0d661790-25da-4caf-bdec-dd29d4d71eea.png"
       ],
       "name": "Brinco lua e estrela",
-      "price": "10"
+      "price": "10",
+      "code": "DL027"
     },
     {
       "category": "Brincos 3D",
@@ -331,7 +358,8 @@
         "images/9b0f850d-673e-46fe-8d96-7e96735f0ec5.png"
       ],
       "name": "Brinco coração",
-      "price": "10"
+      "price": "10",
+      "code": "DL028"
     },
     {
       "category": "Brincos 3D",
@@ -342,7 +370,8 @@
         "images/6272a743-6d76-4dba-afad-c990b19f76e1.png"
       ],
       "name": "Brinco árvore da vida",
-      "price": "10"
+      "price": "10",
+      "code": "DL029"
     },
     {
       "category": "Brincos 3D",
@@ -353,7 +382,8 @@
         "images/f7f09dec-dc64-4932-b6ad-3924eef570c0.png"
       ],
       "name": "Brinco losango azul",
-      "price": "10"
+      "price": "10",
+      "code": "DL030"
     },
     {
       "category": "Brincos 3D",
@@ -364,7 +394,8 @@
         "images/85414b6b-718b-45a1-817c-17b902acd861.png"
       ],
       "name": "Brinco Lua e gato",
-      "price": "10"
+      "price": "10",
+      "code": "DL031"
     },
     {
       "category": "Brincos 3D",
@@ -375,7 +406,8 @@
         "images/d9c8cd09-dfbe-4869-ab28-cd96a4388e94.png"
       ],
       "name": "Brinco folha",
-      "price": "10"
+      "price": "10",
+      "code": "DL032"
     },
     {
       "category": "Brincos 3D",
@@ -386,7 +418,8 @@
         "images/fe6ffee9-dace-4646-b734-64e4bc53284c.png"
       ],
       "name": "Brinco abelha",
-      "price": "10"
+      "price": "10",
+      "code": "DL033"
     },
     {
       "category": "Marcador de páginas",
@@ -397,7 +430,8 @@
         "images/060101b0-573f-4dfa-aead-741a59c30428.jpg"
       ],
       "name": "Kit Marcador de páginas místico",
-      "price": "10"
+      "price": "10",
+      "code": "DL034"
     },
     {
       "category": "Marcador de páginas",
@@ -408,7 +442,8 @@
         "images/d67c3c2e-89ae-424d-95b5-a06b1e739d7d.png"
       ],
       "name": "Clips flor",
-      "price": "5"
+      "price": "5",
+      "code": "DL035"
     },
     {
       "category": "Marcador de páginas",
@@ -419,7 +454,8 @@
         "images/fb0ac28b-645d-4c39-b3b9-d1367c77f58d.png"
       ],
       "name": "Marcador de páginas gatinho",
-      "price": "5"
+      "price": "5",
+      "code": "DL036"
     },
     {
       "category": "Marcador de páginas",
@@ -430,7 +466,8 @@
         "images/d98a0dd8-2ff1-4f43-9379-2341314235eb.png"
       ],
       "name": "Marcador borboleta",
-      "price": "5"
+      "price": "5",
+      "code": "DL037"
     },
     {
       "category": "Marcador de páginas",
@@ -441,7 +478,8 @@
         "images/b96d290c-b5b2-4da4-b701-b5d6826fb6ef.png"
       ],
       "name": "Marcador patinha preto",
-      "price": "5"
+      "price": "5",
+      "code": "DL038"
     },
     {
       "category": "Marcador de páginas",
@@ -452,7 +490,8 @@
         "images/a79b4833-7c41-43bb-aa34-ec3e7c44aea7.png"
       ],
       "name": "Marcador patinha rosa",
-      "price": "5"
+      "price": "5",
+      "code": "DL039"
     },
     {
       "category": "Conjuntos",
@@ -463,7 +502,8 @@
         "images/40bf19fd-f4f4-47f0-a116-c46b4eac00b7-128d1ddc.png"
       ],
       "name": "Conjunto Malaquita",
-      "price": "35"
+      "price": "35",
+      "code": "DL040"
     },
     {
       "category": "Conjuntos",
@@ -474,7 +514,8 @@
         "images/8dc5927e-7039-4a0f-98ec-0a678c55eaa8-02e436f6.png"
       ],
       "name": "Conjunto quartzo rosa",
-      "price": "35"
+      "price": "35",
+      "code": "DL041"
     },
     {
       "category": "Conjuntos",
@@ -485,7 +526,8 @@
         "images/acdff3e6-1125-4e69-8977-07d9fbce1e9f-743df93b.png"
       ],
       "name": "Conjunto Jade verde",
-      "price": "35"
+      "price": "35",
+      "code": "DL042"
     },
     {
       "category": "Conjuntos",
@@ -496,7 +538,8 @@
         "images/3eb40f1e-2219-43b5-8e20-6a9d444ea283-30a6c3c9.png"
       ],
       "name": "Conjunto Howlita turquesa",
-      "price": "35"
+      "price": "35",
+      "code": "DL043"
     },
     {
       "category": "Conjuntos",
@@ -507,7 +550,8 @@
         "images/25b3b207-7736-4544-8425-86d58def55fe-b5939158.png"
       ],
       "name": "Conjunto Olho de tigre",
-      "price": "35"
+      "price": "35",
+      "code": "DL044"
     },
     {
       "category": "Conjuntos",
@@ -518,7 +562,8 @@
         "images/c8901c7e-dcf5-43f2-9a8d-820853b380ba-7f43029b.png"
       ],
       "name": "Conjunto Hematita mão de Fátima",
-      "price": "35"
+      "price": "35",
+      "code": "DL045"
     },
     {
       "category": "Brincos 3D",
@@ -529,7 +574,8 @@
         "images/da59aa0f-5e76-4376-8133-16264a380474-2b72d257.png"
       ],
       "name": "Brinco 3D azul",
-      "price": "10"
+      "price": "10",
+      "code": "DL046"
     },
     {
       "category": "Brincos 3D",
@@ -540,7 +586,8 @@
         "images/c1e6ea5d-13bf-4416-8d27-0e810d61d391-49731ffc.png"
       ],
       "name": "Brinco elegante",
-      "price": "10"
+      "price": "10",
+      "code": "DL047"
     },
     {
       "category": "Brincos 3D",
@@ -551,7 +598,8 @@
         "images/311fdabf-16a8-45e8-95c4-0653ce30e7cb-c25f9174.png"
       ],
       "name": "Brinco sol",
-      "price": "10"
+      "price": "10",
+      "code": "DL048"
     },
     {
       "category": "Brincos 3D",
@@ -562,7 +610,8 @@
         "images/9b28310a-b893-4517-8e2c-0e2a9010af7a-e7462517.png"
       ],
       "name": "Brinco amarelo",
-      "price": "10"
+      "price": "10",
+      "code": "DL049"
     },
     {
       "category": "Brincos 3D",
@@ -573,7 +622,8 @@
         "images/bcf1abbd-3c69-45c0-9abc-e603e928a0e0-d02e3384.png"
       ],
       "name": "Brinco flor",
-      "price": "10"
+      "price": "10",
+      "code": "DL050"
     },
     {
       "category": "Brincos 3D",
@@ -584,7 +634,8 @@
         "images/81c6e113-711c-4ed9-93bc-9e0b52da2455-2611c06f.png"
       ],
       "name": "Brinco",
-      "price": "10"
+      "price": "10",
+      "code": "DL051"
     },
     {
       "category": "Chaveiros",
@@ -595,7 +646,8 @@
         "images/da579813-dfba-4897-8472-e45794f74b5b-8fdc1034.jpg"
       ],
       "name": "Gengar",
-      "price": "10"
+      "price": "10",
+      "code": "DL052"
     },
     {
       "category": "Chaveiros",
@@ -606,7 +658,8 @@
         "images/11129f65-76e0-4f98-86a5-6efd23bb60c2-04a7ba7b.jpg"
       ],
       "name": "Chaveiro urso",
-      "price": "10"
+      "price": "10",
+      "code": "DL053"
     },
     {
       "category": "Chaveiros",
@@ -617,7 +670,8 @@
         "images/cec5e6e7-b251-41ce-b9a8-d6052cbb4455-39ec9e8c.jpg"
       ],
       "name": "Chaveiro cachorrinho",
-      "price": "10"
+      "price": "10",
+      "code": "DL054"
     },
     {
       "category": "Chaveiros",
@@ -628,7 +682,8 @@
         "images/2df4280b-65d2-4eaa-b217-69d104c59aef-a0c15e8c.jpg"
       ],
       "name": "Chaveiro raposa",
-      "price": "10"
+      "price": "10",
+      "code": "DL055"
     },
     {
       "category": "Chaveiros",
@@ -639,7 +694,8 @@
         "images/316cfea0-d79e-4036-a7d8-82c885c64058-d167a8f3.jpg"
       ],
       "name": "Chaveiro psiduck",
-      "price": "10"
+      "price": "10",
+      "code": "DL056"
     },
     {
       "category": "Chaveiros",
@@ -650,7 +706,8 @@
         "images/25118159-217d-4cb8-b758-fbe5f5e79e50-f6d4fb01.jpg"
       ],
       "name": "Chaveiro gato preto",
-      "price": "10"
+      "price": "10",
+      "code": "DL057"
     },
     {
       "category": "Chaveiros",
@@ -661,7 +718,8 @@
         "images/47805ac7-0539-4ab2-893d-508fe29e420a-2581d06d.jpg"
       ],
       "name": "Chaveiro Lilo Stitch",
-      "price": "10"
+      "price": "10",
+      "code": "DL058"
     },
     {
       "category": "Chaveiros",
@@ -672,7 +730,8 @@
         "images/a66f835c-ff0c-4fa4-b541-89b573e71dcf-adfc6832.jpg"
       ],
       "name": "Chaveiro coraçao",
-      "price": "10"
+      "price": "10",
+      "code": "DL059"
     },
     {
       "category": "Phone strap",
@@ -683,7 +742,8 @@
         "images/2b9408a4-37bb-4886-a2b7-9a25ca6d8a8c-47809145.jpg"
       ],
       "name": "Phone strap star",
-      "price": "10"
+      "price": "10",
+      "code": "DL060"
     },
     {
       "category": "Phone strap",
@@ -694,7 +754,8 @@
         "images/c9eeb509-ca13-4bd4-8223-c88abfa9b19b-78e0c7d2.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL061"
     },
     {
       "category": "Phone strap",
@@ -705,7 +766,8 @@
         "images/f970b02a-dcae-4e75-8c2c-481fee9f7e76-a13f99df.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL062"
     },
     {
       "category": "Phone strap",
@@ -716,7 +778,8 @@
         "images/ae8099a1-3020-4d09-8066-94f586270299-272a1995.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL063"
     },
     {
       "category": "Phone strap",
@@ -727,7 +790,8 @@
         "images/b9cd9ec6-3c3d-46ba-b71d-701d48d317b1-2fceae5a.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL064"
     },
     {
       "category": "Phone strap",
@@ -738,7 +802,8 @@
         "images/887c69f7-9584-4060-869a-5d51919400db-379738b8.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL065"
     },
     {
       "category": "Phone strap",
@@ -749,7 +814,8 @@
         "images/6deab35c-19b2-420d-901f-0d66a02ddcff-79610d83.jpg"
       ],
       "name": "Phone strap smile",
-      "price": "10"
+      "price": "10",
+      "code": "DL066"
     },
     {
       "category": "Phone strap",
@@ -760,7 +826,8 @@
         "images/21ec58b0-2b56-46cb-9267-d9fd4706b14c-44958697.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL067"
     },
     {
       "category": "Phone strap",
@@ -771,7 +838,8 @@
         "images/511f8178-0bc6-427f-b072-26510b1827e1-1168e916.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL068"
     },
     {
       "category": "Phone strap",
@@ -782,7 +850,8 @@
         "images/7719184d-b9a9-4191-907d-8608dffc8ee5-403ba5fd.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL069"
     },
     {
       "category": "Phone strap",
@@ -793,7 +862,8 @@
         "images/344f48da-8e17-430e-b146-e4df4c2b5138-8ebfa0cd.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL070"
     },
     {
       "category": "Phone strap",
@@ -804,7 +874,8 @@
         "images/935665bd-7231-46a5-8182-a3512a731344-d1242f0b.jpg"
       ],
       "name": "Phone strap",
-      "price": "10"
+      "price": "10",
+      "code": "DL071"
     },
     {
       "category": "Colares",
@@ -815,7 +886,8 @@
         "images/cb905265-e934-4fdc-b2bb-524ee9e724f6-1df36f0e.png"
       ],
       "name": "Colar ônix",
-      "price": "20"
+      "price": "20",
+      "code": "DL072"
     },
     {
       "category": "Colares",
@@ -826,7 +898,8 @@
         "images/bc1be5c6-1910-4fa1-80fe-62b4fcb4a06f-3435a2b3.png"
       ],
       "name": "Colar quartzo rosa",
-      "price": "20"
+      "price": "20",
+      "code": "DL073"
     },
     {
       "category": "Colares",
@@ -837,7 +910,8 @@
         "images/888429e3-f624-4683-b205-4ae396007ee0-7c090fa0.png"
       ],
       "name": "Colar olho de tigre",
-      "price": "20"
+      "price": "20",
+      "code": "DL074"
     },
     {
       "category": "Colares",
@@ -848,7 +922,8 @@
         "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg"
       ],
       "name": "Colar Lua mistica 3D",
-      "price": "19.90"
+      "price": "19.90",
+      "code": "DL075"
     },
     {
       "category": "Bolsinhas",
@@ -859,7 +934,8 @@
         "images/80b24e67-10a1-4702-9a36-7f873ff7b5ed-7bb7d3ad.png"
       ],
       "name": "Cachorro azul patchwork",
-      "price": "20"
+      "price": "20",
+      "code": "DL076"
     },
     {
       "category": "Bolsinhas",
@@ -870,7 +946,8 @@
         "images/5ec65f20-1cca-41ec-b7db-d16aaedf767e-a74e7137.png"
       ],
       "name": "Gato patchwork",
-      "price": "20"
+      "price": "20",
+      "code": "DL077"
     },
     {
       "category": "Bolsinhas",
@@ -881,7 +958,8 @@
         "images/b1ee66b5-7202-43ef-99cb-b981c230fbea-c2f11a51.png"
       ],
       "name": "Necessarie patchwork",
-      "price": "20"
+      "price": "20",
+      "code": "DL078"
     },
     {
       "category": "Colares",
@@ -892,7 +970,8 @@
         "images/7616170a-0567-48b8-9393-ead3863ddda1-066953de.jpg"
       ],
       "name": "Colar abalone",
-      "price": "49.90"
+      "price": "49.90",
+      "code": "DL079"
     },
     {
       "category": "Colares",
@@ -903,7 +982,8 @@
         "images/b205de60-4464-491b-a3e2-b4fe70a541ac-ddb9de25.jpg"
       ],
       "name": "Colar abalone",
-      "price": "49.90"
+      "price": "49.90",
+      "code": "DL080"
     },
     {
       "category": "Conjuntos",
@@ -914,7 +994,8 @@
         "images/c5abb7e3-9fbc-4146-a7c1-c0d89623e3d6-831200bd.png"
       ],
       "name": "Conjunto Lua com pedra da Lua",
-      "price": "39.90"
+      "price": "39.90",
+      "code": "DL081"
     },
     {
       "id": "cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88",
@@ -925,7 +1006,8 @@
       "image": "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg",
       "images": [
         "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg"
-      ]
+      ],
+      "code": "DL082"
     },
     {
       "id": "56ab9602-ce8e-4083-bd52-f7a575c7b511",
@@ -936,7 +1018,8 @@
       "image": "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg",
       "images": [
         "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg"
-      ]
+      ],
+      "code": "DL083"
     },
     {
       "id": "620b68a9-24a5-4ab5-afa2-e3a55d733921",
@@ -947,7 +1030,8 @@
       "image": "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg",
       "images": [
         "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg"
-      ]
+      ],
+      "code": "DL084"
     },
     {
       "id": "c191b087-093d-4a62-b6e1-62246f6e1a69",
@@ -958,7 +1042,8 @@
       "image": "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg",
       "images": [
         "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
-      ]
+      ],
+      "code": "DL085"
     },
     {
       "id": "b56bd797-65c0-4cce-be61-961c33dd2d8e",
@@ -969,7 +1054,8 @@
       "image": "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg",
       "images": [
         "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg"
-      ]
+      ],
+      "code": "DL086"
     },
     {
       "id": "138c5069-caa3-4b72-8495-dbfe8552eab8",
@@ -980,7 +1066,8 @@
       "image": "images/138c5069-caa3-4b72-8495-dbfe8552eab8-38a244bc.jpg",
       "images": [
         "images/138c5069-caa3-4b72-8495-dbfe8552eab8-38a244bc.jpg"
-      ]
+      ],
+      "code": "DL087"
     },
     {
       "id": "86dccd42-b24a-4b34-a825-504c465c2f04",
@@ -991,7 +1078,8 @@
       "image": "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg",
       "images": [
         "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg"
-      ]
+      ],
+      "code": "DL088"
     },
     {
       "id": "04dab7fc-0b78-4377-99ef-c27ef87834e5",
@@ -1002,7 +1090,8 @@
       "image": "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg",
       "images": [
         "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg"
-      ]
+      ],
+      "code": "DL089"
     },
     {
       "id": "21fbad0a-7dd6-4d6c-849b-589e199b9f83",
@@ -1013,7 +1102,8 @@
       "image": "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg",
       "images": [
         "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg"
-      ]
+      ],
+      "code": "DL090"
     },
     {
       "id": "5651b7dc-8480-4a55-9b44-5fd408ebe892",
@@ -1024,7 +1114,8 @@
       "image": "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg",
       "images": [
         "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
-      ]
+      ],
+      "code": "DL091"
     },
     {
       "id": "e2dc280c-2361-42f6-968a-0cfced3c4530",
@@ -1035,7 +1126,8 @@
       "image": "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg",
       "images": [
         "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg"
-      ]
+      ],
+      "code": "DL092"
     },
     {
       "id": "fdde1b4d-a54f-4a3b-94b2-b8148cac703f",
@@ -1046,7 +1138,8 @@
       "image": "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg",
       "images": [
         "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg"
-      ]
+      ],
+      "code": "DL093"
     },
     {
       "id": "4510c883-ba8a-4899-a5ce-348b703c8a32",
@@ -1057,7 +1150,8 @@
       "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
       "images": [
         "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
-      ]
+      ],
+      "code": "DL094"
     }
   ],
   "pinnedCategories": [
@@ -1067,5 +1161,6 @@
     "Pulseiras de aço inox",
     "Brincos 3D"
   ],
-  "categoryIcons": {}
+  "categoryIcons": {},
+  "nextCode": 95
 }

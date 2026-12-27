@@ -223,6 +223,8 @@
       color: var(--primary-dark);
     }
 
+    .product-code { margin-top: 2px; font-size: 0.74rem; letter-spacing: 0.04em; color: var(--text-muted); }
+
     .category-badge {
       background: var(--primary-light);
       color: var(--primary-dark);
@@ -638,7 +640,7 @@
         <div class="products-header">
           <div class="search-wrap">
             <span>&#128269;</span>
-            <input type="text" id="product-search" placeholder="Buscar produtos...">
+            <input type="text" id="product-search" placeholder="Buscar por nome ou código...">
           </div>
           <button class="btn btn-primary" id="btn-add-product">+ Novo produto</button>
         </div>
@@ -929,7 +931,7 @@ async function loadData() {
 function renderProductsTable(filter = '') {
   const tbody = document.getElementById('products-tbody');
   const products = storeData.products.filter(p =>
-    !filter || p.name.toLowerCase().includes(filter) || (p.description || '').toLowerCase().includes(filter)
+    !filter || p.name.toLowerCase().includes(filter) || (p.description || '').toLowerCase().includes(filter) || (p.code || '').toLowerCase().includes(filter)
   );
 
   if (products.length === 0) {
@@ -950,7 +952,7 @@ function renderProductsTable(filter = '') {
           ? `<img class="product-thumb" src="/site/${p.image}" onerror="this.style.display='none'">`
           : `<div class="product-thumb-placeholder">&#128247;</div>`}
       </td>
-      <td><strong>${p.name}</strong></td>
+      <td><strong>${esc(p.name)}</strong><div class="product-code">${esc(p.code || '')}</div></td>
       <td>${p.category ? `<span class="category-badge">${esc(p.category)}</span>` : '<span style="color:#ccc">—</span>'}</td>
       <td>${p.price ? `<span class="price-badge">R$ ${parseFloat(p.price).toFixed(2).replace('.', ',')}</span>` : '<span style="color:#ccc">—</span>'}</td>
       <td>
@@ -972,7 +974,7 @@ document.getElementById('btn-add-product').onclick = () => openProductModal();
 
 function openProductModal(product = null) {
   editingId = product ? product.id : null;
-  document.getElementById('modal-title').textContent = product ? 'Editar Produto' : 'Novo Produto';
+  document.getElementById('modal-title').textContent = product ? `Editar Produto · ${product.code}` : 'Novo Produto';
   document.getElementById('product-id').value = product ? product.id : '';
   document.getElementById('field-name').value = product ? product.name : '';
   document.getElementById('field-description').value = product ? product.description : '';
@@ -1217,7 +1219,7 @@ document.getElementById('btn-save-product').onclick = async () => {
     if (data.ok) {
       await loadData();
       closeProductModal(true);
-      showToast(editingId ? 'Produto atualizado!' : 'Produto adicionado!', 'success');
+      showToast(editingId ? 'Produto atualizado!' : `Produto adicionado! Código ${data.product.code}`, 'success');
     } else {
       showToast(data.error || 'Erro ao salvar.', 'error');
     }
@@ -1778,6 +1780,6 @@ document.addEventListener('keydown', e => {
 
 loadData();
 </script>
-<script src="/static/pedidos.js?v=1"></script>
+<script src="/static/pedidos.js?v=2"></script>
 </body>
 </html>

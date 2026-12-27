@@ -343,10 +343,20 @@ def _resumo(o):
     }
 
 
+def _codigos():
+    """Código de cada peça, lido do catálogo. Peça já excluída fica sem."""
+    try:
+        return {p.get("id"): p.get("code") or "" for p in _ler_catalogo()["products"]}
+    except Exception as e:  # sem catálogo o pedido ainda precisa aparecer
+        print(f"[pedidos] catálogo indisponível: {type(e).__name__}", flush=True)
+        return {}
+
+
 def _detalhe(conn, o):
     itens = conn.execute(
         "SELECT product_id, name, image, price_cents, quantity FROM order_items "
         "WHERE order_id = %s ORDER BY position", (o["id"],)).fetchall()
+    codigos = _codigos()
     eventos = conn.execute(
         "SELECT status, created_at FROM order_events WHERE order_id = %s ORDER BY id",
         (o["id"],)).fetchall()
@@ -354,7 +364,8 @@ def _detalhe(conn, o):
         **_resumo(o),
         "name": o["name"], "notes": o["notes"],
         "items": [{
-            "productId": i["product_id"], "name": i["name"], "image": i["image"],
+            "productId": i["product_id"], "code": codigos.get(i["product_id"], ""),
+            "name": i["name"], "image": i["image"],
             "priceCents": i["price_cents"], "quantity": i["quantity"],
         } for i in itens],
         "events": [{"status": e["status"], "statusLabel": STATUS[e["status"]],
@@ -641,17 +652,18 @@ def exportar():
     """Cópia de segurança: uma linha por peça de cada pedido."""
     with banco() as conn:
         linhas = conn.execute(
-            "SELECT o.*, i.name AS peca, i.quantity, i.price_cents FROM orders o "
+            "SELECT o.*, i.name AS peca, i.product_id, i.quantity, i.price_cents FROM orders o "
             "JOIN order_items i ON i.order_id = o.id ORDER BY o.id, i.position").fetchall()
+    codigos = _codigos()
     reais = lambda c: "" if c is None else f"{c / 100:.2f}".replace(".", ",")
     saida = io.StringIO()
     w = csv.writer(saida, delimiter=";")
     w.writerow(["Pedido", "Data (UTC)", "Status", "Cliente", "WhatsApp", "Observações",
-                "Peça", "Quantidade", "Preço unitário", "Total do pedido"])
+                "Código", "Peça", "Quantidade", "Preço unitário", "Total do pedido"])
     for r in linhas:
         w.writerow([_celula(v) for v in (
             r["id"], r["created_at"].astimezone(timezone.utc).strftime("%d/%m/%Y %H:%M"),
-            STATUS[r["status"]], r["name"], r["phone"], r["notes"], r["peca"], r["quantity"],
+            STATUS[r["status"]], r["name"], r["phone"], r["notes"], codigos.get(r["product_id"], ""), r["peca"], r["quantity"],
             reais(r["price_cents"]), reais(r["total_cents"]))])
     nome = f"pedidos-{datetime.now(timezone.utc):%Y-%m-%d}.csv"
     # O BOM faz o Excel reconhecer os acentos.

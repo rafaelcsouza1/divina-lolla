@@ -258,12 +258,36 @@ def _normalize_product(p):
     return p
 
 
+def _dar_codigos(data):
+    """Toda peça tem um código curto e único (DL001), que não muda mais.
+
+    "nextCode" só cresce: sem ele, excluir a última peça faria o código dela
+    voltar em outra, e um pedido antigo apontaria para a peça errada. Código
+    repetido (duas máquinas cadastrando ao mesmo tempo) fica com a primeira.
+    """
+    def numero(p):
+        m = re.fullmatch(r"DL(\d{3,9})", str(p.get("code") or ""))
+        return int(m[1]) if m else 0
+
+    guardado = data.get("nextCode")
+    proximo = max([guardado if type(guardado) is int else 1, 1]
+                  + [numero(p) + 1 for p in data["products"]])
+    vistos = set()
+    for p in data["products"]:
+        if not numero(p) or p["code"] in vistos:
+            p["code"] = f"DL{proximo:03d}"
+            proximo += 1
+        vistos.add(p["code"])
+    data["nextCode"] = proximo
+
+
 def _normalize(data):
     """Garante que store/contact/categories/products existam com defaults."""
     data = data or {}
     data["store"] = _deep_merge(DEFAULT_CATALOG["store"], data.get("store"))
     data["contact"] = _deep_merge(DEFAULT_CATALOG["contact"], data.get("contact"))
     data["products"] = [_normalize_product(p) for p in (data.get("products") or [])]
+    _dar_codigos(data)
     # Toda categoria em uso precisa estar na lista, senão a peça fica fora do
     # filtro do site. As que faltam entram no fim, sem mexer na ordem escolhida.
     usadas = [p["category"] for p in data["products"] if p.get("category")]
@@ -839,6 +863,7 @@ def _merge_catalog(base, remote, local):
 
     merged = dict(local)  # loja e contato: vale quem publica
     merged["products"] = products
+    merged["nextCode"] = max(c.get("nextCode") or 1 for c in (base, remote, local))
 
     # Ordem das categorias: vale a de quem reordenou; se foram os dois, a de
     # quem publica agora.

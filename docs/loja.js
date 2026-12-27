@@ -81,13 +81,14 @@ window.Loja = (() => {
     const d = (storeContact.whatsapp || '').replace(/\D/g, '');
     return d ? `https://wa.me/${d.length <= 11 ? '55' + d : d}?text=${encodeURIComponent(texto)}` : '';
   }
-  const linhaItem = (qtd, nome, preco) =>
-    `• ${qtd}x ${nome} — ${preco == null ? 'a combinar' : reais(preco * qtd)}`;
+  const cod = c => c ? `<span class="loja-cod">${esc(c)}</span>` : '';
+  const linhaItem = (qtd, nome, preco, codigo) =>
+    `• ${qtd}x ${nome}${codigo ? ` (${codigo})` : ''} — ${preco == null ? 'a combinar' : reais(preco * qtd)}`;
 
   function whatsPedido(o) {
     return linkWhats([
       `Olá! Acabei de fazer o pedido *#${o.number}* no site:`, '',
-      ...o.items.map(i => linhaItem(i.quantity, i.name, i.priceCents)), '',
+      ...o.items.map(i => linhaItem(i.quantity, i.name, i.priceCents, i.code)), '',
       `*Total: ${reais(o.totalCents)}* (sem o frete)`, `Nome: ${o.name}`,
       ...(o.notes ? [`Observações: ${o.notes}`] : []), '',
       `Acompanhar: ${SITE}#pedido=${o.token}`,
@@ -96,7 +97,7 @@ window.Loja = (() => {
   function whatsSemServidor() {
     return linkWhats([
       'Olá! Quero fazer este pedido:', '',
-      ...linhas().map(i => linhaItem(i.qtd, i.p.name, precoDe(i.p))), '',
+      ...linhas().map(i => linhaItem(i.qtd, i.p.name, precoDe(i.p), i.p.code)), '',
       `*Total: ${reais(total())}* (sem o frete)`,
       ...(rascunho.nome ? [`Nome: ${rascunho.nome}`] : []),
       ...(rascunho.obs ? [`Observações: ${rascunho.obs}`] : []),
@@ -244,7 +245,7 @@ window.Loja = (() => {
         return abasConta('favoritos') + (ps.length ? `<div class="loja-itens">${ps.map(p => `
           <div class="loja-item">
             <button class="loja-ver" data-acao="verPeca" data-id="${esc(p.id)}" aria-label="Ver ${esc(p.name)}">${foto(p.image, '')}</button>
-            <div class="meio"><strong>${esc(p.name)}</strong><small>${reais(precoDe(p))}</small>
+            <div class="meio"><strong>${esc(p.name)}</strong><small>${reais(precoDe(p))}${cod(p.code)}</small>
               <button class="loja-link" data-acao="comprar" data-id="${esc(p.id)}">Adicionar ao carrinho</button></div>
             ${coracao(p, '')}
           </div>`).join('')}</div>`
@@ -260,7 +261,7 @@ window.Loja = (() => {
           <button class="loja-btn" data-acao="fechar">Ver as peças</button></div>`;
         return `<div class="loja-itens">${ls.map(i => `
           <div class="loja-item">${foto(i.p.image, i.p.name)}
-            <div class="meio"><strong>${esc(i.p.name)}</strong><small>${reais(precoDe(i.p))}</small>
+            <div class="meio"><strong>${esc(i.p.name)}</strong><small>${reais(precoDe(i.p))}${cod(i.p.code)}</small>
               <div class="loja-qtd">
                 <button data-acao="menos" data-id="${esc(i.id)}" aria-label="Diminuir ${esc(i.p.name)}">−</button>
                 <span>${i.qtd}</span>
@@ -313,7 +314,7 @@ window.Loja = (() => {
         return `<div class="loja-cab"><div><h3>Pedido #${o.number}</h3><small>${dataBR(o.createdAt)}</small></div>${etiqueta(o)}</div>
           <div class="loja-itens">${o.items.map(i => `
             <div class="loja-item">${foto(i.image, i.name)}
-              <div class="meio"><strong>${esc(i.name)}</strong><small>${i.quantity} × ${reais(i.priceCents)}</small></div>
+              <div class="meio"><strong>${esc(i.name)}</strong><small>${i.quantity} × ${reais(i.priceCents)}${cod(i.code)}</small></div>
               <b>${i.priceCents == null ? '' : reais(i.priceCents * i.quantity)}</b></div>`).join('')}</div>
           <div class="loja-total"><span>Total das peças</span><strong>${reais(o.totalCents)}</strong></div>
           ${o.notes ? `<p class="loja-nota">Observações: ${esc(o.notes)}</p>` : ''}

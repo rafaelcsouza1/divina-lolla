@@ -972,6 +972,10 @@
     .card-interest { width: 100%; margin-top: 14px; padding: 11px 16px; }
     .modal-interest { width: 100%; margin-top: 20px; padding: 15px 20px; font-size: 1rem; }
 
+    /* Código da peça: presente para quem procura, sem disputar atenção. */
+    .peca-codigo { font: 400 0.68rem 'DM Sans', sans-serif; letter-spacing: 0.05em; color: var(--text-soft); opacity: 0.8; white-space: nowrap; }
+    .modal-name + .peca-codigo { display: block; margin: -8px 0 16px; font-size: 0.76rem; }
+
     .price-dots {
       display: flex;
       gap: 4px;
@@ -1764,9 +1768,9 @@
     /* Smooth momentum scroll */
     .categories-bar, .modal { -webkit-overflow-scrolling: touch; }
   </style>
-  <link rel="stylesheet" href="loja.css?v=2">
+  <link rel="stylesheet" href="loja.css?v=3">
   <script src="icones.js?v=1"></script>
-  <script src="loja.js?v=2"></script>
+  <script src="loja.js?v=3"></script>
 </head>
 <body>
 
@@ -2401,6 +2405,7 @@
       const matchSearch = !searchTerm ||
         p.name.toLowerCase().includes(searchTerm) ||
         (p.description || '').toLowerCase().includes(searchTerm) ||
+        (p.code || '').toLowerCase().includes(searchTerm) ||
         (p.category || '').toLowerCase().includes(searchTerm);
       return matchCat && matchSearch;
     });
@@ -2438,7 +2443,8 @@
           <div class="product-name">${esc(p.name)}</div>
           ${p.description ? `<div class="product-desc">${p.description}</div>` : ''}
           <div class="product-footer">
-            ${p.price ? `<div class="product-price">${formatPrice(p.price)}</div>` : ''}
+            ${p.price ? `<div class="product-price">${formatPrice(p.price)}</div>` : '<span></span>'}
+            ${p.code ? `<span class="peca-codigo">${esc(p.code)}</span>` : ''}
           </div>
           ${Loja.botao(p, '')}
         </div>
@@ -2536,6 +2542,7 @@
       <div class="modal-body">
         ${p.category ? `<div class="modal-cat">${esc(p.category)}</div>` : ''}
         <div class="modal-name">${esc(p.name)}</div>
+        ${p.code ? `<span class="peca-codigo">Código ${esc(p.code)}</span>` : ''}
         ${p.description ? `<div class="modal-desc">${p.description}</div>` : ''}
         <div class="modal-footer-row">
           ${p.price ? `<div class="modal-price">${formatPrice(p.price)}</div>` : '<span></span>'}

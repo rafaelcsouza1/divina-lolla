@@ -466,7 +466,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      max-width: 480px;
+      max-width: 560px;
     }
     .category-row {
       display: flex;
@@ -476,6 +476,33 @@
       border-bottom: 1px solid var(--border);
     }
     .category-row:last-child { border-bottom: none; }
+    .category-row.pinned { background: #fff5f8; }
+    .category-row { gap: 10px; }
+    .category-info { min-width: 0; overflow-wrap: anywhere; }
+    .category-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .category-actions .btn:disabled { opacity: 0.3; cursor: default; }
+    .category-actions [aria-pressed="false"] { filter: grayscale(1); opacity: 0.55; }
+    .category-rename {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .category-hint { max-width: 560px; margin-bottom: 14px; font-size: 0.85rem; color: var(--text-muted); }
+    .category-order-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 560px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .category-order-bar[hidden] { display: none; }
+    .category-order-bar span { flex: 1 1 180px; }
+    #page-categories.saving { opacity: 0.6; pointer-events: none; }
     .category-name { font-size: 0.92rem; }
     .category-count { font-size: 0.8rem; color: var(--text-muted); }
 
@@ -483,7 +510,7 @@
       display: flex;
       gap: 10px;
       margin-bottom: 20px;
-      max-width: 480px;
+      max-width: 560px;
     }
     .add-category-row input {
       flex: 1;
@@ -574,6 +601,9 @@
       .modal-body { padding: 16px 18px 20px; }
       .modal-footer { padding: 0 18px 18px; }
 
+      .category-row { flex-wrap: wrap; }
+      .category-info { flex: 1 1 100%; }
+
       .settings-card { max-width: 100%; }
       .btn-row { flex-wrap: wrap; }
     }
@@ -654,6 +684,12 @@
         <div class="add-category-row">
           <input type="text" id="new-category-input" placeholder="Nome da nova categoria...">
           <button class="btn btn-primary" id="btn-add-category">Adicionar</button>
+        </div>
+        <p class="category-hint">As categorias aparecem no site nesta ordem. Use as setas para mudar a prioridade e o &#128204; para fixar no topo.</p>
+        <div class="category-order-bar" id="category-order-bar" hidden>
+          <span>A nova ordem ainda não foi salva.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-discard-order">Desfazer</button>
+          <button class="btn btn-primary btn-sm" id="btn-save-order">Salvar ordem</button>
         </div>
         <div class="categories-list" id="categories-list"></div>
       </div>
@@ -899,7 +935,7 @@ function renderProductsTable(filter = '') {
           : `<div class="product-thumb-placeholder">&#128247;</div>`}
       </td>
       <td><strong>${p.name}</strong></td>
-      <td>${p.category ? `<span class="category-badge">${p.category}</span>` : '<span style="color:#ccc">—</span>'}</td>
+      <td>${p.category ? `<span class="category-badge">${esc(p.category)}</span>` : '<span style="color:#ccc">—</span>'}</td>
       <td>${p.price ? `<span class="price-badge">R$ ${parseFloat(p.price).toFixed(2).replace('.', ',')}</span>` : '<span style="color:#ccc">—</span>'}</td>
       <td>
         <div class="actions">
@@ -929,7 +965,7 @@ function openProductModal(product = null) {
   // Populate category select
   const sel = document.getElementById('field-category');
   sel.innerHTML = '<option value="">Sem categoria</option>' +
-    storeData.categories.map(c => `<option value="${c}" ${product && product.category === c ? 'selected' : ''}>${c}</option>`).join('');
+    categoriasOrdenadas().map(c => `<option value="${esc(c)}" ${product && product.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
 
   // Fotos: as já salvas entram como referência; as novas chegam pelo input.
   fotos.forEach(f => { if (f.nova && f.url.startsWith('blob:')) URL.revokeObjectURL(f.url); });
@@ -1052,72 +1088,181 @@ async function deleteProduct(id) {
 }
 
 // ─── Categories ────────────────────────────────────────────────
+// Mover e fixar só mudam a tela; "Salvar ordem" grava tudo de uma vez, porque
+// no painel hospedado cada gravação é uma publicação no site.
+let ordemPendente = false;
+let renomeando = null;
+
+function esc(texto) {
+  return String(texto).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
+// Fixadas primeiro, cada grupo na sua ordem: a mesma sequência do site.
+function categoriasOrdenadas() {
+  const fixadas = storeData.pinnedCategories || [];
+  return [
+    ...storeData.categories.filter(c => fixadas.includes(c)),
+    ...storeData.categories.filter(c => !fixadas.includes(c)),
+  ];
+}
+
 function renderCategories() {
   const list = document.getElementById('categories-list');
-  if (storeData.categories.length === 0) {
+  document.getElementById('category-order-bar').hidden = !ordemPendente;
+  const cats = categoriasOrdenadas();
+  if (cats.length === 0) {
     list.innerHTML = '<div style="padding:20px;text-align:center;color:#aaa">Nenhuma categoria ainda.</div>';
     return;
   }
-  list.innerHTML = storeData.categories.map(cat => {
-    const count = storeData.products.filter(p => p.category === cat).length;
-    return `
+  const fixadas = storeData.pinnedCategories || [];
+  const fixa = c => fixadas.includes(c);
+
+  list.innerHTML = cats.map((cat, i) => {
+    if (cat === renomeando) return `
       <div class="category-row">
-        <div>
-          <div class="category-name">${cat}</div>
-          <div class="category-count">${count} produto${count !== 1 ? 's' : ''}</div>
+        <input type="text" class="category-rename" id="rename-input" value="${esc(cat)}" aria-label="Novo nome da categoria">
+        <div class="category-actions">
+          <button class="btn btn-primary btn-sm" data-acao="confirmar" data-i="${i}">Salvar</button>
+          <button class="btn btn-secondary btn-sm" data-acao="cancelar" data-i="${i}">Cancelar</button>
         </div>
-        <button class="btn btn-danger btn-sm" onclick="deleteCategory('${cat}')">&#128465;</button>
+      </div>`;
+    const count = storeData.products.filter(p => p.category === cat).length;
+    const sobe = i > 0 && fixa(cats[i - 1]) === fixa(cat);
+    const desce = i < cats.length - 1 && fixa(cats[i + 1]) === fixa(cat);
+    const b = (acao, rotulo) =>
+      `<button class="btn btn-secondary btn-sm" data-acao="${acao}" data-i="${i}" title="${rotulo}" aria-label="${rotulo} ${esc(cat)}"`;
+    return `
+      <div class="category-row${fixa(cat) ? ' pinned' : ''}">
+        <div class="category-info">
+          <div class="category-name">${esc(cat)}</div>
+          <div class="category-count">${count} produto${count !== 1 ? 's' : ''}${fixa(cat) ? ' · fixada no topo' : ''}</div>
+        </div>
+        <div class="category-actions">
+          ${b('subir', 'Subir')} ${sobe ? '' : 'disabled'}>&uarr;</button>
+          ${b('descer', 'Descer')} ${desce ? '' : 'disabled'}>&darr;</button>
+          ${b('fixar', fixa(cat) ? 'Desafixar' : 'Fixar no topo')} aria-pressed="${fixa(cat)}">&#128204;</button>
+          ${b('renomear', 'Renomear')}>&#9998;</button>
+          <button class="btn btn-danger btn-sm" data-acao="excluir" data-i="${i}" title="Excluir" aria-label="Excluir ${esc(cat)}">&#128465;</button>
+        </div>
       </div>`;
   }).join('');
+
+  const campo = document.getElementById('rename-input');
+  if (campo) { campo.focus(); campo.select(); }
 }
+
+document.getElementById('categories-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-acao]');
+  if (!b) return;
+  const cats = categoriasOrdenadas();
+  const i = +b.dataset.i, cat = cats[i];
+  const acao = b.dataset.acao;
+
+  if (acao === 'subir' || acao === 'descer') {
+    const j = acao === 'subir' ? i - 1 : i + 1;
+    [cats[i], cats[j]] = [cats[j], cats[i]];
+    storeData.categories = cats;
+    ordemPendente = true;
+  } else if (acao === 'fixar') {
+    const fixadas = storeData.pinnedCategories || [];
+    storeData.categories = cats;
+    storeData.pinnedCategories = fixadas.includes(cat)
+      ? fixadas.filter(c => c !== cat) : [...fixadas, cat];
+    ordemPendente = true;
+  } else if (acao === 'renomear') {
+    renomeando = cat;
+  } else if (acao === 'cancelar') {
+    renomeando = null;
+  } else if (acao === 'confirmar') {
+    renameCategory(cat, document.getElementById('rename-input').value);
+    return;
+  } else if (acao === 'excluir') {
+    deleteCategory(cat);
+    return;
+  }
+  renderCategories();
+});
+
+document.getElementById('categories-list').addEventListener('keydown', e => {
+  if (e.target.id !== 'rename-input') return;
+  if (e.key === 'Enter') renameCategory(renomeando, e.target.value);
+  if (e.key === 'Escape') { renomeando = null; renderCategories(); }
+});
+
+async function enviarCategoria(url, method, body) {
+  const res = await fetch(url, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'Erro ao salvar.');
+  return data;
+}
+
+let salvandoCategoria = false;
+
+// Grava a ordem pendente (se houver) e depois a alteração pedida, para que
+// recarregar os dados não descarte o que foi movido e ainda não salvo.
+async function gravarCategorias(sucesso, url, method, body) {
+  if (salvandoCategoria) return false;
+  salvandoCategoria = true;
+  const area = document.getElementById('page-categories');
+  area.classList.add('saving');
+  try {
+    let aviso = null;
+    if (ordemPendente) {
+      const r = await enviarCategoria('/api/categories', 'PUT', {
+        order: categoriasOrdenadas(), pinned: storeData.pinnedCategories || [],
+      });
+      ordemPendente = false;
+      aviso = r.aviso;
+    }
+    if (url) aviso = (await enviarCategoria(url, method, body)).aviso;
+    renomeando = null;
+    await loadData();
+    renderCategories();
+    showToast(aviso || sucesso, aviso ? 'error' : 'success');
+    return true;
+  } catch (err) {
+    showToast(err.message, 'error');
+    return false;
+  } finally {
+    salvandoCategoria = false;
+    area.classList.remove('saving');
+  }
+}
+
+document.getElementById('btn-save-order').onclick = () => gravarCategorias('Ordem salva!');
+
+document.getElementById('btn-discard-order').onclick = async () => {
+  await loadData();
+  ordemPendente = false;
+  renderCategories();
+};
 
 document.getElementById('btn-add-category').onclick = async () => {
   const input = document.getElementById('new-category-input');
   const name = input.value.trim();
   if (!name) return;
-  if (storeData.categories.includes(name)) {
-    showToast('Categoria já existe.', 'error');
-    return;
-  }
-  storeData.categories.push(name);
-  const data = { ...storeData };
-  // Save via updating store (we just re-save the whole structure via a product trick)
-  // Actually we'll save categories inline
-  await saveCategoriesDirect();
-  input.value = '';
-  renderCategories();
-  showToast('Categoria adicionada!', 'success');
+  if (await gravarCategorias('Categoria adicionada!', '/api/categories', 'POST', { name })) input.value = '';
 };
 
 document.getElementById('new-category-input').addEventListener('keydown', e => {
   if (e.key === 'Enter') document.getElementById('btn-add-category').click();
 });
 
-async function deleteCategory(cat) {
-  const count = storeData.products.filter(p => p.category === cat).length;
-  if (count > 0 && !confirm(`Esta categoria tem ${count} produto(s). Ao excluí-la, os produtos não terão categoria. Continuar?`)) return;
-  storeData.categories = storeData.categories.filter(c => c !== cat);
-  storeData.products.forEach(p => { if (p.category === cat) p.category = ''; });
-  await saveCategoriesDirect();
-  await loadData();
-  renderCategories();
-  showToast('Categoria removida.', 'success');
+function renameCategory(cat, novo) {
+  novo = novo.trim();
+  if (!novo) { showToast('Informe o novo nome.', 'error'); return; }
+  if (novo === cat) { renomeando = null; renderCategories(); return; }
+  gravarCategorias('Categoria renomeada!', '/api/categories/rename', 'POST', { from: cat, to: novo });
 }
 
-async function saveCategoriesDirect() {
-  // Use a lightweight endpoint — update store also saves full data
-  // We'll use a workaround: save via PUT store with current values to trigger full save
-  // For now, add a dedicated endpoint usage:
-  await fetch('/api/store', {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name: storeData.store.name,
-      description: storeData.store.description,
-      categories: storeData.categories,
-      products: storeData.products,
-    })
-  });
+function deleteCategory(cat) {
+  const count = storeData.products.filter(p => p.category === cat).length;
+  if (count > 0 && !confirm(`Esta categoria tem ${count} produto(s). Ao excluí-la, os produtos não terão categoria. Continuar?`)) return;
+  gravarCategorias('Categoria removida.', '/api/categories', 'DELETE', { name: cat });
 }
 
 // ─── Configurador ─────────────────────────────────────────────

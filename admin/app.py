@@ -62,7 +62,8 @@ DEFAULT_CATALOG = {
         "whatsapp": "",
         "interestTemplate": "Olá! Tenho interesse no produto:\n*{nome}*{preco}\nEle ainda está disponível?",
     },
-    "categories": [],
+    "categories": [],         # a ordem da lista é a prioridade no site
+    "pinnedCategories": [],   # fixadas: aparecem antes das demais
     "products": [],
 }
 
@@ -126,6 +127,11 @@ BLOQUEIO_SEGUNDOS = 60
 _tentativas = {}  # ip -> [falhas, momento da última]
 
 
+def _senha_confere(digitada):
+    # Em bytes: com texto, compare_digest dá erro se houver acento na senha.
+    return hmac.compare_digest(digitada.encode("utf-8"), ADMIN_PASSWORD.encode("utf-8"))
+
+
 def _bloqueio_restante(ip):
     falhas, quando = _tentativas.get(ip, (0, 0.0))
     if falhas < MAX_TENTATIVAS:
@@ -170,7 +176,7 @@ def login():
         faltam = _bloqueio_restante(ip)
         if faltam:
             erro = f"Muitas tentativas erradas. Espere {faltam} segundos."
-        elif hmac.compare_digest(request.form.get("password", ""), ADMIN_PASSWORD):
+        elif _senha_confere(request.form.get("password", "")):
             session.clear()
             session["auth"] = True
             session.permanent = True
@@ -249,8 +255,13 @@ def _normalize(data):
     data = data or {}
     data["store"] = _deep_merge(DEFAULT_CATALOG["store"], data.get("store"))
     data["contact"] = _deep_merge(DEFAULT_CATALOG["contact"], data.get("contact"))
-    data.setdefault("categories", [])
     data["products"] = [_normalize_product(p) for p in (data.get("products") or [])]
+    # Toda categoria em uso precisa estar na lista, senão a peça fica fora do
+    # filtro do site. As que faltam entram no fim, sem mexer na ordem escolhida.
+    usadas = [p["category"] for p in data["products"] if p.get("category")]
+    data["categories"] = list(dict.fromkeys((data.get("categories") or []) + usadas))
+    fixadas = data.get("pinnedCategories") or []
+    data["pinnedCategories"] = [c for c in data["categories"] if c in fixadas]
     return data
 
 
@@ -471,10 +482,6 @@ def add_product():
 
     data["products"].append(product)
 
-    cat = product["category"]
-    if cat and cat not in data["categories"]:
-        data["categories"].append(cat)
-
     save_data(data)
     aviso = _auto_publicar(f"Cadastrar {product['name'] or 'peça'}")
     return jsonify({"ok": True, "product": product, "aviso": aviso})
@@ -530,10 +537,6 @@ def update_product(product_id):
     product["images"] = final
     product["image"] = final[0] if final else ""
 
-    data["categories"] = sorted(set(
-        p["category"] for p in data["products"] if p.get("category")
-    ))
-
     save_data(data)
     aviso = _auto_publicar(f"Editar {product['name'] or 'peça'}")
     return jsonify({"ok": True, "product": product, "aviso": aviso})
@@ -550,13 +553,94 @@ def delete_product(product_id):
         _remove_image(ref)
 
     data["products"] = [p for p in data["products"] if p["id"] != product_id]
-    data["categories"] = sorted(set(
-        p["category"] for p in data["products"] if p.get("category")
-    ))
-
     save_data(data)
     aviso = _auto_publicar(f"Remover {product.get('name') or 'peça'}")
     return jsonify({"ok": True, "aviso": aviso})
+
+
+# ─── Categorias ───────────────────────────────────────────────────────────────
+# A ordem de "categories" é a prioridade em que elas aparecem no site, e
+# "pinnedCategories" guarda as fixadas, que vêm antes de todas as outras.
+# Cada rota recebe só o que mudou: mandar o catálogo inteiro da tela apagaria
+# peças cadastradas em outro aparelho desde que a página foi aberta.
+def _nome_categoria(valor):
+    return " ".join(valor.split()) if isinstance(valor, str) else ""
+
+
+def _erro(mensagem, status=400):
+    return jsonify({"ok": False, "error": mensagem}), status
+
+
+def _categoria_igual(data, nome, ignorar=None):
+    """Categoria já existente com o mesmo nome, sem diferenciar maiúsculas."""
+    return next((c for c in data["categories"]
+                 if c != ignorar and c.casefold() == nome.casefold()), None)
+
+
+@app.route("/api/categories", methods=["POST"])
+def add_category():
+    nome = _nome_categoria((request.json or {}).get("name"))
+    if not nome:
+        return _erro("Informe o nome da categoria.")
+    data = load_data()
+    if _categoria_igual(data, nome):
+        return _erro("Já existe uma categoria com esse nome.", 409)
+    data["categories"].append(nome)
+    save_data(data)
+    return jsonify({"ok": True, "aviso": _auto_publicar(f"Criar categoria {nome}")})
+
+
+@app.route("/api/categories", methods=["PUT"])
+def order_categories():
+    """Grava a prioridade e as categorias fixadas."""
+    body = request.json or {}
+    ordem, fixadas = body.get("order"), body.get("pinned")
+    if not isinstance(ordem, list) or not isinstance(fixadas, list):
+        return _erro("Ordem de categorias inválida.")
+    data = load_data()
+    atuais = data["categories"]
+    # O que a tela não conhecia (criado em outro aparelho) fica no fim.
+    data["categories"] = [c for c in ordem if c in atuais] + [c for c in atuais if c not in ordem]
+    data["pinnedCategories"] = fixadas
+    save_data(data)
+    return jsonify({"ok": True, "aviso": _auto_publicar("Ordenar categorias")})
+
+
+@app.route("/api/categories/rename", methods=["POST"])
+def rename_category():
+    body = request.json or {}
+    antigo, novo = body.get("from"), _nome_categoria(body.get("to"))
+    if not novo:
+        return _erro("Informe o novo nome da categoria.")
+    data = load_data()
+    if antigo not in data["categories"]:
+        return _erro("Categoria não encontrada. Recarregue a página.", 404)
+    if _categoria_igual(data, novo, ignorar=antigo):
+        return _erro("Já existe uma categoria com esse nome.", 409)
+    if novo == antigo:
+        return jsonify({"ok": True, "aviso": None})
+
+    for chave in ("categories", "pinnedCategories"):
+        data[chave] = [novo if c == antigo else c for c in data[chave]]
+    for p in data["products"]:
+        if p.get("category") == antigo:
+            p["category"] = novo
+    save_data(data)
+    return jsonify({"ok": True, "aviso": _auto_publicar(f"Renomear categoria {antigo} para {novo}")})
+
+
+@app.route("/api/categories", methods=["DELETE"])
+def delete_category():
+    nome = (request.json or {}).get("name")
+    data = load_data()
+    if nome not in data["categories"]:
+        return _erro("Categoria não encontrada. Recarregue a página.", 404)
+    data["categories"] = [c for c in data["categories"] if c != nome]
+    for p in data["products"]:
+        if p.get("category") == nome:
+            p["category"] = ""
+    save_data(data)
+    return jsonify({"ok": True, "aviso": _auto_publicar(f"Remover categoria {nome}")})
 
 
 # ─── Configurador ─────────────────────────────────────────────────────────────
@@ -694,9 +778,18 @@ def _merge_catalog(base, remote, local):
 
     merged = dict(local)  # loja e contato: vale quem publica
     merged["products"] = products
-    merged["categories"] = _merge_names(
-        base.get("categories", []), remote.get("categories", []), local.get("categories", [])
-    )
+
+    # Ordem das categorias: vale a de quem reordenou; se foram os dois, a de
+    # quem publica agora.
+    bc, rc, lc = (c.get("categories", []) for c in (base, remote, local))
+    local_reordenou = [c for c in bc if c in lc] != [c for c in lc if c in bc]
+    if local_reordenou or rc == bc:
+        merged["categories"] = _merge_names(bc, lc, rc)
+    else:
+        merged["categories"] = _merge_names(bc, rc, lc)
+
+    bp, rp, lp = (c.get("pinnedCategories", []) for c in (base, remote, local))
+    merged["pinnedCategories"] = lp if set(lp) != set(bp) else rp
     return _normalize(merged)
 
 

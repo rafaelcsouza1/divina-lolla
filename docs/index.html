@@ -2117,6 +2117,37 @@
   };
   const DEFAULT_ICON = '💍';
 
+  // As categorias podem ser renomeadas no painel; sem nome exato na tabela, o
+  // ícone sai da primeira palavra reconhecida.
+  const ICON_HINTS = [
+    [/cabelo/i, '🎀'], [/amuleto|japamala/i, '🧿'], [/pulseira|colar/i, '📿'],
+    [/chaveiro/i, '🔑'], [/marcador/i, '🔖'], [/brinco/i, '✨'],
+  ];
+  function iconFor(cat) {
+    if (CATEGORY_ICONS[cat]) return CATEGORY_ICONS[cat];
+    const dica = ICON_HINTS.find(([re]) => re.test(cat || ''));
+    return dica ? dica[1] : DEFAULT_ICON;
+  }
+
+  function esc(texto) {
+    return String(texto).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  }
+
+  // Fixadas primeiro, depois as demais na prioridade definida no painel.
+  // Categoria sem nenhuma peça não aparece.
+  function orderedCategories(data) {
+    const fixadas = data.pinnedCategories || [];
+    const cats = (data.categories || []).filter(c => allProducts.some(p => p.category === c));
+    return [...cats.filter(c => fixadas.includes(c)), ...cats.filter(c => !fixadas.includes(c))];
+  }
+
+  // A vitrine segue a mesma ordem das categorias; dentro de cada uma, fica a
+  // ordem de cadastro. Peça sem categoria vai para o fim.
+  function sortByCategory(cats) {
+    const pos = p => { const i = cats.indexOf(p.category); return i < 0 ? cats.length : i; };
+    allProducts.sort((a, b) => pos(a) - pos(b));
+  }
+
   let allProducts = [];
   let activeCategory = 'all';
   let searchTerm = '';
@@ -2129,7 +2160,8 @@
       allProducts = data.products || [];
       if (data.contact) storeContact = Object.assign(storeContact, data.contact);
       applyStoreInfo(data.store || {});
-      const cats = data.categories || [];
+      const cats = orderedCategories(data);
+      sortByCategory(cats);
       renderCategories(cats);
       renderFooterCats(cats);
     } catch {
@@ -2159,7 +2191,7 @@
     bar.innerHTML = '';
     const all = btn('all', '✨', 'Todos', true);
     bar.appendChild(all);
-    cats.forEach(cat => bar.appendChild(btn(cat, CATEGORY_ICONS[cat] || DEFAULT_ICON, cat, false)));
+    cats.forEach(cat => bar.appendChild(btn(cat, iconFor(cat), cat, false)));
     renderCategorySheet(cats);
   }
 
@@ -2175,13 +2207,13 @@
     if (!list) return;
 
     const opcoes = [['all', '✨', 'Todos os produtos']].concat(
-      cats.map(c => [c, CATEGORY_ICONS[c] || DEFAULT_ICON, c])
+      cats.map(c => [c, iconFor(c), c])
     );
 
     list.innerHTML = opcoes.map(([cat, icon, label]) => `
-      <button class="cat-option${cat === activeCategory ? ' active' : ''}" data-cat="${cat}">
+      <button class="cat-option${cat === activeCategory ? ' active' : ''}" data-cat="${esc(cat)}">
         <span class="cat-option-icon">${icon}</span>
-        <span class="cat-option-name">${label}</span>
+        <span class="cat-option-name">${esc(label)}</span>
         <span class="cat-option-count">${countFor(cat)}</span>
         <span class="cat-option-check" aria-hidden="true">✓</span>
       </button>`).join('');
@@ -2200,7 +2232,7 @@
     if (!icon || !valor || !contagem) return;
 
     const todos = activeCategory === 'all';
-    icon.textContent = todos ? '✨' : (CATEGORY_ICONS[activeCategory] || DEFAULT_ICON);
+    icon.textContent = todos ? '✨' : iconFor(activeCategory);
     valor.textContent = todos ? 'Todos os produtos' : activeCategory;
     const n = countFor(activeCategory);
     contagem.textContent = n === 1 ? '1 peça' : n + ' peças';
@@ -2235,14 +2267,14 @@
     const b = document.createElement('button');
     b.className = 'cat-btn ripple-container' + (active ? ' active' : '');
     b.dataset.cat = cat;
-    b.innerHTML = `<span>${icon}</span><span>${label}</span>`;
+    b.innerHTML = `<span>${icon}</span><span>${esc(label)}</span>`;
     b.onclick = () => setCategory(cat);
     return b;
   }
 
   function renderFooterCats(cats) {
     document.getElementById('footer-cats').innerHTML = cats.map(c =>
-      `<li><a href="#catalogo" onclick="setCategory('${c}')">${c}</a></li>`
+      `<li><a href="#catalogo" data-cat="${esc(c)}" onclick="setCategory(this.dataset.cat)">${esc(c)}</a></li>`
     ).join('');
   }
 
@@ -2335,7 +2367,7 @@
     }
 
     grid.innerHTML = filtered.map((p, i) => {
-      const icon = CATEGORY_ICONS[p.category] || DEFAULT_ICON;
+      const icon = iconFor(p.category);
       const isNew = i < 2;
       return `<div class="product-card ripple-container" id="produto-${p.id}" style="animation-delay:${i * 60}ms" onclick="openModal('${p.id}')">
         <div class="card-img-wrap">
@@ -2354,7 +2386,7 @@
           <button class="card-fav" onclick="event.stopPropagation()">🤍</button>
         </div>
         <div class="product-info">
-          ${p.category ? `<div class="product-cat">${p.category}</div>` : ''}
+          ${p.category ? `<div class="product-cat">${esc(p.category)}</div>` : ''}
           <div class="product-name">${p.name}</div>
           ${p.description ? `<div class="product-desc">${p.description}</div>` : ''}
           <div class="product-footer">
@@ -2382,12 +2414,12 @@
   function openModal(id) {
     const p = allProducts.find(x => x.id === id);
     if (!p) return;
-    const icon = CATEGORY_ICONS[p.category] || DEFAULT_ICON;
+    const icon = iconFor(p.category);
     document.getElementById('modal-content').innerHTML = `
       <div class="modal-img-wrap" id="gal-wrap"></div>
       <div class="gal-thumbs" id="gal-thumbs"></div>
       <div class="modal-body">
-        ${p.category ? `<div class="modal-cat">${p.category}</div>` : ''}
+        ${p.category ? `<div class="modal-cat">${esc(p.category)}</div>` : ''}
         <div class="modal-name">${p.name}</div>
         ${p.description ? `<div class="modal-desc">${p.description}</div>` : ''}
         <div class="modal-footer-row">

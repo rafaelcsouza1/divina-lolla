@@ -1727,6 +1727,8 @@
     /* Smooth momentum scroll */
     .categories-bar, .modal { -webkit-overflow-scrolling: touch; }
   </style>
+  <link rel="stylesheet" href="loja.css?v=1">
+  <script src="loja.js?v=1"></script>
 </head>
 <body>
 
@@ -1754,6 +1756,10 @@
       <a href="#catalogo">Catálogo</a>
       <a href="#historia">Nossa história</a>
     </nav>
+    <div class="loja-topo">
+      <button data-acao="conta" aria-label="Minha conta e pedidos" title="Minha conta e pedidos">👤</button>
+      <button data-acao="carrinho" aria-label="Carrinho" title="Carrinho">🛍️<span class="loja-badge" hidden></span></button>
+    </div>
   </div>
 </header>
 
@@ -1795,6 +1801,15 @@
       <span class="nav-dot">🤍</span>
       <span class="nav-label">História</span>
     </a>
+    <button class="bottom-nav-item" data-acao="conta">
+      <span class="nav-dot">👤</span>
+      <span class="nav-label">Conta</span>
+    </button>
+    <button class="bottom-nav-item" data-acao="carrinho">
+      <span class="nav-dot">🛍️</span>
+      <span class="nav-label">Carrinho</span>
+      <span class="loja-badge" hidden></span>
+    </button>
   </div>
 </nav>
 
@@ -2164,6 +2179,7 @@
       sortByCategory(cats);
       renderCategories(cats);
       renderFooterCats(cats);
+      Loja.catalogoPronto();
     } catch {
       allProducts = getSampleProducts();
       const cats = [...new Set(allProducts.map(p => p.category))];
@@ -2392,7 +2408,7 @@
           <div class="product-footer">
             ${p.price ? `<div class="product-price">${formatPrice(p.price)}</div>` : ''}
           </div>
-          ${interestButtonHTML(p, 'card-interest')}
+          ${Loja.botao(p, '')}
         </div>
       </div>`;
     }).join('');
@@ -2425,6 +2441,7 @@
         <div class="modal-footer-row">
           ${p.price ? `<div class="modal-price">${formatPrice(p.price)}</div>` : ''}
         </div>
+        ${Loja.botao(p, 'grande')}
         ${interestButtonHTML(p, 'modal-interest')}
       </div>`;
     document.getElementById('modal-overlay').classList.add('open');

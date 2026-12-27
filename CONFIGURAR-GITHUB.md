@@ -57,12 +57,14 @@ cadastrar peças pelo celular, de qualquer lugar, sem depender do Mac ligado.
 ### Subir no Render
 
 1. Render → **New** → **Blueprint** e aponte para este repositório.
-2. Defina as duas variáveis que o blueprint pede:
+2. Defina as variáveis que o blueprint pede:
 
    - `ADMIN_PASSWORD` — a senha de quem entra no painel.
    - `PUBLISH_KEY_B64` — a credencial de publicação em base64:
 
          base64 -i chave/publicar | tr -d '\n'
+
+   - `DATABASE_URL` — endereço do Postgres dos pedidos (veja abaixo).
 
    O `SECRET_KEY` o Render gera sozinho. Ele mantém a sessão viva entre
    reinícios; sem ele, cada restart desloga quem estava dentro.
@@ -82,6 +84,21 @@ cadastrar peças pelo celular, de qualquer lugar, sem depender do Mac ligado.
   processo, e dois workers no mesmo clone git disputariam o índice.
 - **No plano gratuito o serviço hiberna.** O primeiro acesso depois de um tempo
   parado leva de trinta a sessenta segundos para responder.
+
+### Pedidos e contas de clientes
+
+Pedidos e contas ficam num Postgres (Neon), nunca neste repositório, que é
+público. Sem `DATABASE_URL` o resto do painel funciona e a página Pedidos avisa
+que não há banco. As tabelas são criadas sozinhas no primeiro uso.
+
+- O endereço contém a senha do banco: ele vai só no Render. Use o que tem
+  `-pooler` no nome.
+- O código está em `admin/pedidos.py` (API), `docs/loja.js` e `docs/loja.css`
+  (site) e `admin/static/pedidos.js` (painel). Ao mudar um arquivo do site ou do
+  painel, aumente o `?v=` onde ele é carregado, senão o navegador usa o antigo.
+- O site chama `https://divina-lolla.onrender.com`. Se o endereço do painel
+  mudar, troque em `docs/loja.js`. Se o domínio do site mudar, ajuste `SITE` no
+  mesmo arquivo e a variável `LOJA_ORIGENS`.
 
 ### Recomendação sobre a credencial
 

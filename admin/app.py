@@ -17,6 +17,8 @@ from flask import (
     session, redirect, url_for,
 )
 
+import pedidos
+
 BASE_DIR = Path(__file__).parent
 
 # Hospedado, o painel trabalha num clone do repositório feito no boot, porque o
@@ -154,7 +156,10 @@ def logado():
 
 @app.before_request
 def _exigir_login():
-    if not AUTH_ENABLED or logado() or request.endpoint in OPEN_ENDPOINTS:
+    # As rotas do blueprint "loja" são as que o site público chama; as do
+    # operador ("operador") continuam atrás da senha.
+    if (not AUTH_ENABLED or logado() or request.endpoint in OPEN_ENDPOINTS
+            or request.blueprint == "loja"):
         return None
     # Chamada de tela devolve JSON; navegação vai para o login.
     if request.path.startswith("/api/"):
@@ -991,6 +996,9 @@ def git_status():
 @app.route("/site/<path:filename>")
 def site_files(filename):
     return send_from_directory(SITE_DIR, filename)
+
+
+pedidos.registrar(app, load_data)
 
 
 if __name__ == "__main__":

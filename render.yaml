@@ -14,6 +14,9 @@ services:
       #   base64 -i chave/publicar | tr -d '\n'
       - key: PUBLISH_KEY_B64
         sync: false
+      # Postgres dos pedidos e contas de clientes (Neon). Contém senha.
+      - key: DATABASE_URL
+        sync: false
       # Mantém a sessão viva entre reinícios. Gerado pelo Render.
       - key: SECRET_KEY
         generateValue: true

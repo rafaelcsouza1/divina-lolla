@@ -1,0 +1,67 @@
+<div class="page" id="page-orders">
+  <div class="products-header">
+    <div class="search-wrap">
+      <span>&#128269;</span>
+      <input type="text" id="order-search" placeholder="Nome, telefone ou nº do pedido...">
+    </div>
+    <div class="order-tools">
+      <button class="btn btn-secondary" id="btn-orders-refresh">Atualizar</button>
+      <a class="btn btn-secondary" href="/api/orders/export.csv" id="btn-orders-export">Baixar cópia</a>
+    </div>
+  </div>
+  <div class="order-filters" id="order-filters"></div>
+  <div id="orders-list"></div>
+
+  <details class="order-reset">
+    <summary>Cliente esqueceu a senha?</summary>
+    <p>Confirme antes que é a própria pessoa: o pedido deve vir do WhatsApp que você já conhece dela. A senha atual deixa de valer.</p>
+    <form id="reset-form">
+      <input type="text" id="reset-login" placeholder="E-mail ou telefone da conta" aria-label="E-mail ou telefone da conta" autocomplete="off">
+      <button class="btn btn-primary" type="submit">Gerar senha provisória</button>
+    </form>
+    <div id="reset-result" role="status"></div>
+  </details>
+</div>
+
+<style>
+  .order-tools { display: flex; gap: 8px; }
+  .order-tools a { text-decoration: none; }
+  .order-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .order-filters button { padding: 8px 14px; border: 1px solid var(--border); border-radius: 50px; background: var(--surface); font-size: 0.85rem; cursor: pointer; }
+  .order-filters [aria-pressed=true] { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+  .order-row { display: grid; grid-template-columns: 76px 1fr auto auto; align-items: center; gap: 14px; width: 100%; margin-bottom: 8px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; font-size: 0.92rem; text-align: left; cursor: pointer; }
+  .order-row:hover { border-color: var(--primary); }
+  .order-row small, .order-detail small { display: block; margin-top: 2px; color: #6b6b6b; font-size: 0.8rem; }
+  .order-row .name { min-width: 0; overflow-wrap: anywhere; }
+  .order-row .total { text-align: right; font-weight: 600; white-space: nowrap; }
+  .order-status { padding: 4px 11px; border-radius: 50px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; background: #fdeed7; color: #7a4a00; }
+  .order-status.s-producao { background: #e6e9fd; color: #3340a0; }
+  .order-status.s-entrega { background: #dcf1fb; color: #0b5877; }
+  .order-status.s-entregue { background: #dff5e8; color: #14653b; }
+  .order-status.s-cancelado { background: #ececec; color: #555; }
+  .order-empty { padding: 40px 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-align: center; color: #6b6b6b; }
+  .order-detail h3 { margin: 20px 0 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b6b6b; }
+  .order-detail .item { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+  .order-detail .item img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
+  .order-detail .item div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .order-detail .sum { display: flex; justify-content: space-between; padding: 12px 0; font-weight: 700; }
+  .order-detail .notes { padding: 10px 12px; border-radius: 8px; background: var(--primary-light); font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .order-detail .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .order-detail .choices [aria-pressed=true] { background: var(--primary-dark); color: #fff; }
+  .order-detail .whats { display: block; margin-top: 14px; background: #128047; color: #fff; text-align: center; text-decoration: none; }
+  .order-detail ul { list-style: none; font-size: 0.88rem; }
+  .order-detail li { display: flex; justify-content: space-between; padding: 4px 0; }
+  .order-reset { max-width: 560px; margin-top: 28px; font-size: 0.88rem; }
+  .order-reset summary { cursor: pointer; color: var(--primary-dark); font-weight: 600; }
+  .order-reset p { margin: 10px 0; color: #6b6b6b; line-height: 1.5; }
+  .order-reset form { display: flex; flex-wrap: wrap; gap: 8px; }
+  .order-reset input { flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; }
+  #reset-result { margin-top: 12px; line-height: 1.5; }
+  #reset-result code { padding: 3px 8px; border-radius: 6px; background: var(--primary-light); font-size: 1.05rem; user-select: all; }
+  @media (max-width: 760px) {
+    .products-header { flex-wrap: wrap; gap: 10px; }
+    .order-row { grid-template-columns: 1fr auto; gap: 8px 12px; }
+    .order-row .name { grid-row: 2; }
+    .order-detail .choices .btn { min-height: 44px; }
+  }
+</style>

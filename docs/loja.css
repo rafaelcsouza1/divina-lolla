@@ -1,0 +1,93 @@
+/* Carrinho, finalização e área do cliente. Cores vêm de index.html. */
+.loja-topo { display: flex; gap: 6px; flex-shrink: 0; }
+.loja-topo button { position: relative; width: 44px; height: 44px; border: none; border-radius: 50%; background: var(--pink-pale); font-size: 1.15rem; cursor: pointer; transition: background .2s; }
+.loja-topo button:hover { background: var(--pink-light); }
+.loja-badge { position: absolute; top: -2px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--pink-dark); color: #fff; font: 700 .68rem/19px 'DM Sans', sans-serif; text-align: center; }
+.loja-badge[hidden] { display: none; }
+
+.loja-add { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 14px; padding: 10px 14px; border: none; border-radius: 999px; background: var(--pink-dark); color: #fff; font: 600 .88rem 'DM Sans', sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
+.loja-add:hover { background: var(--pink); transform: translateY(-2px); }
+.loja-add:active { transform: none; }
+.loja-add.grande { margin-top: 20px; padding: 15px 20px; font-size: 1rem; }
+
+.loja-fundo { position: fixed; inset: 0; z-index: 500; background: rgba(42,21,32,.5); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.loja-fundo.aberto { opacity: 1; pointer-events: auto; }
+.loja-painel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 501; width: min(430px, 100%); display: flex; flex-direction: column; background: var(--white); box-shadow: -20px 0 60px rgba(42,21,32,.2); transform: translateX(100%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
+.loja-painel.aberto { transform: none; visibility: visible; transition: transform .35s var(--ease); }
+/* index.html estiliza a tag header como barra fixa do site. */
+.loja-painel header { position: static; display: flex; align-items: center; gap: 8px; padding: max(14px, env(safe-area-inset-top)) 16px 14px 22px; border-bottom: 1px solid var(--border); }
+.loja-painel h2 { flex: 1; font: 600 1.5rem 'Cormorant Garamond', serif; }
+.loja-painel header button { width: 44px; height: 44px; border: none; border-radius: 50%; background: var(--pink-pale); color: var(--pink-dark); font-size: 1rem; cursor: pointer; }
+.loja-painel header button[hidden] { display: none; }
+.loja-corpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 22px calc(28px + env(safe-area-inset-bottom)); }
+.loja-corpo h3 { font: 600 1.35rem 'Cormorant Garamond', serif; }
+.loja-corpo h4 { margin: 26px 0 10px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-soft); }
+.loja-corpo small { display: block; color: var(--text-soft); font-size: .82rem; }
+
+.loja-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.loja-item img, .loja-item .sem-foto { width: 68px; height: 68px; flex-shrink: 0; border-radius: 12px; object-fit: cover; background: var(--pink-pale); }
+.loja-item .sem-foto { display: grid; place-items: center; font-size: 1.6rem; }
+.loja-item .meio { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.loja-item b { white-space: nowrap; font-size: .92rem; }
+.loja-qtd { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.loja-qtd span { min-width: 26px; text-align: center; font-weight: 600; }
+.loja-qtd button { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; background: var(--white); color: var(--pink-dark); font-size: 1.1rem; cursor: pointer; }
+.loja-qtd button:disabled { opacity: .35; }
+.loja-qtd .tirar { width: auto; padding: 0 10px; border: none; font: 500 .8rem 'DM Sans', sans-serif; text-decoration: underline; }
+.loja-total { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 6px; }
+.loja-total strong { font-size: 1.3rem; color: var(--pink-dark); }
+.loja-nota { margin: 8px 0 16px; font-size: .86rem; line-height: 1.5; color: var(--text-soft); }
+.loja-nota a { color: var(--pink-dark); }
+
+.loja-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: 10px; padding: 12px 20px; border: none; border-radius: 999px; background: var(--pink-dark); color: #fff; font: 600 .96rem 'DM Sans', sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.loja-btn:hover { background: #8f2e4b; }
+.loja-btn:disabled { opacity: .65; cursor: wait; }
+.loja-btn.fraco { background: var(--pink-pale); color: var(--pink-dark); }
+.loja-btn.whats { background: #128047; }
+.loja-link { padding: 10px 0; border: none; background: none; color: var(--pink-dark); font: 500 .88rem 'DM Sans', sans-serif; text-decoration: underline; cursor: pointer; }
+.loja-nota .loja-link { padding: 0; }
+
+.loja-campo { display: block; margin-bottom: 14px; }
+.loja-campo span { display: block; margin-bottom: 6px; font-size: .84rem; font-weight: 500; color: var(--text-soft); }
+/* 16px: abaixo disso o iPhone dá zoom ao focar o campo. */
+.loja-campo input, .loja-campo textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--white); color: var(--text); font: 400 16px 'DM Sans', sans-serif; resize: vertical; }
+.loja-campo input:focus, .loja-campo textarea:focus { outline: none; border-color: var(--pink); }
+.loja-painel :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.loja-erro { color: #b3202f; font-size: .9rem; line-height: 1.5; }
+
+.loja-abas { display: flex; gap: 4px; margin-bottom: 20px; padding: 4px; border-radius: 999px; background: var(--pink-pale); }
+.loja-abas button { flex: 1; min-height: 42px; border: none; border-radius: 999px; background: none; color: var(--text-soft); font: 600 .9rem 'DM Sans', sans-serif; cursor: pointer; }
+.loja-abas [aria-selected=true] { background: var(--white); color: var(--pink-dark); box-shadow: 0 2px 8px rgba(168,57,90,.12); }
+
+.loja-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.loja-pedido { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin-bottom: 10px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--white); color: var(--text); font: 400 .94rem 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
+.loja-pedido:hover { border-color: var(--pink-mid); }
+.loja-pedido .dir { text-align: right; }
+.loja-status { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: .76rem; font-weight: 600; white-space: nowrap; background: #fdeed7; color: #7a4a00; }
+.loja-status.s-producao { background: #e6e9fd; color: #3340a0; }
+.loja-status.s-entrega { background: #dcf1fb; color: #0b5877; }
+.loja-status.s-entregue { background: #dff5e8; color: #14653b; }
+.loja-status.s-cancelado { background: #ececec; color: #555; }
+.loja-andamento { list-style: none; margin-bottom: 20px; padding-left: 18px; border-left: 2px solid var(--pink-light); }
+.loja-andamento li { position: relative; padding-bottom: 14px; font-size: .92rem; }
+.loja-andamento li::before { content: ''; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--pink-mid); }
+.loja-andamento li:last-child::before { background: var(--pink-dark); }
+
+.loja-vazio { padding: 34px 10px 22px; text-align: center; color: var(--text-soft); line-height: 1.55; }
+.loja-vazio > span { display: block; margin-bottom: 10px; font-size: 2.6rem; }
+.loja-vazio .loja-btn { margin-top: 18px; }
+.loja-giro { width: 34px; height: 34px; margin: 0 auto 16px; border: 3px solid var(--pink-light); border-top-color: var(--pink-dark); border-radius: 50%; animation: loja-giro .9s linear infinite; }
+@keyframes loja-giro { to { transform: rotate(360deg); } }
+
+.loja-aviso { position: fixed; left: 50%; bottom: 28px; z-index: 510; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); padding: 13px 20px; border-radius: 16px; background: var(--text); color: #fff; font-size: .9rem; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); transition: opacity .2s, transform .2s; }
+.loja-aviso.aberto { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.loja-aviso button { flex-shrink: 0; border: none; background: none; color: #ffc4d4; font: 600 .9rem 'DM Sans', sans-serif; text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 768px) {
+  .loja-topo { display: none; }          /* no celular ficam na barra de baixo */
+  .bottom-nav-item { padding: 6px 8px; }
+  .bottom-nav .loja-badge { top: 0; right: 10px; }
+  .loja-aviso { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .loja-add { padding: 10px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .loja-painel, .loja-fundo, .loja-aviso { transition: none; } }

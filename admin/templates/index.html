@@ -632,7 +632,7 @@
       <div class="nav-item" data-page="settings">
         <span class="icon">&#9881;</span> Configurações
       </div>
-      <div class="nav-item" onclick="window.open('/site/index.html','_blank')">
+      <div class="nav-item" onclick="verSite()">
         <span class="icon">&#128065;</span> Ver site
       </div>
     </nav>
@@ -692,9 +692,9 @@
         </div>
         <p class="category-hint">As categorias aparecem no site nesta ordem. Use as setas para mudar a prioridade e o &#128204; para fixar no topo.</p>
         <div class="category-order-bar" id="category-order-bar" hidden>
-          <span>A nova ordem ainda não foi salva.</span>
+          <span>A nova ordem será salva em instantes.</span>
           <button class="btn btn-secondary btn-sm" id="btn-discard-order">Desfazer</button>
-          <button class="btn btn-primary btn-sm" id="btn-save-order">Salvar ordem</button>
+          <button class="btn btn-primary btn-sm" id="btn-save-order">Salvar agora</button>
         </div>
         <div class="categories-list" id="categories-list"></div>
       </div>
@@ -914,6 +914,7 @@ document.querySelectorAll('.nav-item[data-page]').forEach(item => {
     document.getElementById('page-title').textContent = item.textContent.trim().replace(/^\S+/, '').trim();
     if (page === 'settings') loadSettings();
     if (page === 'categories') renderCategories();
+    else salvarOrdemAgora();
   });
 });
 
@@ -1104,9 +1105,35 @@ async function deleteProduct(id) {
 }
 
 // ─── Categories ────────────────────────────────────────────────
-// Mover e fixar só mudam a tela; "Salvar ordem" grava tudo de uma vez, porque
-// no painel hospedado cada gravação é uma publicação no site.
+// Mover e fixar mudam a tela na hora e se salvam sozinhos depois de uma pausa:
+// no painel hospedado cada gravação é uma publicação no site, então uma
+// arrumação inteira vira uma publicação só.
 let ordemPendente = false;
+let relogioOrdem = null;
+
+function agendarOrdem() {
+  clearTimeout(relogioOrdem);
+  relogioOrdem = setTimeout(() => {
+    // Salvar redesenha a lista e apagaria o nome que está sendo digitado.
+    if (renomeando !== null || salvandoCategoria) agendarOrdem();
+    else if (ordemPendente) gravarCategorias('Ordem salva!');
+  }, 2500);
+}
+
+// Ao trocar de página ou abrir o site, não espera a pausa.
+async function salvarOrdemAgora() {
+  clearTimeout(relogioOrdem);
+  if (ordemPendente) await gravarCategorias('Ordem salva!');
+}
+
+async function verSite() {
+  // A aba abre já no toque; depois de esperar, o navegador a bloquearia.
+  const aba = window.open('', '_blank');
+  await salvarOrdemAgora();
+  if (aba) aba.location = '/site/index.html';
+}
+
+window.addEventListener('beforeunload', e => { if (ordemPendente) e.preventDefault(); });
 let renomeando = null;
 
 function esc(texto) {
@@ -1179,12 +1206,14 @@ document.getElementById('categories-list').addEventListener('click', e => {
     [cats[i], cats[j]] = [cats[j], cats[i]];
     storeData.categories = cats;
     ordemPendente = true;
+    agendarOrdem();
   } else if (acao === 'fixar') {
     const fixadas = storeData.pinnedCategories || [];
     storeData.categories = cats;
     storeData.pinnedCategories = fixadas.includes(cat)
       ? fixadas.filter(c => c !== cat) : [...fixadas, cat];
     ordemPendente = true;
+    agendarOrdem();
   } else if (acao === 'renomear') {
     renomeando = cat;
   } else if (acao === 'cancelar') {
@@ -1249,9 +1278,10 @@ async function gravarCategorias(sucesso, url, method, body) {
   }
 }
 
-document.getElementById('btn-save-order').onclick = () => gravarCategorias('Ordem salva!');
+document.getElementById('btn-save-order').onclick = salvarOrdemAgora;
 
 document.getElementById('btn-discard-order').onclick = async () => {
+  clearTimeout(relogioOrdem);
   await loadData();
   ordemPendente = false;
   renderCategories();

@@ -897,6 +897,12 @@
       backdrop-filter: blur(8px);
     }
 
+    /* Continua na vitrine, mas de longe já se vê que não dá para comprar. */
+    .indisponivel .product-img, .indisponivel .img-placeholder { filter: grayscale(0.75); opacity: 0.55; }
+    .selo-indisponivel { background: #4d4147; z-index: 2; }
+    .selo-indisponivel.no-detalhe { position: static; order: 1; margin-right: auto; }
+    .modal-footer-row .loja-coracao { order: 2; }
+
     .card-fav {
       position: absolute;
       top: 8px; right: 8px;
@@ -1768,9 +1774,9 @@
     /* Smooth momentum scroll */
     .categories-bar, .modal { -webkit-overflow-scrolling: touch; }
   </style>
-  <link rel="stylesheet" href="loja.css?v=3">
+  <link rel="stylesheet" href="loja.css?v=4">
   <script src="icones.js?v=1"></script>
-  <script src="loja.js?v=3"></script>
+  <script src="loja.js?v=4"></script>
 </head>
 <body>
 
@@ -2422,11 +2428,11 @@
     let grupo = null;
     grid.innerHTML = filtered.map((p, i) => {
       const icon = iconFor(p.category);
-      const isNew = i < 2;
+      const isNew = i < 2 && !p.unavailable;
       // Na busca as categorias se misturam, então não há grupo para intitular.
       const titulo = !searchTerm && p.category !== grupo ? tituloCategoria(p.category, filtered) : '';
       grupo = p.category;
-      return titulo + `<div class="product-card ripple-container" id="produto-${p.id}" style="animation-delay:${i % 8 * 60}ms" onclick="openModal('${p.id}')">
+      return titulo + `<div class="product-card ripple-container${p.unavailable ? ' indisponivel' : ''}" id="produto-${p.id}" style="animation-delay:${i % 8 * 60}ms" onclick="openModal('${p.id}')">
         <div class="card-img-wrap">
           ${fotosDoCartao(p, icon)}
           <div class="card-overlay">
@@ -2436,6 +2442,7 @@
             </div>
           </div>
           ${isNew ? `<span class="card-badge">Novo</span>` : ''}
+          ${p.unavailable ? '<span class="card-badge selo-indisponivel">Indisponível</span>' : ''}
           ${Loja.coracao(p, 'card-fav')}
         </div>
         <div class="product-info">
@@ -2545,11 +2552,12 @@
         ${p.code ? `<span class="peca-codigo">Código ${esc(p.code)}</span>` : ''}
         ${p.description ? `<div class="modal-desc">${p.description}</div>` : ''}
         <div class="modal-footer-row">
+          ${p.unavailable ? '<span class="card-badge selo-indisponivel no-detalhe">Indisponível</span>' : ''}
           ${p.price ? `<div class="modal-price">${formatPrice(p.price)}</div>` : '<span></span>'}
           ${Loja.coracao(p, '')}
         </div>
         ${Loja.botao(p, 'grande')}
-        ${interestButtonHTML(p, 'modal-interest')}
+        ${p.unavailable ? '' : interestButtonHTML(p, 'modal-interest')}
       </div>`;
     document.getElementById('modal-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';

@@ -604,6 +604,9 @@
       <div class="nav-item" data-page="orders">
         <span class="icon">&#128230;</span> Pedidos
       </div>
+      <div class="nav-item" data-page="waitlist">
+        <span class="icon">&#128276;</span> Lista de espera
+      </div>
       <div class="nav-item" data-page="categories">
         <span class="icon">&#127991;</span> Categorias
       </div>
@@ -661,6 +664,7 @@
       </div>
 
       {% include '_pedidos.html' %}
+      {% include '_espera.html' %}
 
       <!-- Categories page -->
       <div class="page" id="page-categories">
@@ -842,6 +846,10 @@
           <option value="">Sem categoria</option>
         </select>
       </div>
+      <div class="form-group">
+        <label class="campo-disp"><input type="checkbox" id="field-unavailable"> Peça indisponível no momento</label>
+        <div class="field-hint">Ela continua no site, com o aviso de indisponível, e quem quiser pode pedir para ser avisado quando voltar.</div>
+      </div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeProductModal()">Cancelar</button>
@@ -901,6 +909,9 @@
 
 <script src="/site/icones.js?v=1"></script>
 <script>
+// Versão leve da foto, para listas. A foto inteira fica em '/site/' + ref.
+const mini = ref => ref.startsWith('images/') ? '/site/mini/' + ref.slice(7) + '.jpg' : ref;
+
 let storeData = { store: {}, categories: [], products: [] };
 let editingId = null;
 
@@ -949,10 +960,11 @@ function renderProductsTable(filter = '') {
     <tr>
       <td>
         ${p.image
-          ? `<img class="product-thumb" src="/site/${p.image}" onerror="this.style.display='none'">`
+          ? `<img class="product-thumb" src="${esc(mini(p.image))}" loading="lazy" onerror="this.style.display='none'">`
           : `<div class="product-thumb-placeholder">&#128247;</div>`}
       </td>
-      <td><strong>${esc(p.name)}</strong><div class="product-code">${esc(p.code || '')}</div></td>
+      <td><strong>${esc(p.name)}</strong><div class="product-code">${esc(p.code || '')}</div>
+        <button class="disp${p.unavailable ? ' nao' : ''}" data-disp="${esc(p.id)}" title="Toque para trocar" aria-label="${esc(p.name)}: ${p.unavailable ? 'indisponível' : 'disponível'}. Trocar">${p.unavailable ? 'Indisponível' : 'Disponível'}</button></td>
       <td>${p.category ? `<span class="category-badge">${esc(p.category)}</span>` : '<span style="color:#ccc">—</span>'}</td>
       <td>${p.price ? `<span class="price-badge">R$ ${parseFloat(p.price).toFixed(2).replace('.', ',')}</span>` : '<span style="color:#ccc">—</span>'}</td>
       <td>
@@ -964,6 +976,34 @@ function renderProductsTable(filter = '') {
     </tr>
   `).join('');
 }
+
+// Tira ou devolve a peça à venda sem abrir o cadastro.
+async function trocarDisponibilidade(id, unavailable) {
+  const res = await fetch(`/api/products/${id}/availability`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ unavailable }),
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!d.ok) throw new Error(d.error || 'Não deu para salvar. Tente de novo.');
+  await loadData();
+  renderProductsTable(document.getElementById('product-search').value.toLowerCase().trim());
+  showToast(d.aviso || (unavailable ? 'Peça marcada como indisponível.' : 'Peça disponível de novo!'), d.aviso ? 'error' : 'success');
+}
+
+document.getElementById('products-tbody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-disp]');
+  if (!b) return;
+  const p = storeData.products.find(x => x.id === b.dataset.disp);
+  const voltou = !!p.unavailable;
+  b.disabled = true;
+  b.textContent = 'Salvando...';
+  try {
+    await trocarDisponibilidade(p.id, !voltou);
+    if (voltou) Espera.lembrar(p.id);
+  } catch (err) {
+    showToast(err.message || 'Não deu para salvar. Tente de novo.', 'error');
+    renderProductsTable(document.getElementById('product-search').value.toLowerCase().trim());
+  }
+});
 
 document.getElementById('product-search').addEventListener('input', e => {
   renderProductsTable(e.target.value.toLowerCase().trim());
@@ -979,6 +1019,7 @@ function openProductModal(product = null) {
   document.getElementById('field-name').value = product ? product.name : '';
   document.getElementById('field-description').value = product ? product.description : '';
   document.getElementById('field-price').value = product ? product.price : '';
+  document.getElementById('field-unavailable').checked = !!(product && product.unavailable);
 
   // Populate category select
   const sel = document.getElementById('field-category');
@@ -988,7 +1029,7 @@ function openProductModal(product = null) {
   // Fotos: as já salvas entram como referência; as novas chegam pelo input.
   fotos.forEach(f => { if (f.nova && f.url.startsWith('blob:')) URL.revokeObjectURL(f.url); });
   fotos = ((product && product.images) || []).map(ref => ({
-    nova: false, ref, url: '/site/' + ref
+    nova: false, ref, url: mini(ref)
   }));
   fotoSel = null;
   fotosMudaram = false;
@@ -1107,7 +1148,7 @@ async function girarFoto(f) {
   fotos[fotos.indexOf(f)] = vaga;
   renderFotos();
   let nova = f;
-  try { nova = await prepararFoto(f.url, 1); } catch { showToast('Não deu para girar esta foto.', 'error'); }
+  try { nova = await prepararFoto(f.nova ? f.url : '/site/' + f.ref + '?local=1', 1); } catch { showToast('Não deu para girar esta foto.', 'error'); }
   if (sessao !== sessaoFotos) return;
   if (nova !== f) { soltarUrl(f); fotosMudaram = true; }
   fotos[fotos.indexOf(vaga)] = fotoSel = nova;
@@ -1200,6 +1241,10 @@ document.getElementById('btn-save-product').onclick = async () => {
   formData.append('description', document.getElementById('field-description').value.trim());
   formData.append('price', document.getElementById('field-price').value.trim());
   formData.append('category', document.getElementById('field-category').value);
+  const parada = document.getElementById('field-unavailable').checked;
+  formData.append('unavailable', parada ? '1' : '0');
+  const antes = storeData.products.find(p => p.id === editingId);
+  const voltou = !!(antes && antes.unavailable && !parada);
   // A ordem vai com marcadores para as fotos que ainda não existem no servidor,
   // na mesma sequência em que são anexadas abaixo.
   let nova = 0;
@@ -1219,6 +1264,7 @@ document.getElementById('btn-save-product').onclick = async () => {
     if (data.ok) {
       await loadData();
       closeProductModal(true);
+      if (voltou) Espera.lembrar(editingId);
       showToast(editingId ? 'Produto atualizado!' : `Produto adicionado! Código ${data.product.code}`, 'success');
     } else {
       showToast(data.error || 'Erro ao salvar.', 'error');
@@ -1574,7 +1620,7 @@ function updateHistoriaPreview() {
   const img = document.getElementById('historia-preview');
   // Sem foto própria, mostra a que está fixa no site — é o que o visitante vê.
   const ref = (storeData.store || {}).storyPhoto || 'images/foto.jpeg';
-  img.src = '/site/' + ref + '?v=' + Date.now();
+  img.src = '/site/' + ref;
   img.style.display = 'block';
 }
 
@@ -1780,6 +1826,7 @@ document.addEventListener('keydown', e => {
 
 loadData();
 </script>
-<script src="/static/pedidos.js?v=2"></script>
+<script src="/static/pedidos.js?v=3"></script>
+<script src="/static/espera.js?v=1"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 Ao contrário do catálogo, nada daqui vai para o GitHub: o repositório é
 público, e estes são dados pessoais. Tudo vive num Postgres apontado por
 DATABASE_URL, que só é acionado quando alguém compra, entra na conta,
-acompanha um pedido, marca um favorito ou abre a página Pedidos do painel.
+acompanha um pedido, marca um favorito, pede aviso de volta ou abre a página Pedidos do painel.
 
 Dois grupos de rotas:
   /loja/api/...     públicas, chamadas pelo site (outro domínio, via CORS)
@@ -130,6 +130,20 @@ CREATE TABLE IF NOT EXISTS favorites (
     created_at  timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (customer_id, product_id)
 );
+CREATE TABLE IF NOT EXISTS restock_requests (
+    id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    product_id   text NOT NULL,
+    product_name text NOT NULL,
+    customer_id  bigint REFERENCES customers ON DELETE SET NULL,
+    name         text NOT NULL,
+    email        text,
+    phone        text,
+    created_at   timestamptz NOT NULL DEFAULT now(),
+    notified_at  timestamptz,
+    CHECK (email IS NOT NULL OR phone IS NOT NULL)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS restock_once ON restock_requests
+    (product_id, coalesce(email, ''), coalesce(phone, '')) WHERE notified_at IS NULL;
 """
 
 _esquema_pronto = False
@@ -431,7 +445,8 @@ def criar_pedido():
             return jsonify({"ok": True, "order": _detalhe(conn, feito)})
 
         # O preço vale o do catálogo, nunca o que o navegador mandou.
-        catalogo = {p["id"]: p for p in _ler_catalogo()["products"] if p.get("id")}
+        catalogo = {p["id"]: p for p in _ler_catalogo()["products"]
+                    if p.get("id") and not p.get("unavailable")}
         fora = [pid for pid in qtds if pid not in catalogo]
         precos = {pid: _centavos(catalogo[pid].get("price")) for pid in qtds if pid in catalogo}
         total = sum((precos[pid] or 0) * qtds[pid] for pid in precos)
@@ -570,6 +585,34 @@ def marcar_favorito():
         return jsonify({"ok": True})
 
 
+@loja.route("/avisos", methods=["POST"])
+def pedir_aviso():
+    """Me avise quando voltar: com conta usa os dados dela; sem conta, pede."""
+    d = _corpo()
+    com_conta = bool(_token_enviado())
+    nome = email = tel = None
+    if not com_conta:
+        nome = _nome(d.get("name"))
+        email, tel = _contato(d.get("contact"))
+    _limitar(("aviso", _ip()), 20, 600)
+    _limitar(("aviso", "todos"), 300, 3600)
+    peca = next((p for p in _ler_catalogo()["products"] if p.get("id") == d.get("id")), None)
+    if not peca:
+        raise Falha("Essa peça saiu do catálogo.", 404)
+    if not peca.get("unavailable"):
+        raise Falha("Boa notícia: essa peça já voltou! Atualize a página para comprar.", 409, codigo="voltou")
+    with banco() as conn:
+        c = _cliente(conn) if com_conta else None
+        if c:
+            nome, email, tel = c["name"], c["email"], c["phone"]
+        # Quem já está na lista recebe a mesma resposta.
+        conn.execute(
+            "INSERT INTO restock_requests (product_id, product_name, customer_id, name, email, phone) "
+            "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+            (peca["id"], peca.get("name") or "Peça", c["id"] if c else None, nome, email, tel))
+        return jsonify({"ok": True})
+
+
 # ─── Rotas do operador (atrás da senha do painel) ─────────────────────────────
 def _do_operador(conn, o):
     conta = conn.execute("SELECT * FROM customers WHERE id = %s", (o["customer_id"],)).fetchone() \
@@ -670,6 +713,37 @@ def exportar():
     return Response("\ufeff" + saida.getvalue(), mimetype="text/csv",
                     headers={"Content-Disposition": f'attachment; filename="{nome}"',
                              "Cache-Control": "no-store"})
+
+
+@operador.route("/restock")
+def lista_de_espera():
+    """Quem pediu aviso e ainda não foi avisado, da espera mais antiga à mais nova."""
+    with banco() as conn:
+        linhas = conn.execute("SELECT * FROM restock_requests WHERE notified_at IS NULL "
+                              "ORDER BY id LIMIT 2000").fetchall()
+    return jsonify({"ok": True, "requests": [{
+        "id": r["id"], "productId": r["product_id"], "productName": r["product_name"],
+        "name": r["name"], "email": r["email"], "phone": r["phone"],
+        "account": r["customer_id"] is not None, "createdAt": _data(r["created_at"]),
+    } for r in linhas]})
+
+
+@operador.route("/restock/<int:numero>", methods=["PUT"])
+def marcar_avisado(numero):
+    avisado = _corpo().get("notified")
+    if not isinstance(avisado, bool):
+        raise Falha("Dados inválidos.")
+    with banco() as conn:
+        # Desfazer não pode criar repetido, se a pessoa pediu de novo no meio.
+        r = conn.execute(
+            "UPDATE restock_requests r SET notified_at = CASE WHEN %s THEN now() END WHERE id = %s "
+            "AND (%s OR NOT EXISTS (SELECT 1 FROM restock_requests x WHERE x.notified_at IS NULL "
+            "AND x.id <> r.id AND x.product_id = r.product_id AND x.email IS NOT DISTINCT FROM r.email "
+            "AND x.phone IS NOT DISTINCT FROM r.phone)) RETURNING id",
+            (avisado, numero, avisado)).fetchone()
+        if not r:
+            raise Falha("Não encontramos esse pedido de aviso. Atualize a lista.", 404)
+    return jsonify({"ok": True})
 
 
 @operador.route("/customers/reset", methods=["POST"])

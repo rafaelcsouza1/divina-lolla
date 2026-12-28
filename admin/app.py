@@ -11,6 +11,7 @@ import mimetypes
 import subprocess
 import urllib.request
 import urllib.error
+from urllib.parse import quote
 from datetime import timedelta
 from pathlib import Path
 from flask import (
@@ -19,6 +20,11 @@ from flask import (
 )
 
 import pedidos
+
+try:
+    from PIL import Image, ImageOps
+except ImportError:  # pacote de desktop: sem miniatura, a tela usa a foto inteira
+    Image = None
 
 BASE_DIR = Path(__file__).parent
 
@@ -33,6 +39,14 @@ REPO_ROOT = Path(_repo_dir).expanduser() if _repo_dir else BASE_DIR.parent
 SITE_DIR = REPO_ROOT / "docs"
 PRODUCTS_JSON = SITE_DIR / "products.json"
 IMAGES_DIR = SITE_DIR / "images"
+MINI_DIR = SITE_DIR / "mini"
+LADO_MINI = 480
+
+# Hospedado, as fotos saem do site (GitHub), e não daqui: o plano gratuito do
+# Render dá 5 GB de tráfego por mês, e a lista de peças gastava 130 MB por vez.
+SITE_URL = os.environ.get(
+    "SITE_URL", "https://divinalollaacessorios.com.br" if _repo_dir else ""
+).strip().rstrip("/")
 CONFIG_JSON = BASE_DIR / "config.json"
 # Credencial de publicação. No pacote de desktop ela viaja em chave/publicar;
 # hospedado, o entrypoint grava num caminho fora do repositório e aponta
@@ -382,6 +396,32 @@ def _git(repo_dir, *args, env=None):
     )
 
 
+# Fotos enviadas por este processo: nome -> quando chegaram ao GitHub (None =
+# ainda não chegaram). O site leva cerca de um minuto para publicá-las.
+_fotos_novas = {}
+ESPERA_SITE = 600
+
+
+def _criar_mini(nome):
+    """Versão leve de docs/images/<nome>, para as listas do painel."""
+    if Image is None:
+        return
+    destino = MINI_DIR / f"{nome}.jpg"
+    try:
+        with Image.open(IMAGES_DIR / nome) as img:
+            img.draft("RGB", (LADO_MINI, LADO_MINI))
+            img = ImageOps.exif_transpose(img)
+            img.thumbnail((LADO_MINI, LADO_MINI))
+            img = img.convert("RGBA")
+            fundo = Image.new("RGB", img.size, "white")  # JPG não tem transparência
+            fundo.paste(img, mask=img.getchannel("A"))
+            MINI_DIR.mkdir(parents=True, exist_ok=True)
+            fundo.save(destino, "JPEG", quality=72, optimize=True)
+    except Exception as e:  # sem miniatura a peça continua valendo
+        destino.unlink(missing_ok=True)
+        app.logger.warning("Sem miniatura para %s: %s", nome, e)
+
+
 def _store_image(product_id, file):
     """Salva a imagem. Local: arquivo em docs/images. Remoto: data URI embutido."""
     ext = Path(file.filename).suffix.lower()
@@ -394,6 +434,8 @@ def _store_image(product_id, file):
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
     filename = f"{product_id}{ext}"
     file.save(IMAGES_DIR / filename)
+    _fotos_novas[filename] = None
+    _criar_mini(filename)
     return f"images/{filename}"
 
 
@@ -435,6 +477,7 @@ def _remove_image(image_ref):
     old = SITE_DIR / image_ref
     if old.exists():
         old.unlink()
+    (MINI_DIR / f"{old.name}.jpg").unlink(missing_ok=True)
 
 
 # ─── Páginas ──────────────────────────────────────────────────────────────────
@@ -505,6 +548,29 @@ def update_story_photo():
     return jsonify({"ok": True, "photo": ref, "aviso": aviso})
 
 
+def _marcar_disponibilidade(product, indisponivel):
+    # Só existe quando vale: peça normal não carrega o campo.
+    if indisponivel:
+        product["unavailable"] = True
+    else:
+        product.pop("unavailable", None)
+
+
+@app.route("/api/products/<product_id>/availability", methods=["PUT"])
+def set_availability(product_id):
+    indisponivel = (request.json or {}).get("unavailable")
+    if not isinstance(indisponivel, bool):
+        return _erro("Dados inválidos.")
+    data = load_data()
+    product = next((p for p in data["products"] if p["id"] == product_id), None)
+    if not product:
+        return _erro("Produto não encontrado. Recarregue a página.", 404)
+    _marcar_disponibilidade(product, indisponivel)
+    save_data(data)
+    aviso = _auto_publicar(f"{'Pausar' if indisponivel else 'Voltar a vender'} {product['name'] or 'peça'}")
+    return jsonify({"ok": True, "aviso": aviso})
+
+
 @app.route("/api/products", methods=["POST"])
 def add_product():
     arquivos = _arquivos_enviados()
@@ -521,6 +587,7 @@ def add_product():
         "image": "",
         "images": [],
     }
+    _marcar_disponibilidade(product, request.form.get("unavailable") == "1")
 
     product["images"] = _store_images(product["id"], arquivos)
     product["image"] = product["images"][0] if product["images"] else ""
@@ -562,6 +629,8 @@ def update_product(product_id):
     product["description"] = request.form.get("description", product["description"]).strip()
     product["price"] = request.form.get("price", product["price"]).strip()
     product["category"] = request.form.get("category", product["category"]).strip()
+    if "unavailable" in request.form:
+        _marcar_disponibilidade(product, request.form["unavailable"] == "1")
 
     novas = _store_images(product_id, arquivos)
     if ordem is None:
@@ -987,6 +1056,15 @@ def sync():
 
 def _publicar(message):
     """Envia o catálogo para o site. Devolve o mesmo dicionário que a tela recebe."""
+    enviadas = [n for n, quando in list(_fotos_novas.items()) if quando is None]
+    resultado = _enviar(message)
+    if resultado.get("ok"):
+        for nome in enviadas:
+            _fotos_novas[nome] = time.time()
+    return resultado
+
+
+def _enviar(message):
     repo_dir = SITE_DIR.parent
 
     # "Publicar" só faz sentido para enviar ao site online (GitHub Pages).
@@ -1081,6 +1159,20 @@ def git_status():
 
 @app.route("/site/<path:filename>")
 def site_files(filename):
+    pasta, _, nome = filename.partition("/")
+    if pasta == "mini":
+        foto = nome.removesuffix(".jpg")
+        if not (MINI_DIR / nome).is_file():
+            pasta, nome, filename = "images", foto, f"images/{foto}"
+    else:
+        foto = nome
+    # "local" é para girar a foto: o navegador só deixa editar imagem daqui.
+    if SITE_URL and pasta in ("images", "mini") and "local" not in request.args:
+        enviada = _fotos_novas.get(foto, 0)
+        if enviada is not None and time.time() - enviada > ESPERA_SITE:
+            resp = redirect(f"{SITE_URL}/{pasta}/{quote(nome)}")
+            resp.headers["Cache-Control"] = "private, max-age=86400"
+            return resp
     return send_from_directory(SITE_DIR, filename)
 
 

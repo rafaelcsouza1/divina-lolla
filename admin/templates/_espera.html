@@ -1,0 +1,28 @@
+<div class="page" id="page-waitlist">
+  <div class="products-header">
+    <p class="category-hint" style="margin:0">Peças que alguém pediu para ser avisado quando voltarem.</p>
+    <button class="btn btn-secondary" id="btn-waitlist-refresh">Atualizar</button>
+  </div>
+  <div id="waitlist"></div>
+</div>
+
+<style>
+  .espera { margin-bottom: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .espera-peca { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 14px 16px; background: var(--bg); }
+  .espera-peca img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
+  .espera-peca > div { flex: 1 1 170px; min-width: 0; overflow-wrap: anywhere; }
+  .espera small { display: block; margin-top: 2px; color: #6b6b6b; font-size: 0.8rem; }
+  .espera-pessoa { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--border); }
+  .espera-pessoa > div { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+  .espera-pessoa .contato { font-size: 0.9rem; user-select: all; }
+  .espera-pessoa .btn, .espera-peca .btn { min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; }
+  .espera-pessoa .whats { background: #128047; color: #fff; }
+  .espera-pessoa.feito > div { opacity: 0.5; }
+  .disp { display: inline-flex; align-items: center; min-height: 32px; margin-top: 6px; padding: 4px 11px; border: 1px solid transparent; border-radius: 50px; background: #dff5e8; color: #14653b; font: 600 0.76rem inherit; font-family: inherit; cursor: pointer; }
+  .disp:hover { border-color: currentColor; }
+  .disp.nao { background: #ececec; color: #555; }
+  .disp:disabled { opacity: 0.5; cursor: wait; }
+  span.disp { cursor: default; margin-top: 0; }
+  .campo-disp { display: flex !important; align-items: center; gap: 10px; min-height: 44px; margin: 0 !important; font-size: 0.92rem !important; color: var(--text) !important; text-transform: none !important; letter-spacing: 0 !important; cursor: pointer; }
+  .campo-disp input { width: 20px !important; height: 20px; }
+</style>

@@ -61,7 +61,7 @@
       <div class="choices">${ultima.statuses.map(([k, v]) =>
         `<button class="btn btn-secondary btn-sm" data-novo="${k}" data-numero="${o.number}" aria-pressed="${k === o.status}">${esc(v)}</button>`).join('')}</div>
       <h3>Peças</h3>
-      ${o.items.map(i => `<div class="item">${i.image ? `<img src="/site/${esc(i.image)}" alt="" onerror="this.remove()">` : ''}
+      ${o.items.map(i => `<div class="item">${i.image ? `<img src="${esc(mini(i.image))}" alt="" onerror="this.remove()">` : ''}
         <div>${esc(i.name)}<small>${i.code ? esc(i.code) + ' · ' : ''}${i.quantity} × ${reais(i.priceCents)}</small></div>
         <b>${i.priceCents == null ? '' : reais(i.priceCents * i.quantity)}</b></div>`).join('')}
       <div class="sum"><span>Total das peças</span><span>${reais(o.totalCents)}</span></div>

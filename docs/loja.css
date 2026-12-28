@@ -130,3 +130,14 @@
 @media (prefers-reduced-motion: reduce) { .loja-convite, .loja-convite .cartao { transition: none; } .loja-convite .arte b, .loja-coracao svg { animation: none !important; } }
 
 .loja-cod { margin-left: 8px; font-size: .72rem; letter-spacing: .05em; opacity: .8; }
+
+/* ── Me avise quando voltar ── */
+.loja-avise { background: var(--white); color: var(--pink-dark); box-shadow: inset 0 0 0 1.5px var(--pink-mid); line-height: 1.2; }
+.loja-avise:hover { background: var(--pink-light); }
+.loja-avise.feito { background: var(--pink-pale); color: var(--text-soft); box-shadow: none; }
+.loja-avise svg { flex-shrink: 0; width: 18px; height: 18px; }
+.loja-avise svg, .loja-convite .sino svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.loja-convite .arte .sino { color: #fff; }
+.loja-convite .arte .sino svg { fill: none; }
+.loja-convite form { text-align: left; }
+.loja-convite form + .loja-link { margin-top: 6px; }

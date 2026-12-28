@@ -30,6 +30,9 @@ window.Loja = (() => {
   let rascunho = ler('dl_rascunho', {});          // nome e WhatsApp já digitados
   let favoritos = ler('dl_favoritos', []);        // ids; cópia do que está na conta
   if (!conta || !Array.isArray(favoritos)) favoritos = [];
+  let avisos = ler('dl_avisos', []);              // peças em que já pediu aviso
+  if (!Array.isArray(avisos)) avisos = [];
+  let avisoPendente = null;
   let favPendente = null, filaFav = Promise.resolve();
   let precosNovos = {};                           // corrigidos pelo servidor
   let tela = null, dados = {}, voltarFoco = null, ocupado = false, pedidoDeTela = 0;
@@ -111,7 +114,10 @@ window.Loja = (() => {
     document.querySelectorAll('.loja-badge').forEach(b => { b.textContent = n; b.hidden = !n; });
   }
 
+  const disponivel = id => { const p = produto(id); return !!p && !p.unavailable; };
+
   function adicionar(id) {
+    if (!disponivel(id)) return avisar('Esta peça está indisponível no momento.');
     const item = carrinho.find(i => i.id === id);
     if (item) item.qtd = Math.min(MAX_QTD, item.qtd + 1);
     else if (carrinho.length >= 50) return avisar('O carrinho está cheio. Finalize este pedido primeiro.');
@@ -160,14 +166,70 @@ window.Loja = (() => {
     });
   }
 
+  // ── Me avise quando voltar ──
+  const SINO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4M12 5V3"/></svg>';
+  const rotuloAviso = sim => sim ? '✓ <span>Aviso pedido</span>' : `${SINO} <span>Me avise quando voltar</span>`;
+
+  function guardarAvisos(lista) {
+    avisos = lista;
+    gravar('dl_avisos', lista.length ? lista : null);
+    document.querySelectorAll('[data-avise]').forEach(b => {
+      const sim = lista.includes(b.dataset.avise);
+      b.innerHTML = rotuloAviso(sim);
+      b.classList.toggle('feito', sim);
+    });
+  }
+
+  async function registrarAviso(id, dadosPessoa) {
+    try {
+      await api('/avisos', { id, ...dadosPessoa });
+    } catch (e) {
+      if (e.codigo !== 'voltou') throw e;
+      fecharConvite();
+      return avisar(e.message);
+    }
+    guardarAvisos([id, ...avisos.filter(a => a !== id)]);
+    return true;
+  }
+
+  async function meAvise(id) {
+    if (avisos.includes(id)) return avisar('Você já está na lista. Avisaremos quando voltar.');
+    if (!conta) return pedirContato(id);
+    avisar('Colocando você na lista...');
+    try {
+      if (await registrarAviso(id)) avisar('Pronto! Avisaremos você quando essa peça voltar.');
+    } catch (e) {
+      if (e.codigo === 'sessao') pedirContato(id);
+      else avisar(e.message);
+    }
+  }
+
+  const arteAviso = p => `<div class="arte ${p.image ? '' : 'so'}">
+      ${p.image ? `<img src="${esc(p.image)}" alt="">` : ''}<b class="sino">${SINO}</b></div>`;
+
+  function pedirContato(id) {
+    const p = produto(id);
+    if (!p) return;
+    abrirConvite(`${arteAviso(p)}
+      <h2 id="loja-convite-titulo">Avisamos você!</h2>
+      <p>Deixe seu contato e falaremos com você quando <strong>${esc(p.name)}</strong> voltar.</p>
+      <form data-form="avise" data-id="${esc(id)}" novalidate>
+        ${campo('l-anome', 'Seu nome', 'autocomplete="name" maxlength="80" required', rascunho.nome || '')}
+        ${campo('l-acontato', 'E-mail ou WhatsApp com DDD', 'autocomplete="on" autocapitalize="none" maxlength="200" required', rascunho.tel || '')}
+        <div class="loja-erro" role="alert"></div>
+        <button class="loja-btn" type="submit">Quero receber o aviso</button>
+      </form>
+      <button class="loja-link" data-acao="entrarAviso">Já tenho conta</button>
+      <small>Usamos seu contato só para avisar sobre esta peça.</small>`);
+    avisoPendente = id;
+    // No computador já dá para digitar; no celular o teclado cobriria a tela.
+    if (matchMedia('(pointer: fine)').matches) $('l-anome').focus({ preventScroll: true });
+  }
+
   // Convite para quem ainda não entrou.
   function convidar(id) {
     const p = id && produto(id);
-    const el = $('loja-convite');
-    if (!tela) voltarFoco = document.activeElement;
-    favPendente = p ? id : null;
-    el.innerHTML = `<div class="cartao">
-      <button class="fechar" data-acao="fecharConvite" aria-label="Fechar">✕</button>
+    abrirConvite(`
       <div class="arte ${p && p.image ? '' : 'so'}">
         <i>${CORACAO}</i><i>${CORACAO}</i><i>${CORACAO}</i>
         ${p && p.image ? `<img src="${esc(p.image)}" alt="">` : ''}
@@ -179,12 +241,22 @@ window.Loja = (() => {
       <ul><li><span>💗</span>Sua lista em qualquer aparelho</li><li><span>📦</span>Seus pedidos em um só lugar</li></ul>
       <button class="loja-btn" data-acao="criarConta">Criar minha conta grátis</button>
       <button class="loja-btn fraco" data-acao="jaTenho">Já tenho conta</button>
-      <small>Basta um e-mail ou telefone. Para comprar, a conta não é obrigatória.</small>
-    </div>`;
+      <small>Basta um e-mail ou telefone. Para comprar, a conta não é obrigatória.</small>`);
+    favPendente = p ? id : null;
+    $('loja-convite').querySelector('.loja-btn').focus({ preventScroll: true });
+  }
+
+  function abrirConvite(html) {
+    const el = $('loja-convite');
+    if (!tela && !el.classList.contains('aberto')) voltarFoco = document.activeElement;
+    favPendente = avisoPendente = null;
+    el.innerHTML = `<div class="cartao">
+      <button class="fechar" data-acao="fecharConvite" aria-label="Fechar">✕</button>${html}</div>`;
+    $('loja-aviso').classList.remove('aberto');
     el.classList.add('aberto');
     el.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    el.querySelector('.loja-btn').focus({ preventScroll: true });
+    el.querySelector('.fechar').focus({ preventScroll: true });
   }
 
   function esconderConvite() {
@@ -193,7 +265,7 @@ window.Loja = (() => {
   }
   function fecharConvite() {
     esconderConvite();
-    favPendente = null;
+    favPendente = avisoPendente = null;
     if (tela) return;
     soltarRolagem();
     if (voltarFoco) voltarFoco.focus({ preventScroll: true });
@@ -206,9 +278,11 @@ window.Loja = (() => {
   // Chamado quando o catálogo termina de carregar.
   function catalogoPronto() {
     const antes = carrinho.length;
-    carrinho = carrinho.filter(i => produto(i.id));
+    carrinho = carrinho.filter(i => disponivel(i.id));
     salvarCarrinho();
-    if (carrinho.length < antes) avisar('Uma peça do seu carrinho saiu do catálogo.');
+    if (carrinho.length < antes) avisar('Uma peça do seu carrinho não está mais disponível.');
+    // Voltou: se faltar de novo um dia, dá para pedir outro aviso.
+    guardarAvisos(avisos.filter(id => !disponivel(id)));
     if (['carrinho', 'finalizar', 'favoritos'].includes(tela) && !$('loja-corpo').querySelector('.loja-giro')) desenhar();
   }
 
@@ -246,7 +320,8 @@ window.Loja = (() => {
           <div class="loja-item">
             <button class="loja-ver" data-acao="verPeca" data-id="${esc(p.id)}" aria-label="Ver ${esc(p.name)}">${foto(p.image, '')}</button>
             <div class="meio"><strong>${esc(p.name)}</strong><small>${reais(precoDe(p))}${cod(p.code)}</small>
-              <button class="loja-link" data-acao="comprar" data-id="${esc(p.id)}">Adicionar ao carrinho</button></div>
+              ${p.unavailable ? `<small>Indisponível</small><button class="loja-link loja-avise-link" data-acao="avise" data-id="${esc(p.id)}">Me avise quando voltar</button>`
+                : `<button class="loja-link" data-acao="comprar" data-id="${esc(p.id)}">Adicionar ao carrinho</button>`}</div>
             ${coracao(p, '')}
           </div>`).join('')}</div>`
           : `<div class="loja-vazio"><span>💗</span><p>Toque no coração das peças que você gostar e elas aparecem aqui.</p>
@@ -415,7 +490,7 @@ window.Loja = (() => {
   function fechar() {
     if (!tela) return;
     tela = null;
-    favPendente = null;
+    favPendente = avisoPendente = null;
     pedidoDeTela++;
     $('loja-painel').classList.remove('aberto');
     $('loja-painel').setAttribute('aria-hidden', 'true');
@@ -440,6 +515,15 @@ window.Loja = (() => {
   }
 
   const ENVIOS = {
+    async avise(f, id) {
+      const nome = f['l-anome'].value.trim();
+      if (!await registrarAviso(id, { name: nome, contact: f['l-acontato'].value })) return;
+      const p = produto(id);
+      abrirConvite(`${arteAviso(p)}
+        <h2 id="loja-convite-titulo">Tudo certo, ${esc(nome.split(' ')[0])}!</h2>
+        <p>Quando <strong>${esc(p.name)}</strong> voltar, a loja fala com você.</p>
+        <button class="loja-btn" data-acao="fecharConvite">Continuar vendo as peças</button>`);
+    },
     async finalizar() {
       const corpo = {
         name: rascunho.nome, phone: rascunho.tel, notes: rascunho.obs,
@@ -478,8 +562,10 @@ window.Loja = (() => {
     gravar('dl_conta', conta);
     guardarFavoritos(d.favorites || []);
     const guardar = favPendente;
-    favPendente = null;
+    const aviso = avisoPendente;
+    favPendente = avisoPendente = null;
     if (guardar && !favoritos.includes(guardar)) favoritar(guardar);
+    if (aviso) { fechar(); return meAvise(aviso); }
     await abrir(depois || 'conta');
   }
 
@@ -499,11 +585,13 @@ window.Loja = (() => {
     botao.textContent = 'Enviando...';
     const demora = setTimeout(() => { botao.textContent = 'Acordando o servidor, aguarde...'; }, 6000);
     try {
-      await ENVIOS[form.dataset.form](form.elements);
+      await ENVIOS[form.dataset.form](form.elements, form.dataset.id);
     } catch (e) {
       if (e.codigo === 'mudou') {
         Object.assign(precosNovos, e.precos);
         carrinho = carrinho.filter(i => !e.indisponiveis.includes(i.id));
+        allProducts.forEach(p => { if (e.indisponiveis.includes(p.id)) p.unavailable = true; });
+        renderProducts();
         salvarCarrinho();
         if (tela === 'finalizar') await abrir('carrinho');
         avisar(e.message);
@@ -539,6 +627,8 @@ window.Loja = (() => {
     fecharConvite,
     criarConta: () => { esconderConvite(); abrir('entrar', { depois: 'favoritos', nova: true }); },
     jaTenho: () => { esconderConvite(); abrir('entrar', { depois: 'favoritos' }); },
+    avise: b => meAvise(b.dataset.id),
+    entrarAviso: () => { esconderConvite(); abrir('entrar'); },
     comprar: b => adicionar(b.dataset.id),
     verPeca: b => { fechar(); openModal(b.dataset.id); },
     conta: () => abrir('conta'), senha: () => abrir('senha'),
@@ -553,6 +643,7 @@ window.Loja = (() => {
       conta = null;
       gravar('dl_conta', null);
       guardarFavoritos([]);
+      guardarAvisos([]);
       // Aparelho pode ser compartilhado: some também com o nome e o telefone.
       rascunho = {};
       gravar('dl_rascunho', null);
@@ -600,6 +691,10 @@ window.Loja = (() => {
       const erro = $('loja-corpo').querySelector('.loja-erro');
       if (erro && !ocupado) erro.innerHTML = '';
     });
+    $('loja-convite').addEventListener('input', () => {
+      const erro = $('loja-convite').querySelector('.loja-erro');
+      if (erro && !ocupado) erro.innerHTML = '';
+    });
     document.addEventListener('keydown', e => {
       const convite = $('loja-convite').classList.contains('aberto');
       if (!tela && !convite) return;
@@ -627,7 +722,11 @@ window.Loja = (() => {
   return {
     abrir, catalogoPronto, coracao, favoritar,
     aberta: () => !!tela || $('loja-convite').classList.contains('aberto'),
-    botao: (p, classe) => `<button class="loja-add ${classe}" aria-label="Adicionar ${esc(p.name)} ao carrinho"
+    meAvise,
+    botao: (p, classe) => p.unavailable
+      ? `<button class="loja-add loja-avise ${classe} ${avisos.includes(p.id) ? 'feito' : ''}" data-avise="${esc(p.id)}"
+        onclick="event.stopPropagation();Loja.meAvise('${esc(p.id)}')">${rotuloAviso(avisos.includes(p.id))}</button>`
+      : `<button class="loja-add ${classe}" aria-label="Adicionar ${esc(p.name)} ao carrinho"
       onclick="event.stopPropagation();Loja.adicionar('${esc(p.id)}')">🛍️ <span>Adicionar</span></button>`,
     adicionar,
   };

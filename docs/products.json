@@ -1340,6 +1340,18 @@
         "images/1ed5d60f-99aa-42fe-af23-5730adb9fa3d-951a15cd.jpg"
       ],
       "code": "DL109"
+    },
+    {
+      "id": "2e8ffadd-52f2-424a-a0dd-dd7fb3d1b314",
+      "name": "Conjunto miçangas translucidas",
+      "description": "Delicadeza e sofisticação em cada detalhe. Conjunto de colar e brincos confeccionado com miçangas translúcidas em tom azul-acqua e acabamento prateado, com delicados detalhes em formato de folha. Perfeito para compor looks elegantes e cheios de charme.",
+      "price": "19.90",
+      "category": "Conjuntos",
+      "image": "images/2e8ffadd-52f2-424a-a0dd-dd7fb3d1b314-e3d1c859.jpg",
+      "images": [
+        "images/2e8ffadd-52f2-424a-a0dd-dd7fb3d1b314-e3d1c859.jpg"
+      ],
+      "code": "DL110"
     }
   ],
   "pinnedCategories": [
@@ -1352,5 +1364,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 110
+  "nextCode": 111
 }

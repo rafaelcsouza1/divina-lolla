@@ -1335,8 +1335,10 @@
       "description": "",
       "price": "10",
       "category": "Colares fofos",
-      "image": "",
-      "images": [],
+      "image": "images/1ed5d60f-99aa-42fe-af23-5730adb9fa3d-951a15cd.jpg",
+      "images": [
+        "images/1ed5d60f-99aa-42fe-af23-5730adb9fa3d-951a15cd.jpg"
+      ],
       "code": "DL109"
     }
   ],

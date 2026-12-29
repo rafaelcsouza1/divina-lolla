@@ -1204,6 +1204,19 @@
         "images/8e88acdb-1b7c-4808-8a5a-91ec6dab96ae-9495157e.jpg"
       ],
       "code": "DL098"
+    },
+    {
+      "id": "84030a5a-2e0a-42a8-99f5-53b1c729c991",
+      "name": "Brinco coelhinho picolé",
+      "description": "Conjunto super fofo de colar com cordão ajustável e par de brincos de coelhinho em formato de picolé. Perfeito para deixar o look infantil mais alegre, delicado e divertido! 🐰🍦",
+      "price": "15",
+      "category": "Colares fofos",
+      "image": "images/84030a5a-2e0a-42a8-99f5-53b1c729c991-07b96da6.jpg",
+      "images": [
+        "images/84030a5a-2e0a-42a8-99f5-53b1c729c991-07b96da6.jpg",
+        "images/84030a5a-2e0a-42a8-99f5-53b1c729c991-0ddbba28.jpg"
+      ],
+      "code": "DL099"
     }
   ],
   "pinnedCategories": [
@@ -1216,5 +1229,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 99
+  "nextCode": 100
 }

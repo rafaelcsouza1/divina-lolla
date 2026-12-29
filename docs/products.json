@@ -1242,6 +1242,20 @@
         "images/d28e70ac-f2ca-4eb9-94aa-7b02535315a6-9702624a.jpg"
       ],
       "code": "DL101"
+    },
+    {
+      "id": "7d1d629b-701a-457d-b49d-364f742d26a0",
+      "name": "Colar Mickey",
+      "description": "",
+      "price": "10",
+      "category": "Colares fofos",
+      "image": "images/7d1d629b-701a-457d-b49d-364f742d26a0-ac55cb43.jpg",
+      "images": [
+        "images/7d1d629b-701a-457d-b49d-364f742d26a0-ac55cb43.jpg",
+        "images/7d1d629b-701a-457d-b49d-364f742d26a0-328062f2.jpg",
+        "images/7d1d629b-701a-457d-b49d-364f742d26a0-0f5b229a.jpg"
+      ],
+      "code": "DL102"
     }
   ],
   "pinnedCategories": [
@@ -1254,5 +1268,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 102
+  "nextCode": 103
 }

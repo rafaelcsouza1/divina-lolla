@@ -22,7 +22,8 @@
     "Brincos divertidos",
     "Marcador de páginas",
     "Phone strap",
-    "Pulseira pano/ miçangas"
+    "Pulseira pano/ miçangas",
+    "Colares fofos"
   ],
   "products": [
     {
@@ -1198,6 +1199,8 @@
     "Pulseiras de aço inox",
     "Brincos 3D"
   ],
-  "categoryIcons": {},
+  "categoryIcons": {
+    "Colares fofos": "infantil"
+  },
   "nextCode": 98
 }

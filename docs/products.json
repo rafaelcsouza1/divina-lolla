@@ -1316,6 +1316,18 @@
         "images/32e9527a-157b-41d0-a42a-dcb9f2c76d36-e8adb41b.jpg"
       ],
       "code": "DL107"
+    },
+    {
+      "id": "07edac42-585f-49db-8798-0dc0c49b4d52",
+      "name": "Colar coraçao",
+      "description": "",
+      "price": "10",
+      "category": "Colares fofos",
+      "image": "images/07edac42-585f-49db-8798-0dc0c49b4d52-03ff1fd0.jpg",
+      "images": [
+        "images/07edac42-585f-49db-8798-0dc0c49b4d52-03ff1fd0.jpg"
+      ],
+      "code": "DL108"
     }
   ],
   "pinnedCategories": [
@@ -1328,5 +1340,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 108
+  "nextCode": 109
 }

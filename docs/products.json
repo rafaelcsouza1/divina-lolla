@@ -1152,6 +1152,19 @@
         "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
       ],
       "code": "DL094"
+    },
+    {
+      "id": "159fe54c-2c8f-46c6-ba4f-e9b5f248ff63",
+      "name": "Pulseira Jamaica- Bob Marley",
+      "description": "",
+      "price": "5",
+      "category": "Pulseira pano/ miçangas",
+      "image": "images/159fe54c-2c8f-46c6-ba4f-e9b5f248ff63-7e3c8a1a.jpg",
+      "images": [
+        "images/159fe54c-2c8f-46c6-ba4f-e9b5f248ff63-7e3c8a1a.jpg",
+        "images/159fe54c-2c8f-46c6-ba4f-e9b5f248ff63-8a05ce97.jpg"
+      ],
+      "code": "DL095"
     }
   ],
   "pinnedCategories": [
@@ -1162,5 +1175,5 @@
     "Brincos 3D"
   ],
   "categoryIcons": {},
-  "nextCode": 95
+  "nextCode": 96
 }

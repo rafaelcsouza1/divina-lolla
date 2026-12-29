@@ -1229,6 +1229,19 @@
         "images/067a61bf-60a9-475c-92e1-9ed33a914e3d-8421b1e0.jpg"
       ],
       "code": "DL100"
+    },
+    {
+      "id": "d28e70ac-f2ca-4eb9-94aa-7b02535315a6",
+      "name": "Colar pikachu",
+      "description": "",
+      "price": "10",
+      "category": "Colares fofos",
+      "image": "images/d28e70ac-f2ca-4eb9-94aa-7b02535315a6-7c92d6ea.jpg",
+      "images": [
+        "images/d28e70ac-f2ca-4eb9-94aa-7b02535315a6-7c92d6ea.jpg",
+        "images/d28e70ac-f2ca-4eb9-94aa-7b02535315a6-9702624a.jpg"
+      ],
+      "code": "DL101"
     }
   ],
   "pinnedCategories": [
@@ -1241,5 +1254,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 101
+  "nextCode": 102
 }

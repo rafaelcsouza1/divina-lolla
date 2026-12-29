@@ -1165,6 +1165,18 @@
         "images/159fe54c-2c8f-46c6-ba4f-e9b5f248ff63-8a05ce97.jpg"
       ],
       "code": "DL095"
+    },
+    {
+      "id": "ae38e9b4-94db-49f3-be22-fccf78d2a133",
+      "name": "Pulseira pano peruano",
+      "description": "Escolha a cor de sua preferencia e envie no WhatsApp",
+      "price": "5",
+      "category": "Pulseira pano/ miçangas",
+      "image": "images/ae38e9b4-94db-49f3-be22-fccf78d2a133-73f06e42.jpg",
+      "images": [
+        "images/ae38e9b4-94db-49f3-be22-fccf78d2a133-73f06e42.jpg"
+      ],
+      "code": "DL096"
     }
   ],
   "pinnedCategories": [
@@ -1175,5 +1187,5 @@
     "Brincos 3D"
   ],
   "categoryIcons": {},
-  "nextCode": 96
+  "nextCode": 97
 }

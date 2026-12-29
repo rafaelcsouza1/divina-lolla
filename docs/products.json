@@ -1217,6 +1217,18 @@
         "images/84030a5a-2e0a-42a8-99f5-53b1c729c991-0ddbba28.jpg"
       ],
       "code": "DL099"
+    },
+    {
+      "id": "067a61bf-60a9-475c-92e1-9ed33a914e3d",
+      "name": "Conjunto kuromi",
+      "description": "",
+      "price": "15",
+      "category": "Colares fofos",
+      "image": "images/067a61bf-60a9-475c-92e1-9ed33a914e3d-8421b1e0.jpg",
+      "images": [
+        "images/067a61bf-60a9-475c-92e1-9ed33a914e3d-8421b1e0.jpg"
+      ],
+      "code": "DL100"
     }
   ],
   "pinnedCategories": [
@@ -1229,5 +1241,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 100
+  "nextCode": 101
 }

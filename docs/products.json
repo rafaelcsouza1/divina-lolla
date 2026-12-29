@@ -1437,6 +1437,18 @@
         "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg"
       ],
       "code": "DL117"
+    },
+    {
+      "id": "3358fd51-5662-4845-9acf-d49d22b04886",
+      "name": "Colar Estrella com pérola",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg",
+      "images": [
+        "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg"
+      ],
+      "code": "DL118"
     }
   ],
   "pinnedCategories": [
@@ -1449,5 +1461,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 118
+  "nextCode": 119
 }

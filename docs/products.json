@@ -1268,6 +1268,18 @@
         "images/24e64365-e6e1-40d8-aaf0-41de07cbd7f1-516b8d6f.jpg"
       ],
       "code": "DL103"
+    },
+    {
+      "id": "16667b87-c70f-4ed6-a62f-a17dfed75d44",
+      "name": "Conjunto ursinho",
+      "description": "",
+      "price": "15",
+      "category": "Colares fofos",
+      "image": "images/16667b87-c70f-4ed6-a62f-a17dfed75d44-fbca89d7.jpg",
+      "images": [
+        "images/16667b87-c70f-4ed6-a62f-a17dfed75d44-fbca89d7.jpg"
+      ],
+      "code": "DL104"
     }
   ],
   "pinnedCategories": [
@@ -1280,5 +1292,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 104
+  "nextCode": 105
 }

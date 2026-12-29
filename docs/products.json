@@ -1425,6 +1425,18 @@
         "images/c64cc618-1f52-410e-908c-34360e246b7f-119ce7ca.jpg"
       ],
       "code": "DL116"
+    },
+    {
+      "id": "bbba0bd1-b5ba-436a-81bc-8d5647de0f49",
+      "name": "Trio de brincos transparente",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg",
+      "images": [
+        "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg"
+      ],
+      "code": "DL117"
     }
   ],
   "pinnedCategories": [
@@ -1437,5 +1449,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 117
+  "nextCode": 118
 }

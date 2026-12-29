@@ -1304,6 +1304,18 @@
         "images/29049e6c-4447-4961-9464-429903508009-1505afc2.jpg"
       ],
       "code": "DL106"
+    },
+    {
+      "id": "32e9527a-157b-41d0-a42a-dcb9f2c76d36",
+      "name": "Colar capivara flor",
+      "description": "",
+      "price": "10",
+      "category": "Colares fofos",
+      "image": "images/32e9527a-157b-41d0-a42a-dcb9f2c76d36-e8adb41b.jpg",
+      "images": [
+        "images/32e9527a-157b-41d0-a42a-dcb9f2c76d36-e8adb41b.jpg"
+      ],
+      "code": "DL107"
     }
   ],
   "pinnedCategories": [
@@ -1316,5 +1328,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 107
+  "nextCode": 108
 }

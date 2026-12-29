@@ -1256,6 +1256,18 @@
         "images/7d1d629b-701a-457d-b49d-364f742d26a0-0f5b229a.jpg"
       ],
       "code": "DL102"
+    },
+    {
+      "id": "24e64365-e6e1-40d8-aaf0-41de07cbd7f1",
+      "name": "Colar Stitch",
+      "description": "",
+      "price": "10",
+      "category": "Colares fofos",
+      "image": "images/24e64365-e6e1-40d8-aaf0-41de07cbd7f1-516b8d6f.jpg",
+      "images": [
+        "images/24e64365-e6e1-40d8-aaf0-41de07cbd7f1-516b8d6f.jpg"
+      ],
+      "code": "DL103"
     }
   ],
   "pinnedCategories": [
@@ -1268,5 +1280,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 103
+  "nextCode": 104
 }

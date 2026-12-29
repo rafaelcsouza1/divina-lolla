@@ -1292,6 +1292,18 @@
         "images/738b9cc3-3f2d-478a-925f-dbdf061059cf-c03c1bc9.jpg"
       ],
       "code": "DL105"
+    },
+    {
+      "id": "29049e6c-4447-4961-9464-429903508009",
+      "name": "Colar capivara fofa",
+      "description": "",
+      "price": "10",
+      "category": "Colares fofos",
+      "image": "images/29049e6c-4447-4961-9464-429903508009-1505afc2.jpg",
+      "images": [
+        "images/29049e6c-4447-4961-9464-429903508009-1505afc2.jpg"
+      ],
+      "code": "DL106"
     }
   ],
   "pinnedCategories": [
@@ -1304,5 +1316,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 106
+  "nextCode": 107
 }

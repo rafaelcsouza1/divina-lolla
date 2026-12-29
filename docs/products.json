@@ -1352,6 +1352,19 @@
         "images/2e8ffadd-52f2-424a-a0dd-dd7fb3d1b314-e3d1c859.jpg"
       ],
       "code": "DL110"
+    },
+    {
+      "id": "63319f0b-a8f3-4c38-b602-59e9202b3a0f",
+      "name": "Conjunto Cruz com pedra da lua",
+      "description": "",
+      "price": "29.90",
+      "category": "Conjuntos",
+      "image": "images/63319f0b-a8f3-4c38-b602-59e9202b3a0f-447af95f.jpg",
+      "images": [
+        "images/63319f0b-a8f3-4c38-b602-59e9202b3a0f-447af95f.jpg",
+        "images/63319f0b-a8f3-4c38-b602-59e9202b3a0f-8aaa7e6e.jpg"
+      ],
+      "code": "DL111"
     }
   ],
   "pinnedCategories": [
@@ -1364,5 +1377,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 111
+  "nextCode": 112
 }

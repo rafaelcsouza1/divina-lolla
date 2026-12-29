@@ -1449,6 +1449,18 @@
         "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg"
       ],
       "code": "DL118"
+    },
+    {
+      "id": "0616a351-b929-43b7-8bef-3b34c63da1c3",
+      "name": "Colar sereia com estrela do mar",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg",
+      "images": [
+        "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg"
+      ],
+      "code": "DL119"
     }
   ],
   "pinnedCategories": [
@@ -1461,5 +1473,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 119
+  "nextCode": 120
 }

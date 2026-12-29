@@ -1280,6 +1280,18 @@
         "images/16667b87-c70f-4ed6-a62f-a17dfed75d44-fbca89d7.jpg"
       ],
       "code": "DL104"
+    },
+    {
+      "id": "738b9cc3-3f2d-478a-925f-dbdf061059cf",
+      "name": "Colar capivara violão",
+      "description": "",
+      "price": "10",
+      "category": "Colares fofos",
+      "image": "images/738b9cc3-3f2d-478a-925f-dbdf061059cf-c03c1bc9.jpg",
+      "images": [
+        "images/738b9cc3-3f2d-478a-925f-dbdf061059cf-c03c1bc9.jpg"
+      ],
+      "code": "DL105"
     }
   ],
   "pinnedCategories": [
@@ -1292,5 +1304,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 105
+  "nextCode": 106
 }

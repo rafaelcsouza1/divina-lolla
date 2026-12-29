@@ -1328,6 +1328,16 @@
         "images/07edac42-585f-49db-8798-0dc0c49b4d52-03ff1fd0.jpg"
       ],
       "code": "DL108"
+    },
+    {
+      "id": "1ed5d60f-99aa-42fe-af23-5730adb9fa3d",
+      "name": "Colar ursinho carinhoso",
+      "description": "",
+      "price": "10",
+      "category": "Colares fofos",
+      "image": "",
+      "images": [],
+      "code": "DL109"
     }
   ],
   "pinnedCategories": [
@@ -1340,5 +1350,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 109
+  "nextCode": 110
 }

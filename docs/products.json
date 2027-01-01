@@ -1497,6 +1497,18 @@
         "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg"
       ],
       "code": "DL122"
+    },
+    {
+      "id": "92fb1499-e4e5-4c6b-ab51-d148c863f82f",
+      "name": "Brinco Cristal vermelho",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg",
+      "images": [
+        "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg"
+      ],
+      "code": "DL123"
     }
   ],
   "pinnedCategories": [
@@ -1509,5 +1521,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 123
+  "nextCode": 124
 }

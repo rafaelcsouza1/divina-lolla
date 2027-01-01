@@ -1557,6 +1557,18 @@
         "images/71a61a9c-a295-4f58-a789-bb9d0d7bfa77-d15cf102.jpg"
       ],
       "code": "DL127"
+    },
+    {
+      "id": "d7b50b91-0bf6-4bf5-a316-ecc13935feb6",
+      "name": "Colar branco com corações",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/d7b50b91-0bf6-4bf5-a316-ecc13935feb6-2b67ad58.jpg",
+      "images": [
+        "images/d7b50b91-0bf6-4bf5-a316-ecc13935feb6-2b67ad58.jpg"
+      ],
+      "code": "DL128"
     }
   ],
   "pinnedCategories": [
@@ -1569,5 +1581,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 128
+  "nextCode": 129
 }

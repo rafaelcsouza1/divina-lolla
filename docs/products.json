@@ -1617,6 +1617,18 @@
         "images/409bc7a7-f5d6-4dfc-8695-1238da91c364-ea854b9b.jpg"
       ],
       "code": "DL132"
+    },
+    {
+      "id": "3c070e9a-e5f0-4b79-9a2d-525cd161ea11",
+      "name": "Colar rosa com perolas",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/3c070e9a-e5f0-4b79-9a2d-525cd161ea11-135df96d.jpg",
+      "images": [
+        "images/3c070e9a-e5f0-4b79-9a2d-525cd161ea11-135df96d.jpg"
+      ],
+      "code": "DL133"
     }
   ],
   "pinnedCategories": [
@@ -1629,5 +1641,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 133
+  "nextCode": 134
 }

@@ -1533,6 +1533,18 @@
         "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
       ],
       "code": "DL125"
+    },
+    {
+      "id": "a3e9c8b1-b7d7-47c4-aca3-ac9278545348",
+      "name": "Brinco amarelo",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg",
+      "images": [
+        "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg"
+      ],
+      "code": "DL126"
     }
   ],
   "pinnedCategories": [
@@ -1545,5 +1557,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 126
+  "nextCode": 127
 }

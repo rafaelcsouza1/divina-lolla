@@ -1581,6 +1581,18 @@
         "images/d0127717-e71d-48e2-bb8f-77b3506d9b18-ae29f1c8.jpg"
       ],
       "code": "DL129"
+    },
+    {
+      "id": "831b9ea7-b620-4479-b3fc-009fb6ec9e61",
+      "name": "Colar Estrela do mar",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/831b9ea7-b620-4479-b3fc-009fb6ec9e61-9c33b2a4.jpg",
+      "images": [
+        "images/831b9ea7-b620-4479-b3fc-009fb6ec9e61-9c33b2a4.jpg"
+      ],
+      "code": "DL130"
     }
   ],
   "pinnedCategories": [
@@ -1593,5 +1605,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 130
+  "nextCode": 131
 }

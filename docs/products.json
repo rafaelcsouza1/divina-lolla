@@ -1521,6 +1521,18 @@
         "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg"
       ],
       "code": "DL124"
+    },
+    {
+      "id": "c87c0e31-fbd7-4223-9b29-15e639a37e99",
+      "name": "Brinco agata pink",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg",
+      "images": [
+        "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
+      ],
+      "code": "DL125"
     }
   ],
   "pinnedCategories": [
@@ -1533,5 +1545,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 125
+  "nextCode": 126
 }

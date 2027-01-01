@@ -1569,6 +1569,18 @@
         "images/d7b50b91-0bf6-4bf5-a316-ecc13935feb6-2b67ad58.jpg"
       ],
       "code": "DL128"
+    },
+    {
+      "id": "d0127717-e71d-48e2-bb8f-77b3506d9b18",
+      "name": "Colar smile",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/d0127717-e71d-48e2-bb8f-77b3506d9b18-ae29f1c8.jpg",
+      "images": [
+        "images/d0127717-e71d-48e2-bb8f-77b3506d9b18-ae29f1c8.jpg"
+      ],
+      "code": "DL129"
     }
   ],
   "pinnedCategories": [
@@ -1581,5 +1593,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 129
+  "nextCode": 130
 }

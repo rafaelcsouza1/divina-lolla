@@ -1545,6 +1545,18 @@
         "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg"
       ],
       "code": "DL126"
+    },
+    {
+      "id": "71a61a9c-a295-4f58-a789-bb9d0d7bfa77",
+      "name": "Colar preto e branco",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/71a61a9c-a295-4f58-a789-bb9d0d7bfa77-d15cf102.jpg",
+      "images": [
+        "images/71a61a9c-a295-4f58-a789-bb9d0d7bfa77-d15cf102.jpg"
+      ],
+      "code": "DL127"
     }
   ],
   "pinnedCategories": [
@@ -1557,5 +1569,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 127
+  "nextCode": 128
 }

@@ -1629,6 +1629,18 @@
         "images/3c070e9a-e5f0-4b79-9a2d-525cd161ea11-135df96d.jpg"
       ],
       "code": "DL133"
+    },
+    {
+      "id": "f6b903ff-e4db-48bc-81ec-32da9e983493",
+      "name": "Colar preto pingente elefante",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/f6b903ff-e4db-48bc-81ec-32da9e983493-489d2e85.jpg",
+      "images": [
+        "images/f6b903ff-e4db-48bc-81ec-32da9e983493-489d2e85.jpg"
+      ],
+      "code": "DL134"
     }
   ],
   "pinnedCategories": [
@@ -1641,5 +1653,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 134
+  "nextCode": 135
 }

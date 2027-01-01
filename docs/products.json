@@ -1593,6 +1593,18 @@
         "images/831b9ea7-b620-4479-b3fc-009fb6ec9e61-9c33b2a4.jpg"
       ],
       "code": "DL130"
+    },
+    {
+      "id": "19686133-c119-48dc-be9b-0fa2e0cf143a",
+      "name": "Colar dourado com pérolas",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/19686133-c119-48dc-be9b-0fa2e0cf143a-51c500d1.jpg",
+      "images": [
+        "images/19686133-c119-48dc-be9b-0fa2e0cf143a-51c500d1.jpg"
+      ],
+      "code": "DL131"
     }
   ],
   "pinnedCategories": [
@@ -1605,5 +1617,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 131
+  "nextCode": 132
 }

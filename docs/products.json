@@ -1485,6 +1485,18 @@
         "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg"
       ],
       "code": "DL121"
+    },
+    {
+      "id": "56c689cb-7e60-4b62-8c9c-dca5058dcde4",
+      "name": "Brinco Cristal transparente",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg",
+      "images": [
+        "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg"
+      ],
+      "code": "DL122"
     }
   ],
   "pinnedCategories": [
@@ -1497,5 +1509,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 122
+  "nextCode": 123
 }

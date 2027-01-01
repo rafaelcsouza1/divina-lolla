@@ -1473,6 +1473,18 @@
         "images/f01f632a-fa9d-4b6a-8e54-565228bdd4b7-ac511984.jpg"
       ],
       "code": "DL120"
+    },
+    {
+      "id": "7091fb4a-6052-4906-81ce-d4700bbfea65",
+      "name": "Brinco verde",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg",
+      "images": [
+        "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg"
+      ],
+      "code": "DL121"
     }
   ],
   "pinnedCategories": [
@@ -1485,5 +1497,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 121
+  "nextCode": 122
 }

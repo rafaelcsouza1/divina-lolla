@@ -1605,6 +1605,18 @@
         "images/19686133-c119-48dc-be9b-0fa2e0cf143a-51c500d1.jpg"
       ],
       "code": "DL131"
+    },
+    {
+      "id": "409bc7a7-f5d6-4dfc-8695-1238da91c364",
+      "name": "Colar Verde água com pingente transparente",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/409bc7a7-f5d6-4dfc-8695-1238da91c364-ea854b9b.jpg",
+      "images": [
+        "images/409bc7a7-f5d6-4dfc-8695-1238da91c364-ea854b9b.jpg"
+      ],
+      "code": "DL132"
     }
   ],
   "pinnedCategories": [
@@ -1617,5 +1629,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 132
+  "nextCode": 133
 }

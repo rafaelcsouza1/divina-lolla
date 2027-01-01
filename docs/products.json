@@ -1653,6 +1653,18 @@
         "images/a6d4f0c8-23b6-48ea-8053-efc5da410b55-8d0bc260.jpg"
       ],
       "code": "DL135"
+    },
+    {
+      "id": "39bcc173-1ad5-4cd9-8893-6a53f25b4368",
+      "name": "Colar Azul Claro smile",
+      "description": "",
+      "price": "10",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/39bcc173-1ad5-4cd9-8893-6a53f25b4368-26dceb50.jpg",
+      "images": [
+        "images/39bcc173-1ad5-4cd9-8893-6a53f25b4368-26dceb50.jpg"
+      ],
+      "code": "DL136"
     }
   ],
   "pinnedCategories": [
@@ -1665,5 +1677,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 136
+  "nextCode": 137
 }

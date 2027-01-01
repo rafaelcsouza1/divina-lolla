@@ -1509,6 +1509,18 @@
         "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg"
       ],
       "code": "DL123"
+    },
+    {
+      "id": "6c0c9680-d42e-429f-b9fc-e94778efed50",
+      "name": "Brinco rosa com entremeio brilho",
+      "description": "",
+      "price": "15",
+      "category": "",
+      "image": "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg",
+      "images": [
+        "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg"
+      ],
+      "code": "DL124"
     }
   ],
   "pinnedCategories": [
@@ -1521,5 +1533,5 @@
   "categoryIcons": {
     "Colares fofos": "infantil"
   },
-  "nextCode": 124
+  "nextCode": 125
 }

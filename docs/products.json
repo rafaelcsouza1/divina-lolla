@@ -1641,6 +1641,18 @@
         "images/f6b903ff-e4db-48bc-81ec-32da9e983493-489d2e85.jpg"
       ],
       "code": "DL134"
+    },
+    {
+      "id": "a6d4f0c8-23b6-48ea-8053-efc5da410b55",
+      "name": "Colar miçangas marrom",
+      "description": "",
+      "price": "15",
+      "category": "Colares cute fio preto/ miçangas",
+      "image": "images/a6d4f0c8-23b6-48ea-8053-efc5da410b55-8d0bc260.jpg",
+      "images": [
+        "images/a6d4f0c8-23b6-48ea-8053-efc5da410b55-8d0bc260.jpg"
+      ],
+      "code": "DL135"
     }
   ],
   "pinnedCategories": [
@@ -1653,5 +1665,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 135
+  "nextCode": 136
 }

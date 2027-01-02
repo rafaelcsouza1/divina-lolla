@@ -1035,54 +1035,6 @@
       "code": "DL082"
     },
     {
-      "id": "a3e9c8b1-b7d7-47c4-aca3-ac9278545348",
-      "name": "Brinco amarelo",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg",
-      "images": [
-        "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg"
-      ],
-      "code": "DL126"
-    },
-    {
-      "id": "4510c883-ba8a-4899-a5ce-348b703c8a32",
-      "name": "Brinco azul claro",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
-      "images": [
-        "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
-      ],
-      "code": "DL094"
-    },
-    {
-      "id": "f01f632a-fa9d-4b6a-8e54-565228bdd4b7",
-      "name": "Brinco Azul com entremeio brilho",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/f01f632a-fa9d-4b6a-8e54-565228bdd4b7-ac511984.jpg",
-      "images": [
-        "images/f01f632a-fa9d-4b6a-8e54-565228bdd4b7-ac511984.jpg"
-      ],
-      "code": "DL120"
-    },
-    {
-      "id": "5651b7dc-8480-4a55-9b44-5fd408ebe892",
-      "name": "Brinco Azul escuro",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg",
-      "images": [
-        "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
-      ],
-      "code": "DL091"
-    },
-    {
       "id": "b56bd797-65c0-4cce-be61-961c33dd2d8e",
       "name": "Brinco cristal 8mm",
       "description": "",
@@ -1093,30 +1045,6 @@
         "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg"
       ],
       "code": "DL086"
-    },
-    {
-      "id": "56c689cb-7e60-4b62-8c9c-dca5058dcde4",
-      "name": "Brinco Cristal transparente",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg",
-      "images": [
-        "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg"
-      ],
-      "code": "DL122"
-    },
-    {
-      "id": "92fb1499-e4e5-4c6b-ab51-d148c863f82f",
-      "name": "Brinco Cristal vermelho",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg",
-      "images": [
-        "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg"
-      ],
-      "code": "DL123"
     },
     {
       "id": "e2dc280c-2361-42f6-968a-0cfced3c4530",
@@ -1153,6 +1081,78 @@
         "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg"
       ],
       "code": "DL083"
+    },
+    {
+      "id": "21fbad0a-7dd6-4d6c-849b-589e199b9f83",
+      "name": "Brinco ônix 8mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg",
+      "images": [
+        "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg"
+      ],
+      "code": "DL090"
+    },
+    {
+      "id": "86dccd42-b24a-4b34-a825-504c465c2f04",
+      "name": "Brinco pedra da lua",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg",
+      "images": [
+        "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg"
+      ],
+      "code": "DL088"
+    },
+    {
+      "id": "620b68a9-24a5-4ab5-afa2-e3a55d733921",
+      "name": "Brinco quartzo Rosa 6mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg",
+      "images": [
+        "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg"
+      ],
+      "code": "DL084"
+    },
+    {
+      "id": "c191b087-093d-4a62-b6e1-62246f6e1a69",
+      "name": "Brinco rodonita 8mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg",
+      "images": [
+        "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
+      ],
+      "code": "DL085"
+    },
+    {
+      "id": "a3e9c8b1-b7d7-47c4-aca3-ac9278545348",
+      "name": "Brinco amarelo",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg",
+      "images": [
+        "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg"
+      ],
+      "code": "DL126"
+    },
+    {
+      "id": "4510c883-ba8a-4899-a5ce-348b703c8a32",
+      "name": "Brinco azul claro",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
+      "images": [
+        "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
+      ],
+      "code": "DL094"
     },
     {
       "id": "159fe54c-2c8f-46c6-ba4f-e9b5f248ff63",
@@ -1367,52 +1367,52 @@
       "code": "DL111"
     },
     {
-      "id": "21fbad0a-7dd6-4d6c-849b-589e199b9f83",
-      "name": "Brinco ônix 8mm",
+      "id": "f01f632a-fa9d-4b6a-8e54-565228bdd4b7",
+      "name": "Brinco Azul com entremeio brilho",
       "description": "",
-      "price": "20",
+      "price": "15",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg",
+      "image": "images/f01f632a-fa9d-4b6a-8e54-565228bdd4b7-ac511984.jpg",
       "images": [
-        "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg"
+        "images/f01f632a-fa9d-4b6a-8e54-565228bdd4b7-ac511984.jpg"
       ],
-      "code": "DL090"
+      "code": "DL120"
     },
     {
-      "id": "86dccd42-b24a-4b34-a825-504c465c2f04",
-      "name": "Brinco pedra da lua",
+      "id": "5651b7dc-8480-4a55-9b44-5fd408ebe892",
+      "name": "Brinco Azul escuro",
       "description": "",
       "price": "20",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg",
+      "image": "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg",
       "images": [
-        "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg"
+        "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
       ],
-      "code": "DL088"
+      "code": "DL091"
     },
     {
-      "id": "620b68a9-24a5-4ab5-afa2-e3a55d733921",
-      "name": "Brinco quartzo Rosa 6mm",
+      "id": "56c689cb-7e60-4b62-8c9c-dca5058dcde4",
+      "name": "Brinco Cristal transparente",
       "description": "",
-      "price": "20",
+      "price": "15",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg",
+      "image": "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg",
       "images": [
-        "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg"
+        "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg"
       ],
-      "code": "DL084"
+      "code": "DL122"
     },
     {
-      "id": "c191b087-093d-4a62-b6e1-62246f6e1a69",
-      "name": "Brinco rodonita 8mm",
+      "id": "92fb1499-e4e5-4c6b-ab51-d148c863f82f",
+      "name": "Brinco Cristal vermelho",
       "description": "",
-      "price": "20",
+      "price": "15",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg",
+      "image": "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg",
       "images": [
-        "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
+        "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg"
       ],
-      "code": "DL085"
+      "code": "DL123"
     },
     {
       "id": "fdde1b4d-a54f-4a3b-94b2-b8148cac703f",

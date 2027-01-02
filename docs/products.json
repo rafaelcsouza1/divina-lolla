@@ -1665,6 +1665,18 @@
         "images/39bcc173-1ad5-4cd9-8893-6a53f25b4368-26dceb50.jpg"
       ],
       "code": "DL136"
+    },
+    {
+      "id": "24cb29a2-3992-42ea-8af3-0211d60d473d",
+      "name": "Pulseira 7 nós vermelha Kaballah",
+      "description": "",
+      "price": "15",
+      "category": "Pulseira pano/ miçangas",
+      "image": "images/24cb29a2-3992-42ea-8af3-0211d60d473d-17542e8d.jpg",
+      "images": [
+        "images/24cb29a2-3992-42ea-8af3-0211d60d473d-17542e8d.jpg"
+      ],
+      "code": "DL137"
     }
   ],
   "pinnedCategories": [
@@ -1677,5 +1689,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 137
+  "nextCode": 138
 }

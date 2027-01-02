@@ -3090,6 +3090,27 @@
           "#875942"
         ]
       }
+    },
+    {
+      "id": "d19524bc-7312-48da-bfd5-21825fabdb10",
+      "name": "Enfeite \"Aqui o Amor tem 4 patas\"",
+      "description": "",
+      "price": "19.90",
+      "category": "Enfeites",
+      "image": "images/d19524bc-7312-48da-bfd5-21825fabdb10-5d07c6a8.jpg",
+      "images": [
+        "images/d19524bc-7312-48da-bfd5-21825fabdb10-5d07c6a8.jpg"
+      ],
+      "stock": 1,
+      "photoAdjust": {
+        "images/d19524bc-7312-48da-bfd5-21825fabdb10-5d07c6a8.jpg": [
+          1.094,
+          0.007,
+          0.022,
+          "#946b38"
+        ]
+      },
+      "code": "DL150"
     }
   ],
   "pinnedCategories": [
@@ -3101,7 +3122,7 @@
     "Enfeites": "novidade",
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 150,
+  "nextCode": 151,
   "hiddenCategories": [],
   "subcategories": {
     "Brincos": [

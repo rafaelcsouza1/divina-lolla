@@ -1720,8 +1720,10 @@
       "description": "",
       "price": "20",
       "category": "Colares",
-      "image": "",
-      "images": [],
+      "image": "images/7a47cf21-977c-4161-a59b-9e840b70cef4-3a43ac25.jpg",
+      "images": [
+        "images/7a47cf21-977c-4161-a59b-9e840b70cef4-3a43ac25.jpg"
+      ],
       "code": "DL141"
     }
   ],

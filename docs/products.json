@@ -915,16 +915,16 @@
       "code": "DL074"
     },
     {
-      "category": "Colares",
+      "id": "f4b14f94-8a69-44b6-9cc0-6f2487e077fe",
+      "name": "Colar com pingente ametista",
       "description": "",
-      "id": "2c2ee3af-8691-4287-bafb-c45aff3d4e36",
-      "image": "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/f4b14f94-8a69-44b6-9cc0-6f2487e077fe-976b509b.jpg",
       "images": [
-        "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg"
+        "images/f4b14f94-8a69-44b6-9cc0-6f2487e077fe-976b509b.jpg"
       ],
-      "name": "Colar Lua mistica 3D",
-      "price": "19.90",
-      "code": "DL075"
+      "code": "DL138"
     },
     {
       "category": "Bolsinhas",
@@ -963,28 +963,28 @@
       "code": "DL078"
     },
     {
-      "category": "Colares",
+      "id": "ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606",
+      "name": "Colar Howlita turquesa",
       "description": "",
-      "id": "7616170a-0567-48b8-9393-ead3863ddda1",
-      "image": "images/7616170a-0567-48b8-9393-ead3863ddda1-066953de.jpg",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606-4b232054.jpg",
       "images": [
-        "images/7616170a-0567-48b8-9393-ead3863ddda1-066953de.jpg"
+        "images/ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606-4b232054.jpg"
       ],
-      "name": "Colar abalone",
-      "price": "49.90",
-      "code": "DL079"
+      "code": "DL139"
     },
     {
-      "category": "Colares",
+      "id": "f930ea8a-b7d3-48dd-9ffe-be7847ae6688",
+      "name": "Colar Pedra do sol",
       "description": "",
-      "id": "b205de60-4464-491b-a3e2-b4fe70a541ac",
-      "image": "images/b205de60-4464-491b-a3e2-b4fe70a541ac-ddb9de25.jpg",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/f930ea8a-b7d3-48dd-9ffe-be7847ae6688-74298a86.jpg",
       "images": [
-        "images/b205de60-4464-491b-a3e2-b4fe70a541ac-ddb9de25.jpg"
+        "images/f930ea8a-b7d3-48dd-9ffe-be7847ae6688-74298a86.jpg"
       ],
-      "name": "Colar abalone",
-      "price": "49.90",
-      "code": "DL080"
+      "code": "DL140"
     },
     {
       "category": "Conjuntos",
@@ -1439,28 +1439,28 @@
       "code": "DL124"
     },
     {
-      "id": "3358fd51-5662-4845-9acf-d49d22b04886",
-      "name": "Colar Estrella com pérola",
+      "id": "7a47cf21-977c-4161-a59b-9e840b70cef4",
+      "name": "Colar malaquita",
       "description": "",
       "price": "20",
       "category": "Colares",
-      "image": "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg",
+      "image": "images/7a47cf21-977c-4161-a59b-9e840b70cef4-3a43ac25.jpg",
       "images": [
-        "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg"
+        "images/7a47cf21-977c-4161-a59b-9e840b70cef4-3a43ac25.jpg"
       ],
-      "code": "DL118"
+      "code": "DL141"
     },
     {
-      "id": "0616a351-b929-43b7-8bef-3b34c63da1c3",
-      "name": "Colar sereia com estrela do mar",
-      "description": "",
-      "price": "20",
       "category": "Colares",
-      "image": "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg",
+      "description": "",
+      "id": "2c2ee3af-8691-4287-bafb-c45aff3d4e36",
+      "image": "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg",
       "images": [
-        "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg"
+        "images/2c2ee3af-8691-4287-bafb-c45aff3d4e36-989e6519.jpg"
       ],
-      "code": "DL119"
+      "name": "Colar Lua mistica 3D",
+      "price": "19.90",
+      "code": "DL075"
     },
     {
       "id": "7091fb4a-6052-4906-81ce-d4700bbfea65",
@@ -1679,52 +1679,52 @@
       "code": "DL137"
     },
     {
-      "id": "f4b14f94-8a69-44b6-9cc0-6f2487e077fe",
-      "name": "Colar com pingente ametista",
-      "description": "",
-      "price": "20",
       "category": "Colares",
-      "image": "images/f4b14f94-8a69-44b6-9cc0-6f2487e077fe-976b509b.jpg",
+      "description": "",
+      "id": "7616170a-0567-48b8-9393-ead3863ddda1",
+      "image": "images/7616170a-0567-48b8-9393-ead3863ddda1-066953de.jpg",
       "images": [
-        "images/f4b14f94-8a69-44b6-9cc0-6f2487e077fe-976b509b.jpg"
+        "images/7616170a-0567-48b8-9393-ead3863ddda1-066953de.jpg"
       ],
-      "code": "DL138"
+      "name": "Colar abalone",
+      "price": "49.90",
+      "code": "DL079"
     },
     {
-      "id": "ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606",
-      "name": "Colar Howlita turquesa",
-      "description": "",
-      "price": "20",
       "category": "Colares",
-      "image": "images/ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606-4b232054.jpg",
+      "description": "",
+      "id": "b205de60-4464-491b-a3e2-b4fe70a541ac",
+      "image": "images/b205de60-4464-491b-a3e2-b4fe70a541ac-ddb9de25.jpg",
       "images": [
-        "images/ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606-4b232054.jpg"
+        "images/b205de60-4464-491b-a3e2-b4fe70a541ac-ddb9de25.jpg"
       ],
-      "code": "DL139"
+      "name": "Colar abalone",
+      "price": "49.90",
+      "code": "DL080"
     },
     {
-      "id": "f930ea8a-b7d3-48dd-9ffe-be7847ae6688",
-      "name": "Colar Pedra do sol",
+      "id": "3358fd51-5662-4845-9acf-d49d22b04886",
+      "name": "Colar Estrella com pérola",
       "description": "",
       "price": "20",
       "category": "Colares",
-      "image": "images/f930ea8a-b7d3-48dd-9ffe-be7847ae6688-74298a86.jpg",
+      "image": "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg",
       "images": [
-        "images/f930ea8a-b7d3-48dd-9ffe-be7847ae6688-74298a86.jpg"
+        "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg"
       ],
-      "code": "DL140"
+      "code": "DL118"
     },
     {
-      "id": "7a47cf21-977c-4161-a59b-9e840b70cef4",
-      "name": "Colar malaquita",
+      "id": "0616a351-b929-43b7-8bef-3b34c63da1c3",
+      "name": "Colar sereia com estrela do mar",
       "description": "",
       "price": "20",
       "category": "Colares",
-      "image": "images/7a47cf21-977c-4161-a59b-9e840b70cef4-3a43ac25.jpg",
+      "image": "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg",
       "images": [
-        "images/7a47cf21-977c-4161-a59b-9e840b70cef4-3a43ac25.jpg"
+        "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg"
       ],
-      "code": "DL141"
+      "code": "DL119"
     }
   ],
   "pinnedCategories": [

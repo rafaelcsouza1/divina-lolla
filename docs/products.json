@@ -1689,6 +1689,18 @@
         "images/f4b14f94-8a69-44b6-9cc0-6f2487e077fe-976b509b.jpg"
       ],
       "code": "DL138"
+    },
+    {
+      "id": "ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606",
+      "name": "Colar Howlita turquesa",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606-4b232054.jpg",
+      "images": [
+        "images/ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606-4b232054.jpg"
+      ],
+      "code": "DL139"
     }
   ],
   "pinnedCategories": [
@@ -1701,5 +1713,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 139
+  "nextCode": 140
 }

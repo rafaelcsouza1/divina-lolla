@@ -1762,6 +1762,18 @@
         "images/97553395-3032-451f-9a4a-460edf2662bc-d59b6bcf.jpg"
       ],
       "code": "DL144"
+    },
+    {
+      "id": "312cf97b-8a7a-473a-ae1b-332f14abdc9a",
+      "name": "Enfeite mandala olho protetor- Proteção e boas energias R$24,90",
+      "description": "",
+      "price": "24.90",
+      "category": "Enfeites",
+      "image": "images/312cf97b-8a7a-473a-ae1b-332f14abdc9a-cf2bb753.jpg",
+      "images": [
+        "images/312cf97b-8a7a-473a-ae1b-332f14abdc9a-cf2bb753.jpg"
+      ],
+      "code": "DL145"
     }
   ],
   "pinnedCategories": [
@@ -1773,5 +1785,5 @@
     "Colares cute fio preto/ miçangas": "infantil",
     "Enfeites": "novidade"
   },
-  "nextCode": 145
+  "nextCode": 146
 }

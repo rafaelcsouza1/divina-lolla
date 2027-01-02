@@ -1726,6 +1726,18 @@
         "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg"
       ],
       "code": "DL119"
+    },
+    {
+      "id": "b1a37156-e013-4779-9a9a-aa6240f6a45a",
+      "name": "Conjunto Pedra natural Ametista",
+      "description": "Aço inox",
+      "price": "35",
+      "category": "Conjuntos",
+      "image": "images/b1a37156-e013-4779-9a9a-aa6240f6a45a-330ba31d.jpg",
+      "images": [
+        "images/b1a37156-e013-4779-9a9a-aa6240f6a45a-330ba31d.jpg"
+      ],
+      "code": "DL142"
     }
   ],
   "pinnedCategories": [
@@ -1737,5 +1749,5 @@
     "Colares cute fio preto/ miçangas": "infantil",
     "Enfeites": "novidade"
   },
-  "nextCode": 142
+  "nextCode": 143
 }

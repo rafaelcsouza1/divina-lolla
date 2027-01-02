@@ -3081,7 +3081,9 @@
     "Colares cute fio preto/ miçangas": "infantil"
   },
   "nextCode": 150,
-  "hiddenCategories": [],
+  "hiddenCategories": [
+    "Brincos Pedras e miçangas"
+  ],
   "subcategories": {
     "Brincos Pedras e miçangas": [
       "Pedras naturais",

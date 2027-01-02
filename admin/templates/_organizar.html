@@ -1,0 +1,46 @@
+<div class="page" id="page-organize">
+  <div class="org-topo">
+    <label for="org-cat">Categoria</label>
+    <select id="org-cat"></select>
+    <label for="org-rapido">Ordenar tudo por</label>
+    <select id="org-rapido">
+      <option value="">Escolher...</option>
+      <option value="novas">Mais novas primeiro</option>
+      <option value="nome">Nome, de A a Z</option>
+      <option value="menor">Menor preço primeiro</option>
+      <option value="maior">Maior preço primeiro</option>
+      <option value="falta">Indisponíveis no fim</option>
+    </select>
+  </div>
+  <p class="category-hint" style="max-width:none">Toque nas peças <strong>na ordem em que quer vê-las</strong> e depois diga para onde vão. No computador, também dá para arrastar.</p>
+  <div class="org-grid" id="org-grid"></div>
+  <div class="org-barra" id="org-barra" hidden></div>
+</div>
+
+<style>
+  .org-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px; }
+  .org-topo label { font-size: 0.85rem; font-weight: 600; }
+  .org-topo select { flex: 0 1 260px; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+  .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .org-grid.salvando { opacity: 0.6; pointer-events: none; }
+  .org-peca { position: relative; display: block; padding: 0; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow: hidden; touch-action: manipulation; }
+  .org-peca img, .org-peca .sem-foto { display: grid; place-items: center; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg); font-size: 1.6rem; }
+  .org-peca .nome { display: block; padding: 6px 8px 0; font-size: 0.78rem; line-height: 1.25; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .org-peca small { display: block; padding: 1px 8px 7px; font-size: 0.72rem; color: #6b6b6b; }
+  .org-peca .pos { position: absolute; top: 6px; left: 6px; min-width: 26px; height: 26px; padding: 0 6px; display: grid; place-items: center; border-radius: 13px; background: rgba(255,255,255,0.94); color: #444; font-size: 0.78rem; font-weight: 700; }
+  .org-peca.sel { border-color: var(--primary-dark); box-shadow: 0 0 0 2px var(--primary-dark); }
+  .org-peca.sel .pos { background: var(--primary-dark); color: #fff; }
+  .org-peca.falta img { opacity: 0.45; }
+  .org-peca.alvo { border-color: var(--success); box-shadow: -5px 0 0 var(--success); }
+  .org-grid.destino .org-peca:not(.sel) { border-style: dashed; border-color: var(--success); }
+  .org-barra { position: sticky; bottom: 10px; z-index: 5; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 6px 24px rgba(0,0,0,0.16); }
+  .org-barra[hidden] { display: none; }
+  .org-barra > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .org-barra > div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .org-barra strong { flex: 1 1 150px; font-size: 0.88rem; }
+  .org-barra .btn { min-height: 42px; }
+  @media (max-width: 480px) {
+    .org-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .org-topo select { flex: 1 1 100%; }
+  }
+</style>

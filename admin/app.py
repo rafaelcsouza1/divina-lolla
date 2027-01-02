@@ -571,6 +571,29 @@ def set_availability(product_id):
     return jsonify({"ok": True, "aviso": aviso})
 
 
+@app.route("/api/products/order", methods=["PUT"])
+def reorder_products():
+    """Ordem das peças dentro de uma categoria: é a ordem delas na lista."""
+    body = request.json or {}
+    categoria, ordem = body.get("category"), body.get("order")
+    if not isinstance(categoria, str) or not isinstance(ordem, list) \
+            or not all(isinstance(i, str) for i in ordem):
+        return _erro("Dados inválidos.")
+    data = load_data()
+    vagas = [i for i, p in enumerate(data["products"]) if (p.get("category") or "") == categoria]
+    if not vagas:
+        return _erro("Essa categoria não tem peças. Recarregue a página.", 404)
+    # Peça cadastrada depois que a tela abriu não está na ordem: fica no fim.
+    lugar = {pid: n for n, pid in reversed(list(enumerate(ordem)))}
+    pecas = sorted((data["products"][i] for i in vagas),
+                   key=lambda p: lugar.get(p["id"], len(ordem)))
+    for i, p in zip(vagas, pecas):
+        data["products"][i] = p
+    save_data(data)
+    aviso = _auto_publicar(f"Reordenar {categoria or 'peças sem categoria'}")
+    return jsonify({"ok": True, "aviso": aviso})
+
+
 @app.route("/api/products", methods=["POST"])
 def add_product():
     arquivos = _arquivos_enviados()
@@ -918,8 +941,11 @@ def _merge_catalog(base, remote, local):
     """
     b, r, l = _by_id(base), _by_id(remote), _by_id(local)
 
-    order = [p["id"] for p in remote.get("products", []) if p.get("id")]
-    order += [p["id"] for p in local.get("products", []) if p.get("id") and p["id"] not in order]
+    # Ordem das peças: vale a de quem reordenou; se foram os dois, a de quem
+    # publica agora. As que só existem do outro lado entram no fim.
+    antes = [i for i in b if i in l]
+    primeiro, segundo = (l, r) if antes != [i for i in l if i in b] else (r, l)
+    order = list(primeiro) + [i for i in segundo if i not in primeiro]
 
     products = []
     for pid in order:

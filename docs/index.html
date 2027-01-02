@@ -516,6 +516,10 @@
       margin-bottom: 52px;
     }
 
+    /* Seta na borda da faixa: só aparece quando há categorias fora da tela. */
+    .cats-faixa { position: relative; }
+    .cats-mais { display: none; }
+
     .cat-btn {
       display: flex;
       flex-direction: column;
@@ -1732,6 +1736,35 @@
         scrollbar-width: none;
       }
       .categories-bar::-webkit-scrollbar { display: none; }
+      .cats-mais {
+        position: absolute;
+        top: 0; right: -16px; bottom: 0;
+        width: 62px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-end;
+        padding: 20px 8px 0 0;
+        border: none;
+        background: linear-gradient(90deg, transparent, var(--bg) 72%);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s, visibility 0.25s;
+        cursor: pointer;
+      }
+      .cats-faixa.tem-mais .cats-mais { opacity: 1; visibility: visible; }
+      .cats-mais span {
+        display: grid;
+        place-items: center;
+        width: 34px; height: 34px;
+        border-radius: 50%;
+        background: var(--pink-dark);
+        color: #fff;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 12px rgba(168,57,90,0.35);
+        animation: cats-mais 1.5s ease-in-out infinite;
+      }
+      @keyframes cats-mais { 50% { transform: translateX(5px); } }
+      @media (prefers-reduced-motion: reduce) { .cats-mais span { animation: none; } }
       .cat-btn { flex: 0 0 82px; width: 82px; gap: 7px; font-size: 0.72rem; }
       .cat-head { --medal: 54px; gap: 12px; margin-top: 22px; }
       .cat-head h3 { font-size: 1.4rem; }
@@ -1934,7 +1967,10 @@
       <p>Encontre a peça perfeita para cada momento especial</p>
     </div>
 
-    <div class="categories-bar reveal" id="categories-bar"></div>
+    <div class="cats-faixa" id="cats-faixa">
+      <div class="categories-bar reveal" id="categories-bar"></div>
+      <button class="cats-mais" id="cats-mais" aria-label="Ver mais categorias"><span>&#10095;</span></button>
+    </div>
 
     <!-- Seletor de categoria do celular. A faixa rolável acima mostra duas
          categorias por vez numa tela de telefone, então não dá para descobrir
@@ -2192,7 +2228,7 @@
   }
 
   // A vitrine segue a mesma ordem das categorias; dentro de cada uma, fica a
-  // ordem de cadastro. Peça sem categoria vai para o fim.
+  // ordem do arquivo, definida em Organizar peças no painel. Peça sem categoria vai para o fim.
   function sortByCategory(cats) {
     const pos = p => { const i = cats.indexOf(p.category); return i < 0 ? cats.length : i; };
     allProducts.sort((a, b) => pos(a) - pos(b));
@@ -2245,7 +2281,60 @@
     bar.appendChild(all);
     cats.forEach(cat => bar.appendChild(btn(cat, iconFor(cat), cat, cat === activeCategory)));
     renderCategorySheet(cats);
+    marcarMais();
+    prepararPasseio();
   }
+
+  // ─── Mostrar que há mais categorias para o lado ────────────────────────
+  // A cada entrada na página, quando a faixa aparece na tela, ela desliza
+  // sozinha e volta. Qualquer toque da pessoa interrompe.
+  const faixa = document.getElementById('categories-bar');
+  const sobraFaixa = () => faixa.scrollWidth - faixa.clientWidth;
+  const marcarMais = () => document.getElementById('cats-faixa')
+    .classList.toggle('tem-mais', sobraFaixa() - faixa.scrollLeft > 8);
+  let pararPasseio = null;
+
+  function passearCategorias() {
+    const ate = Math.min(sobraFaixa(), 260);
+    if (ate < 20 || faixa.scrollLeft > 4 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const IDA = 1000, PAUSA = 350, VOLTA = 900;
+    const suave = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+    let quadro, inicio;
+    const sinais = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+    const fim = () => {
+      cancelAnimationFrame(quadro);
+      sinais.forEach(s => faixa.removeEventListener(s, fim));
+      pararPasseio = null;
+    };
+    const passo = agora => {
+      const t = agora - (inicio ??= agora);
+      faixa.scrollLeft = t < IDA ? ate * suave(t / IDA)
+        : t < IDA + PAUSA ? ate
+        : ate * (1 - suave(Math.min(1, (t - IDA - PAUSA) / VOLTA)));
+      if (t < IDA + PAUSA + VOLTA) quadro = requestAnimationFrame(passo); else fim();
+    };
+    sinais.forEach(s => faixa.addEventListener(s, fim, { passive: true }));
+    pararPasseio = fim;
+    quadro = requestAnimationFrame(passo);
+  }
+
+  function prepararPasseio() {
+    const obs = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      setTimeout(() => { if (!pararPasseio) passearCategorias(); }, 700); // depois de a faixa surgir
+    }, { threshold: 0.6 });
+    obs.observe(faixa);
+  }
+
+  faixa.addEventListener('scroll', marcarMais, { passive: true });
+  window.addEventListener('resize', marcarMais);
+  // Voltar pelo navegador mostra a página guardada, sem carregar de novo.
+  window.addEventListener('pageshow', e => { if (e.persisted) prepararPasseio(); });
+  document.getElementById('cats-mais').onclick = () => {
+    if (pararPasseio) pararPasseio();
+    faixa.scrollBy({ left: faixa.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
 
   // ─── Seletor de categoria do celular ───────────────────────────────────
   function countFor(cat) {
@@ -2332,6 +2421,7 @@
   }
 
   function setCategory(cat) {
+    if (pararPasseio) pararPasseio();
     activeCategory = cat;
     document.querySelectorAll('.cat-btn').forEach(b => {
       const ativa = b.dataset.cat === cat;

@@ -607,6 +607,9 @@
       <div class="nav-item" data-page="waitlist">
         <span class="icon">&#128276;</span> Lista de espera
       </div>
+      <div class="nav-item" data-page="organize">
+        <span class="icon">&#8645;</span> Organizar peças
+      </div>
       <div class="nav-item" data-page="categories">
         <span class="icon">&#127991;</span> Categorias
       </div>
@@ -665,6 +668,7 @@
 
       {% include '_pedidos.html' %}
       {% include '_espera.html' %}
+      {% include '_organizar.html' %}
 
       <!-- Categories page -->
       <div class="page" id="page-categories">
@@ -676,7 +680,7 @@
           <p>Desenho sugerido para <strong id="icone-sug-nome"></strong>. Toque em outro para trocar.</p>
           <div id="icone-sug-lista"></div>
         </div>
-        <p class="category-hint">As categorias aparecem no site nesta ordem. Use as setas para mudar a prioridade e o &#128204; para fixar no topo. Toque no desenho para trocá-lo.</p>
+        <p class="category-hint">As categorias aparecem no site nesta ordem. Use as setas para mudar a prioridade e o &#128204; para fixar no topo. O botão &#8645; organiza as peças de dentro. Toque no desenho para trocá-lo.</p>
         <div class="category-order-bar" id="category-order-bar" hidden>
           <span>A nova ordem será salva em instantes.</span>
           <button class="btn btn-secondary btn-sm" id="btn-discard-order">Desfazer</button>
@@ -1319,6 +1323,7 @@ async function verSite() {
   // A aba abre já no toque; depois de esperar, o navegador a bloquearia.
   const aba = window.open('', '_blank');
   await salvarOrdemAgora();
+  await Organizar.salvar();
   if (aba) aba.location = '/site/index.html';
 }
 
@@ -1374,6 +1379,7 @@ function renderCategories() {
           ${b('subir', 'Subir')} ${sobe ? '' : 'disabled'}>&uarr;</button>
           ${b('descer', 'Descer')} ${desce ? '' : 'disabled'}>&darr;</button>
           ${b('fixar', fixa(cat) ? 'Desafixar' : 'Fixar no topo')} aria-pressed="${fixa(cat)}">&#128204;</button>
+          ${b('pecas', 'Organizar as peças de')} ${count > 1 ? '' : 'disabled'}>&#8645;</button>
           ${b('renomear', 'Renomear')}>&#9998;</button>
           <button class="btn btn-danger btn-sm" data-acao="excluir" data-i="${i}" title="Excluir" aria-label="Excluir ${esc(cat)}">&#128465;</button>
         </div>
@@ -1406,6 +1412,9 @@ document.getElementById('categories-list').addEventListener('click', e => {
     agendarOrdem();
   } else if (acao === 'icone') {
     abrirBanco(cat);
+    return;
+  } else if (acao === 'pecas') {
+    Organizar.categoria(cat);
     return;
   } else if (acao === 'renomear') {
     renomeando = cat;
@@ -1828,5 +1837,6 @@ loadData();
 </script>
 <script src="/static/pedidos.js?v=3"></script>
 <script src="/static/espera.js?v=1"></script>
+<script src="/static/organizar.js?v=1"></script>
 </body>
 </html>

@@ -1677,6 +1677,18 @@
         "images/24cb29a2-3992-42ea-8af3-0211d60d473d-17542e8d.jpg"
       ],
       "code": "DL137"
+    },
+    {
+      "id": "f4b14f94-8a69-44b6-9cc0-6f2487e077fe",
+      "name": "Colar com pingente ametista",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/f4b14f94-8a69-44b6-9cc0-6f2487e077fe-976b509b.jpg",
+      "images": [
+        "images/f4b14f94-8a69-44b6-9cc0-6f2487e077fe-976b509b.jpg"
+      ],
+      "code": "DL138"
     }
   ],
   "pinnedCategories": [
@@ -1689,5 +1701,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 138
+  "nextCode": 139
 }

@@ -999,64 +999,16 @@
       "code": "DL081"
     },
     {
-      "id": "cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88",
-      "name": "Brinco àgata vermelha 8mm",
+      "id": "c87c0e31-fbd7-4223-9b29-15e639a37e99",
+      "name": "Brinco agata pink",
       "description": "",
-      "price": "20",
+      "price": "15",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg",
+      "image": "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg",
       "images": [
-        "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg"
+        "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
       ],
-      "code": "DL082"
-    },
-    {
-      "id": "56ab9602-ce8e-4083-bd52-f7a575c7b511",
-      "name": "Brinco olho de tiger 8mm",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg",
-      "images": [
-        "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg"
-      ],
-      "code": "DL083"
-    },
-    {
-      "id": "620b68a9-24a5-4ab5-afa2-e3a55d733921",
-      "name": "Brinco quartzo Rosa 6mm",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg",
-      "images": [
-        "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg"
-      ],
-      "code": "DL084"
-    },
-    {
-      "id": "c191b087-093d-4a62-b6e1-62246f6e1a69",
-      "name": "Brinco rodonita 8mm",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg",
-      "images": [
-        "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
-      ],
-      "code": "DL085"
-    },
-    {
-      "id": "b56bd797-65c0-4cce-be61-961c33dd2d8e",
-      "name": "Brinco cristal 8mm",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg",
-      "images": [
-        "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg"
-      ],
-      "code": "DL086"
+      "code": "DL125"
     },
     {
       "id": "138c5069-caa3-4b72-8495-dbfe8552eab8",
@@ -1071,64 +1023,40 @@
       "code": "DL087"
     },
     {
-      "id": "86dccd42-b24a-4b34-a825-504c465c2f04",
-      "name": "Brinco pedra da lua",
+      "id": "cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88",
+      "name": "Brinco àgata vermelha 8mm",
       "description": "",
       "price": "20",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg",
+      "image": "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg",
       "images": [
-        "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg"
+        "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg"
       ],
-      "code": "DL088"
+      "code": "DL082"
     },
     {
-      "id": "04dab7fc-0b78-4377-99ef-c27ef87834e5",
-      "name": "Brinco jade verde",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg",
-      "images": [
-        "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg"
-      ],
-      "code": "DL089"
-    },
-    {
-      "id": "21fbad0a-7dd6-4d6c-849b-589e199b9f83",
-      "name": "Brinco ônix 8mm",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg",
-      "images": [
-        "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg"
-      ],
-      "code": "DL090"
-    },
-    {
-      "id": "e2dc280c-2361-42f6-968a-0cfced3c4530",
-      "name": "Brinco howlita branca",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg",
-      "images": [
-        "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg"
-      ],
-      "code": "DL092"
-    },
-    {
-      "id": "c87c0e31-fbd7-4223-9b29-15e639a37e99",
-      "name": "Brinco agata pink",
+      "id": "a3e9c8b1-b7d7-47c4-aca3-ac9278545348",
+      "name": "Brinco amarelo",
       "description": "",
       "price": "15",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg",
+      "image": "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg",
       "images": [
-        "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
+        "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg"
       ],
-      "code": "DL125"
+      "code": "DL126"
+    },
+    {
+      "id": "4510c883-ba8a-4899-a5ce-348b703c8a32",
+      "name": "Brinco azul claro",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
+      "images": [
+        "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
+      ],
+      "code": "DL094"
     },
     {
       "id": "f01f632a-fa9d-4b6a-8e54-565228bdd4b7",
@@ -1153,6 +1081,78 @@
         "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
       ],
       "code": "DL091"
+    },
+    {
+      "id": "b56bd797-65c0-4cce-be61-961c33dd2d8e",
+      "name": "Brinco cristal 8mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg",
+      "images": [
+        "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg"
+      ],
+      "code": "DL086"
+    },
+    {
+      "id": "56c689cb-7e60-4b62-8c9c-dca5058dcde4",
+      "name": "Brinco Cristal transparente",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg",
+      "images": [
+        "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg"
+      ],
+      "code": "DL122"
+    },
+    {
+      "id": "92fb1499-e4e5-4c6b-ab51-d148c863f82f",
+      "name": "Brinco Cristal vermelho",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg",
+      "images": [
+        "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg"
+      ],
+      "code": "DL123"
+    },
+    {
+      "id": "e2dc280c-2361-42f6-968a-0cfced3c4530",
+      "name": "Brinco howlita branca",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg",
+      "images": [
+        "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg"
+      ],
+      "code": "DL092"
+    },
+    {
+      "id": "04dab7fc-0b78-4377-99ef-c27ef87834e5",
+      "name": "Brinco jade verde",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg",
+      "images": [
+        "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg"
+      ],
+      "code": "DL089"
+    },
+    {
+      "id": "56ab9602-ce8e-4083-bd52-f7a575c7b511",
+      "name": "Brinco olho de tiger 8mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg",
+      "images": [
+        "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg"
+      ],
+      "code": "DL083"
     },
     {
       "id": "159fe54c-2c8f-46c6-ba4f-e9b5f248ff63",
@@ -1367,28 +1367,52 @@
       "code": "DL111"
     },
     {
-      "id": "7091fb4a-6052-4906-81ce-d4700bbfea65",
-      "name": "Brinco verde",
+      "id": "21fbad0a-7dd6-4d6c-849b-589e199b9f83",
+      "name": "Brinco ônix 8mm",
       "description": "",
-      "price": "15",
+      "price": "20",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg",
+      "image": "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg",
       "images": [
-        "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg"
+        "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg"
       ],
-      "code": "DL121"
+      "code": "DL090"
     },
     {
-      "id": "a3e9c8b1-b7d7-47c4-aca3-ac9278545348",
-      "name": "Brinco amarelo",
+      "id": "86dccd42-b24a-4b34-a825-504c465c2f04",
+      "name": "Brinco pedra da lua",
       "description": "",
-      "price": "15",
+      "price": "20",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg",
+      "image": "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg",
       "images": [
-        "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg"
+        "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg"
       ],
-      "code": "DL126"
+      "code": "DL088"
+    },
+    {
+      "id": "620b68a9-24a5-4ab5-afa2-e3a55d733921",
+      "name": "Brinco quartzo Rosa 6mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg",
+      "images": [
+        "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg"
+      ],
+      "code": "DL084"
+    },
+    {
+      "id": "c191b087-093d-4a62-b6e1-62246f6e1a69",
+      "name": "Brinco rodonita 8mm",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg",
+      "images": [
+        "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
+      ],
+      "code": "DL085"
     },
     {
       "id": "fdde1b4d-a54f-4a3b-94b2-b8148cac703f",
@@ -1403,40 +1427,16 @@
       "code": "DL093"
     },
     {
-      "id": "4510c883-ba8a-4899-a5ce-348b703c8a32",
-      "name": "Brinco azul claro",
+      "id": "6c0c9680-d42e-429f-b9fc-e94778efed50",
+      "name": "Brinco rosa com entremeio brilho",
       "description": "",
       "price": "15",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
+      "image": "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg",
       "images": [
-        "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
+        "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg"
       ],
-      "code": "DL094"
-    },
-    {
-      "id": "56c689cb-7e60-4b62-8c9c-dca5058dcde4",
-      "name": "Brinco Cristal transparente",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg",
-      "images": [
-        "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg"
-      ],
-      "code": "DL122"
-    },
-    {
-      "id": "92fb1499-e4e5-4c6b-ab51-d148c863f82f",
-      "name": "Brinco Cristal vermelho",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg",
-      "images": [
-        "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg"
-      ],
-      "code": "DL123"
+      "code": "DL124"
     },
     {
       "id": "3358fd51-5662-4845-9acf-d49d22b04886",
@@ -1463,40 +1463,16 @@
       "code": "DL119"
     },
     {
-      "id": "6c0c9680-d42e-429f-b9fc-e94778efed50",
-      "name": "Brinco rosa com entremeio brilho",
+      "id": "7091fb4a-6052-4906-81ce-d4700bbfea65",
+      "name": "Brinco verde",
       "description": "",
       "price": "15",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg",
+      "image": "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg",
       "images": [
-        "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg"
+        "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg"
       ],
-      "code": "DL124"
-    },
-    {
-      "id": "51a1c03f-9bfa-4540-ba82-45b13390206c",
-      "name": "Trio de brincos preto",
-      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
-      "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg",
-      "images": [
-        "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg"
-      ],
-      "code": "DL112"
-    },
-    {
-      "id": "5b61aa85-5811-4757-a8d9-28dd3a8d303b",
-      "name": "Trio de brincos lilàs",
-      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
-      "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg",
-      "images": [
-        "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg"
-      ],
-      "code": "DL113"
+      "code": "DL121"
     },
     {
       "id": "f0048083-1259-49da-9d33-debe69b64598",
@@ -1511,16 +1487,28 @@
       "code": "DL114"
     },
     {
-      "id": "9a9b3f83-ded7-41d0-a742-ca99b67d26df",
-      "name": "Trio de brincos vermelho",
+      "id": "5b61aa85-5811-4757-a8d9-28dd3a8d303b",
+      "name": "Trio de brincos lilàs",
       "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
       "price": "7.00",
       "category": "Brincos Pedras e miçangas",
-      "image": "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg",
+      "image": "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg",
       "images": [
-        "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg"
+        "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg"
       ],
-      "code": "DL115"
+      "code": "DL113"
+    },
+    {
+      "id": "51a1c03f-9bfa-4540-ba82-45b13390206c",
+      "name": "Trio de brincos preto",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg",
+      "images": [
+        "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg"
+      ],
+      "code": "DL112"
     },
     {
       "id": "c64cc618-1f52-410e-908c-34360e246b7f",
@@ -1545,6 +1533,18 @@
         "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg"
       ],
       "code": "DL117"
+    },
+    {
+      "id": "9a9b3f83-ded7-41d0-a742-ca99b67d26df",
+      "name": "Trio de brincos vermelho",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg",
+      "images": [
+        "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg"
+      ],
+      "code": "DL115"
     },
     {
       "id": "71a61a9c-a295-4f58-a789-bb9d0d7bfa77",

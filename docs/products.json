@@ -16,6 +16,7 @@
     "Pulseira pano/ miçangas",
     "Pulseiras de aço inox",
     "Brincos 3D",
+    "Enfeites",
     "Chaveiros",
     "Acessórios de cabelo",
     "Amuletos",
@@ -23,8 +24,7 @@
     "Brincos divertidos",
     "Marcador de páginas",
     "Phone strap",
-    "Colares cute fio preto/ miçangas",
-    "Enfeites"
+    "Colares cute fio preto/ miçangas"
   ],
   "products": [
     {
@@ -1818,8 +1818,8 @@
     "Conjuntos"
   ],
   "categoryIcons": {
-    "Colares cute fio preto/ miçangas": "infantil",
-    "Enfeites": "novidade"
+    "Enfeites": "novidade",
+    "Colares cute fio preto/ miçangas": "infantil"
   },
   "nextCode": 149
 }

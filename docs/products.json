@@ -1774,6 +1774,18 @@
         "images/312cf97b-8a7a-473a-ae1b-332f14abdc9a-cf2bb753.jpg"
       ],
       "code": "DL145"
+    },
+    {
+      "id": "9910fa2d-b5bd-4e6f-a72e-02dca4f4a20e",
+      "name": "Enfeite borboleta",
+      "description": "",
+      "price": "19.90",
+      "category": "Enfeites",
+      "image": "images/9910fa2d-b5bd-4e6f-a72e-02dca4f4a20e-fc9425b1.jpg",
+      "images": [
+        "images/9910fa2d-b5bd-4e6f-a72e-02dca4f4a20e-fc9425b1.jpg"
+      ],
+      "code": "DL146"
     }
   ],
   "pinnedCategories": [
@@ -1785,5 +1797,5 @@
     "Colares cute fio preto/ miçangas": "infantil",
     "Enfeites": "novidade"
   },
-  "nextCode": 146
+  "nextCode": 147
 }

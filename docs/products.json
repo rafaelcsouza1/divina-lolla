@@ -1934,9 +1934,9 @@
       "code": "DL095",
       "photoAdjust": {
         "images/159fe54c-2c8f-46c6-ba4f-e9b5f248ff63-7e3c8a1a.jpg": [
-          1,
-          0,
-          0,
+          1.351,
+          0.001,
+          0.174,
           "#957259"
         ],
         "images/159fe54c-2c8f-46c6-ba4f-e9b5f248ff63-8a05ce97.jpg": [

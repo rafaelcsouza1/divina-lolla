@@ -1107,6 +1107,18 @@
       "code": "DL090"
     },
     {
+      "id": "e2dc280c-2361-42f6-968a-0cfced3c4530",
+      "name": "Brinco howlita branca",
+      "description": "",
+      "price": "20",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg",
+      "images": [
+        "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg"
+      ],
+      "code": "DL092"
+    },
+    {
       "id": "f01f632a-fa9d-4b6a-8e54-565228bdd4b7",
       "name": "Brinco Azul com entremeio brilho",
       "description": "",
@@ -1129,18 +1141,6 @@
         "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
       ],
       "code": "DL091"
-    },
-    {
-      "id": "e2dc280c-2361-42f6-968a-0cfced3c4530",
-      "name": "Brinco howlita branca",
-      "description": "",
-      "price": "20",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg",
-      "images": [
-        "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg"
-      ],
-      "code": "DL092"
     },
     {
       "id": "fdde1b4d-a54f-4a3b-94b2-b8148cac703f",

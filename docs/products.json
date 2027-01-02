@@ -1119,6 +1119,18 @@
       "code": "DL092"
     },
     {
+      "id": "c87c0e31-fbd7-4223-9b29-15e639a37e99",
+      "name": "Brinco agata pink",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg",
+      "images": [
+        "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
+      ],
+      "code": "DL125"
+    },
+    {
       "id": "f01f632a-fa9d-4b6a-8e54-565228bdd4b7",
       "name": "Brinco Azul com entremeio brilho",
       "description": "",
@@ -1141,18 +1153,6 @@
         "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
       ],
       "code": "DL091"
-    },
-    {
-      "id": "fdde1b4d-a54f-4a3b-94b2-b8148cac703f",
-      "name": "Brinco rosa",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg",
-      "images": [
-        "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg"
-      ],
-      "code": "DL093"
     },
     {
       "id": "159fe54c-2c8f-46c6-ba4f-e9b5f248ff63",
@@ -1367,18 +1367,6 @@
       "code": "DL111"
     },
     {
-      "id": "4510c883-ba8a-4899-a5ce-348b703c8a32",
-      "name": "Brinco azul claro",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
-      "images": [
-        "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
-      ],
-      "code": "DL094"
-    },
-    {
       "id": "7091fb4a-6052-4906-81ce-d4700bbfea65",
       "name": "Brinco verde",
       "description": "",
@@ -1389,6 +1377,30 @@
         "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg"
       ],
       "code": "DL121"
+    },
+    {
+      "id": "fdde1b4d-a54f-4a3b-94b2-b8148cac703f",
+      "name": "Brinco rosa",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg",
+      "images": [
+        "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg"
+      ],
+      "code": "DL093"
+    },
+    {
+      "id": "4510c883-ba8a-4899-a5ce-348b703c8a32",
+      "name": "Brinco azul claro",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
+      "images": [
+        "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
+      ],
+      "code": "DL094"
     },
     {
       "id": "56c689cb-7e60-4b62-8c9c-dca5058dcde4",
@@ -1425,18 +1437,6 @@
         "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg"
       ],
       "code": "DL124"
-    },
-    {
-      "id": "c87c0e31-fbd7-4223-9b29-15e639a37e99",
-      "name": "Brinco agata pink",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg",
-      "images": [
-        "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
-      ],
-      "code": "DL125"
     },
     {
       "id": "3358fd51-5662-4845-9acf-d49d22b04886",

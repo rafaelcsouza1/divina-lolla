@@ -1713,6 +1713,16 @@
         "images/f930ea8a-b7d3-48dd-9ffe-be7847ae6688-74298a86.jpg"
       ],
       "code": "DL140"
+    },
+    {
+      "id": "7a47cf21-977c-4161-a59b-9e840b70cef4",
+      "name": "Colar malaquita",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "",
+      "images": [],
+      "code": "DL141"
     }
   ],
   "pinnedCategories": [
@@ -1725,5 +1735,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 141
+  "nextCode": 142
 }

@@ -1701,6 +1701,18 @@
         "images/ec7c0d60-fcdf-40dd-bc01-bf18ea1d2606-4b232054.jpg"
       ],
       "code": "DL139"
+    },
+    {
+      "id": "f930ea8a-b7d3-48dd-9ffe-be7847ae6688",
+      "name": "Colar Pedra do sol",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/f930ea8a-b7d3-48dd-9ffe-be7847ae6688-74298a86.jpg",
+      "images": [
+        "images/f930ea8a-b7d3-48dd-9ffe-be7847ae6688-74298a86.jpg"
+      ],
+      "code": "DL140"
     }
   ],
   "pinnedCategories": [
@@ -1713,5 +1725,5 @@
   "categoryIcons": {
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 140
+  "nextCode": 141
 }

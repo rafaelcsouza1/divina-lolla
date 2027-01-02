@@ -1738,6 +1738,18 @@
         "images/b1a37156-e013-4779-9a9a-aa6240f6a45a-330ba31d.jpg"
       ],
       "code": "DL142"
+    },
+    {
+      "id": "b8c89aba-6a5a-42ce-96b5-dc18b6449345",
+      "name": "Conjunto Pedra do Sol",
+      "description": "",
+      "price": "35",
+      "category": "Conjuntos",
+      "image": "images/b8c89aba-6a5a-42ce-96b5-dc18b6449345-0a72597e.jpg",
+      "images": [
+        "images/b8c89aba-6a5a-42ce-96b5-dc18b6449345-0a72597e.jpg"
+      ],
+      "code": "DL143"
     }
   ],
   "pinnedCategories": [
@@ -1749,5 +1761,5 @@
     "Colares cute fio preto/ miçangas": "infantil",
     "Enfeites": "novidade"
   },
-  "nextCode": 143
+  "nextCode": 144
 }

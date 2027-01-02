@@ -999,18 +999,6 @@
       "code": "DL081"
     },
     {
-      "id": "c87c0e31-fbd7-4223-9b29-15e639a37e99",
-      "name": "Brinco agata pink",
-      "description": "",
-      "price": "15",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg",
-      "images": [
-        "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
-      ],
-      "code": "DL125"
-    },
-    {
       "id": "138c5069-caa3-4b72-8495-dbfe8552eab8",
       "name": "Brinco àgata vermelha",
       "description": "",
@@ -1129,6 +1117,18 @@
         "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
       ],
       "code": "DL085"
+    },
+    {
+      "id": "c87c0e31-fbd7-4223-9b29-15e639a37e99",
+      "name": "Brinco agata pink",
+      "description": "",
+      "price": "15",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg",
+      "images": [
+        "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
+      ],
+      "code": "DL125"
     },
     {
       "id": "a3e9c8b1-b7d7-47c4-aca3-ac9278545348",

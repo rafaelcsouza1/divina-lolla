@@ -1950,7 +1950,7 @@
     {
       "id": "ae38e9b4-94db-49f3-be22-fccf78d2a133",
       "name": "Pulseira pano peruano",
-      "description": "Escolha a cor de sua preferencia e envie no WhatsApp",
+      "description": "Escolha a cor de sua preferencia e envie no WhatsApp\r\nValor unitário",
       "price": "5",
       "category": "Pulseira pano/ miçangas",
       "image": "images/ae38e9b4-94db-49f3-be22-fccf78d2a133-73f06e42.jpg",
@@ -1960,9 +1960,9 @@
       "code": "DL096",
       "photoAdjust": {
         "images/ae38e9b4-94db-49f3-be22-fccf78d2a133-73f06e42.jpg": [
-          1,
-          0,
-          0,
+          1.186,
+          -0.003,
+          0.087,
           "#756048"
         ]
       }

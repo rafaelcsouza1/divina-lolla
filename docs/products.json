@@ -1810,6 +1810,19 @@
         "images/9ddfc2f2-d6fb-4da2-bc0b-d59740013049-875692b3.jpg"
       ],
       "code": "DL148"
+    },
+    {
+      "id": "e321ff44-0bf3-4aa0-9af8-6c097a7ae64e",
+      "name": "Gargantilha choker tatto",
+      "description": "",
+      "price": "7",
+      "category": "Colares",
+      "image": "images/e321ff44-0bf3-4aa0-9af8-6c097a7ae64e-4812530e.jpg",
+      "images": [
+        "images/e321ff44-0bf3-4aa0-9af8-6c097a7ae64e-4812530e.jpg",
+        "images/e321ff44-0bf3-4aa0-9af8-6c097a7ae64e-69bab9e4.jpg"
+      ],
+      "code": "DL149"
     }
   ],
   "pinnedCategories": [
@@ -1821,5 +1834,5 @@
     "Enfeites": "novidade",
     "Colares cute fio preto/ miçangas": "infantil"
   },
-  "nextCode": 149
+  "nextCode": 150
 }

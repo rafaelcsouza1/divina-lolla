@@ -23,7 +23,8 @@
     "Brincos divertidos",
     "Marcador de páginas",
     "Phone strap",
-    "Colares cute fio preto/ miçangas"
+    "Colares cute fio preto/ miçangas",
+    "Enfeites"
   ],
   "products": [
     {
@@ -1733,7 +1734,8 @@
     "Conjuntos"
   ],
   "categoryIcons": {
-    "Colares cute fio preto/ miçangas": "infantil"
+    "Colares cute fio preto/ miçangas": "infantil",
+    "Enfeites": "novidade"
   },
   "nextCode": 142
 }

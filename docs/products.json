@@ -1750,6 +1750,18 @@
         "images/b8c89aba-6a5a-42ce-96b5-dc18b6449345-0a72597e.jpg"
       ],
       "code": "DL143"
+    },
+    {
+      "id": "97553395-3032-451f-9a4a-460edf2662bc",
+      "name": "Coruja decorativa– Sabedoria e Proteçao",
+      "description": "",
+      "price": "19.90",
+      "category": "Enfeites",
+      "image": "images/97553395-3032-451f-9a4a-460edf2662bc-d59b6bcf.jpg",
+      "images": [
+        "images/97553395-3032-451f-9a4a-460edf2662bc-d59b6bcf.jpg"
+      ],
+      "code": "DL144"
     }
   ],
   "pinnedCategories": [
@@ -1761,5 +1773,5 @@
     "Colares cute fio preto/ miçangas": "infantil",
     "Enfeites": "novidade"
   },
-  "nextCode": 144
+  "nextCode": 145
 }

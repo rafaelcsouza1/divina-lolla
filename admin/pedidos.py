@@ -51,11 +51,13 @@ operador = Blueprint("operador", __name__, url_prefix="/api")
 
 # app.py informa como ler o catálogo; importar daqui criaria um ciclo.
 _ler_catalogo = None
+_ajustar_estoque = None
 
 
-def registrar(app, ler_catalogo):
-    global _ler_catalogo
+def registrar(app, ler_catalogo, ajustar_estoque):
+    global _ler_catalogo, _ajustar_estoque
     _ler_catalogo = ler_catalogo
+    _ajustar_estoque = ajustar_estoque
     app.register_blueprint(loja)
     app.register_blueprint(operador)
 
@@ -117,6 +119,7 @@ CREATE TABLE IF NOT EXISTS order_items (
     quantity    int NOT NULL CHECK (quantity > 0),
     PRIMARY KEY (order_id, position)
 );
+ALTER TABLE order_items ADD COLUMN IF NOT EXISTS stock_taken int NOT NULL DEFAULT 0;
 CREATE TABLE IF NOT EXISTS order_events (
     id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     order_id   bigint NOT NULL REFERENCES orders ON DELETE CASCADE,
@@ -283,6 +286,20 @@ def _centavos(preco):
         return None
 
 
+def _preco(p):
+    """Centavos cobrados pela peça: o promocional, quando é menor que o normal."""
+    cheio, promo = _centavos(p.get("price")), _centavos(p.get("promoPrice"))
+    return promo if promo and cheio and promo < cheio else cheio
+
+
+def _na_vitrine():
+    """Peças que o cliente vê: sem as pausadas e sem as categorias escondidas."""
+    catalogo = _ler_catalogo()
+    escondidas = catalogo.get("hiddenCategories") or []
+    return [p for p in catalogo["products"] if p.get("id") and not p.get("paused")
+            and p.get("category") not in escondidas]
+
+
 # ─── Senhas e sessões ─────────────────────────────────────────────────────────
 # O Python do macOS vem sem scrypt.
 _METODO = "scrypt" if hasattr(hashlib, "scrypt") else "pbkdf2:sha256"
@@ -445,14 +462,19 @@ def criar_pedido():
             return jsonify({"ok": True, "order": _detalhe(conn, feito)})
 
         # O preço vale o do catálogo, nunca o que o navegador mandou.
-        catalogo = {p["id"]: p for p in _ler_catalogo()["products"]
-                    if p.get("id") and not p.get("unavailable")}
+        catalogo = {p["id"]: p for p in _na_vitrine() if not p.get("unavailable")}
         fora = [pid for pid in qtds if pid not in catalogo]
-        precos = {pid: _centavos(catalogo[pid].get("price")) for pid in qtds if pid in catalogo}
+        precos = {pid: _preco(catalogo[pid]) for pid in qtds if pid in catalogo}
+        estoques = {pid: catalogo[pid]["stock"] for pid in precos
+                    if catalogo[pid].get("stock", MAX_QTD) < qtds[pid]}
         total = sum((precos[pid] or 0) * qtds[pid] for pid in precos)
         if fora or total != d.get("totalCents"):
             raise Falha("Alguns preços ou peças mudaram. Confira o carrinho e finalize de novo.",
                         409, codigo="mudou", precos=precos, indisponiveis=fora)
+
+        if estoques:
+            raise Falha("Não temos essa quantidade em estoque. Confira o carrinho e finalize de novo.",
+                        409, codigo="mudou", precos=precos, indisponiveis=[], estoques=estoques)
 
         # Sessão vencida avisa, em vez de gravar em silêncio um pedido que não
         # apareceria no histórico da pessoa.
@@ -468,7 +490,8 @@ def criar_pedido():
         for pos, (pid, qtd) in enumerate(qtds.items()):
             p = catalogo[pid]
             conn.execute(
-                "INSERT INTO order_items VALUES (%s, %s, %s, %s, %s, %s, %s)",
+                "INSERT INTO order_items (order_id, position, product_id, name, image, price_cents, quantity) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s)",
                 (o["id"], pos, pid, p.get("name") or "Peça",
                  "" if (p.get("image") or "").startswith("data:") else p.get("image") or "",
                  precos[pid], qtd))
@@ -596,7 +619,7 @@ def pedir_aviso():
         email, tel = _contato(d.get("contact"))
     _limitar(("aviso", _ip()), 20, 600)
     _limitar(("aviso", "todos"), 300, 3600)
-    peca = next((p for p in _ler_catalogo()["products"] if p.get("id") == d.get("id")), None)
+    peca = next((p for p in _na_vitrine() if p["id"] == d.get("id")), None)
     if not peca:
         raise Falha("Essa peça saiu do catálogo.", 404)
     if not peca.get("unavailable"):
@@ -668,6 +691,35 @@ def abrir_pedido(numero):
         return jsonify({"ok": True, "order": _do_operador(conn, o)})
 
 
+# Pedido aceito tira do estoque; cancelado, ou de volta ao começo, devolve.
+# Pedido que só chegou não mexe: muita gente pede e não fecha no WhatsApp.
+ACEITOS = ("producao", "entrega", "entregue")
+
+
+def _mover_estoque(conn, numero, aceito):
+    """Devolve o aviso para mostrar a quem mudou o status, se houver."""
+    itens = conn.execute("SELECT * FROM order_items WHERE order_id = %s ORDER BY position",
+                         (numero,)).fetchall()
+    if aceito:
+        querido = {i["product_id"]: -i["quantity"] for i in itens if not i["stock_taken"]}
+    else:
+        querido = {i["product_id"]: i["stock_taken"] for i in itens if i["stock_taken"]}
+        conn.execute("UPDATE order_items SET stock_taken = 0 WHERE order_id = %s", (numero,))
+    if not querido:
+        return None
+    controladas = {p["id"] for p in _ler_catalogo()["products"] if "stock" in p}
+    feito, aviso = _ajustar_estoque(querido, f"Estoque do pedido {numero}")
+    if not aceito:
+        return aviso
+    for pid, mudou in feito.items():
+        conn.execute("UPDATE order_items SET stock_taken = %s WHERE order_id = %s AND product_id = %s",
+                     (-mudou, numero, pid))
+    faltou = [f"{i['name']} (faltam {i['quantity'] + feito.get(i['product_id'], 0)})" for i in itens
+              if i["product_id"] in querido and i["product_id"] in controladas
+              and i["quantity"] + feito.get(i["product_id"], 0) > 0]
+    return "Atenção, estoque insuficiente: " + ", ".join(faltou) if faltou else aviso
+
+
 @operador.route("/orders/<int:numero>/status", methods=["PUT"])
 def mudar_status(numero):
     novo = _corpo().get("status")
@@ -677,11 +729,15 @@ def mudar_status(numero):
         o = conn.execute("SELECT * FROM orders WHERE id = %s FOR UPDATE", (numero,)).fetchone()
         if not o:
             raise Falha("Pedido não encontrado.", 404)
-        if o["status"] != novo:
+        aviso, antes = None, o["status"]
+        if antes != novo:
             o = conn.execute("UPDATE orders SET status = %s WHERE id = %s RETURNING *",
                              (novo, numero)).fetchone()
             conn.execute("INSERT INTO order_events (order_id, status) VALUES (%s, %s)", (numero, novo))
-        return jsonify({"ok": True, "order": _do_operador(conn, o)})
+            # Por último: se algo acima falhar, o estoque não foi mexido.
+            if (antes in ACEITOS) != (novo in ACEITOS):
+                aviso = _mover_estoque(conn, numero, novo in ACEITOS)
+        return jsonify({"ok": True, "order": _do_operador(conn, o), "aviso": aviso})
 
 
 def _celula(valor):

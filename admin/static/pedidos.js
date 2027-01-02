@@ -86,9 +86,10 @@
     const todos = $('order-body').querySelectorAll('[data-novo]');
     todos.forEach(x => { x.disabled = true; });
     try {
-      const { order } = await api(`/api/orders/${b.dataset.numero}/status`, 'PUT', { status: b.dataset.novo });
+      const { order, aviso } = await api(`/api/orders/${b.dataset.numero}/status`, 'PUT', { status: b.dataset.novo });
       mostrar(order);
-      showToast('Status atualizado: ' + order.statusLabel, 'success');
+      showToast(aviso || 'Status atualizado: ' + order.statusLabel, aviso ? 'error' : 'success');
+      await loadData();   // o estoque pode ter mudado
       carregar();
     } catch (err) {
       showToast(err.message, 'error');

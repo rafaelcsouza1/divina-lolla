@@ -24,7 +24,7 @@
   .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
   .org-grid.salvando { opacity: 0.6; pointer-events: none; }
   .org-peca { position: relative; display: block; padding: 0; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow: hidden; touch-action: manipulation; }
-  .org-peca img, .org-peca .sem-foto { display: grid; place-items: center; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg); font-size: 1.6rem; }
+  .org-peca img, .org-peca .sem-foto { display: grid; place-items: center; width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--bg); font-size: 1.6rem; }
   .org-peca .nome { display: block; padding: 6px 8px 0; font-size: 0.78rem; line-height: 1.25; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .org-peca small { display: block; padding: 1px 8px 7px; font-size: 0.72rem; color: #6b6b6b; }
   .org-peca .pos { position: absolute; top: 6px; left: 6px; min-width: 26px; height: 26px; padding: 0 6px; display: grid; place-items: center; border-radius: 13px; background: rgba(255,255,255,0.94); color: #444; font-size: 0.78rem; font-weight: 700; }
@@ -39,6 +39,7 @@
   .org-barra > div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
   .org-barra strong { flex: 1 1 150px; font-size: 0.88rem; }
   .org-barra .btn { min-height: 42px; }
+  .org-barra select { min-height: 42px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font: inherit; font-size: 16px; }
   @media (max-width: 480px) {
     .org-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .org-topo select { flex: 1 1 100%; }

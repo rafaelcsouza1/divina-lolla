@@ -9,6 +9,7 @@ import base64
 import secrets
 import mimetypes
 import subprocess
+import threading
 import urllib.request
 import urllib.error
 from urllib.parse import quote
@@ -82,6 +83,8 @@ DEFAULT_CATALOG = {
     },
     "categories": [],         # a ordem da lista é a prioridade no site
     "pinnedCategories": [],   # fixadas: aparecem antes das demais
+    "hiddenCategories": [],   # escondidas do site, com tudo o que têm dentro
+    "subcategories": {},      # categoria -> nomes, na ordem dos botões do site
     "categoryIcons": {},      # desenho escolhido; sem ele, o site sugere pelo nome
     "products": [],
 }
@@ -269,7 +272,32 @@ def _normalize_product(p):
         fotos = [p["image"]]
     p["images"] = fotos
     p["image"] = fotos[0] if fotos else ""
+    # Os campos abaixo só existem quando valem, para não poluir o catálogo.
+    ajustes = p.pop("photoAdjust", None)
+    ajustes = {f: ajustes[f] for f in fotos if _ajuste_valido(ajustes.get(f))} \
+        if isinstance(ajustes, dict) else {}
+    if ajustes:
+        p["photoAdjust"] = ajustes
+    if not p.get("category") or not p.get("subcategory"):
+        p.pop("subcategory", None)
+    if type(p.get("stock")) is not int or p["stock"] < 0:
+        p.pop("stock", None)
+    elif p["stock"] == 0 and not p.get("paused"):
+        p["unavailable"] = True   # acabou: o site passa a oferecer o aviso
     return p
+
+
+def _ajuste_valido(a):
+    """Enquadramento da foto: [zoom, deslocamento x, deslocamento y].
+
+    1 mostra a foto inteira no quadro; os deslocamentos são frações dele. Pode
+    vir ainda a cor do fundo da foto (#rrggbb).
+    Quem desenha é docs/enquadre.js.
+    """
+    return (isinstance(a, list) and len(a) in (3, 4)
+            and all(type(n) in (int, float) for n in a[:3])
+            and (len(a) == 3 or (isinstance(a[3], str) and re.fullmatch(r"#[0-9a-f]{6}", a[3]) is not None))
+            and 1 <= a[0] <= 6 and abs(a[1]) <= 4 and abs(a[2]) <= 4)
 
 
 def _dar_codigos(data):
@@ -308,6 +336,16 @@ def _normalize(data):
     data["categories"] = list(dict.fromkeys((data.get("categories") or []) + usadas))
     fixadas = data.get("pinnedCategories") or []
     data["pinnedCategories"] = [c for c in data["categories"] if c in fixadas]
+    escondidas = data.get("hiddenCategories") or []
+    data["hiddenCategories"] = [c for c in data["categories"] if c in escondidas]
+    subs = data.get("subcategories") or {}
+    data["subcategories"] = {}
+    for c in data["categories"]:
+        em_uso = [p["subcategory"] for p in data["products"]
+                  if p.get("category") == c and p.get("subcategory")]
+        nomes = list(dict.fromkeys((subs.get(c) or []) + em_uso))
+        if nomes:
+            data["subcategories"][c] = nomes
     icones = data.get("categoryIcons") or {}
     data["categoryIcons"] = {c: icones[c] for c in data["categories"] if icones.get(c)}
     return data
@@ -548,26 +586,121 @@ def update_story_photo():
     return jsonify({"ok": True, "photo": ref, "aviso": aviso})
 
 
-def _marcar_disponibilidade(product, indisponivel):
-    # Só existe quando vale: peça normal não carrega o campo.
-    if indisponivel:
-        product["unavailable"] = True
-    else:
-        product.pop("unavailable", None)
+# venda: normal. falta: aparece com "me avise quando voltar". pausada: some do
+# site, sem perder o cadastro.
+SITUACOES = ("venda", "falta", "pausada")
+
+
+def _definir_situacao(product, situacao):
+    for campo, vale in (("unavailable", situacao == "falta"), ("paused", situacao == "pausada")):
+        if vale:
+            product[campo] = True
+        else:
+            product.pop(campo, None)
+
+
+def _aplicar_campos(data, product, form):
+    """Passa o formulário para a peça. Devolve a mensagem de erro, se houver."""
+    for campo in ("name", "description", "price", "category"):
+        product[campo] = form.get(campo, product.get(campo) or "").strip()
+
+    if "promoPrice" in form:
+        promo = form["promoPrice"].strip()
+        product.pop("promoPrice", None)
+        if promo:
+            product["promoPrice"] = promo
+            valor, cheio = pedidos._centavos(promo), pedidos._centavos(product["price"])
+            if not valor or not cheio or valor >= cheio:
+                return "O preço promocional precisa ser menor que o preço normal."
+
+    if "stock" in form:
+        estoque = form["stock"].strip()
+        product.pop("stock", None)
+        if estoque:
+            if not re.fullmatch(r"[0-9]{1,4}", estoque):
+                return "A quantidade em estoque precisa ser um número de 0 a 9999."
+            product["stock"] = int(estoque)
+
+    if "status" in form:
+        if form["status"] not in SITUACOES:
+            return "Situação inválida."
+        _definir_situacao(product, form["status"])
+    elif "unavailable" in form:
+        _definir_situacao(product, "falta" if form["unavailable"] == "1" else "venda")
+
+    existentes = data["subcategories"].get(product["category"], [])
+    if "subcategory" in form:
+        nome = _nome_categoria(form["subcategory"])[:60]
+        product["subcategory"] = next(
+            (s for s in existentes if s.casefold() == nome.casefold()), nome)
+    elif product.get("subcategory") not in existentes:
+        product.pop("subcategory", None)   # trocou de categoria
+    return None
+
+
+def _ajustes_das_fotos(product, novas):
+    """Enquadramentos enviados, na mesma sequência de imageOrder."""
+    try:
+        ordem = json.loads(request.form["imageOrder"])
+        ajustes = json.loads(request.form["imageAdjust"])
+        pares = list(zip(ordem, ajustes))
+    except (KeyError, ValueError, TypeError):
+        return
+    por_foto = {}
+    for item, ajuste in pares:
+        if isinstance(item, str) and item.startswith("__nova__"):
+            i = item[len("__nova__"):]
+            item = novas[int(i)] if i.isdecimal() and int(i) < len(novas) else None
+        if isinstance(item, str):
+            por_foto[item] = ajuste
+    product["photoAdjust"] = por_foto   # _normalize tira o que não vale
+
+
+_estoque_trava = threading.Lock()
+
+
+def ajustar_estoque(mudancas, motivo):
+    """Soma (ou tira) peças do estoque de quem tem controle de quantidade.
+
+    Recebe {id: quantidade}, negativa para baixar. Devolve o que mudou de fato
+    (nunca fica abaixo de zero) e o aviso de publicação, se houver.
+    """
+    feito = {}
+    with _estoque_trava:
+        data = load_data()
+        for p in data["products"]:
+            if not mudancas.get(p["id"]) or "stock" not in p:
+                continue
+            antes = p["stock"]
+            p["stock"] = max(0, antes + mudancas[p["id"]])
+            if antes == 0 and p["stock"]:
+                p.pop("unavailable", None)
+            if p["stock"] != antes:
+                feito[p["id"]] = p["stock"] - antes
+        if not feito:
+            return {}, None
+        save_data(data)
+        return feito, _auto_publicar(motivo)
 
 
 @app.route("/api/products/<product_id>/availability", methods=["PUT"])
 def set_availability(product_id):
-    indisponivel = (request.json or {}).get("unavailable")
-    if not isinstance(indisponivel, bool):
+    body = request.json or {}
+    situacao = body.get("status")
+    if isinstance(body.get("unavailable"), bool):
+        situacao = "falta" if body["unavailable"] else "venda"
+    if situacao not in SITUACOES:
         return _erro("Dados inválidos.")
     data = load_data()
     product = next((p for p in data["products"] if p["id"] == product_id), None)
     if not product:
         return _erro("Produto não encontrado. Recarregue a página.", 404)
-    _marcar_disponibilidade(product, indisponivel)
+    if situacao == "venda" and product.get("stock") == 0:
+        return _erro("O estoque desta peça está em 0. Toque em Editar e informe a quantidade nova.", 409)
+    _definir_situacao(product, situacao)
     save_data(data)
-    aviso = _auto_publicar(f"{'Pausar' if indisponivel else 'Voltar a vender'} {product['name'] or 'peça'}")
+    acao = {"venda": "Voltar a vender", "falta": "Marcar em falta", "pausada": "Pausar"}[situacao]
+    aviso = _auto_publicar(f"{acao} {product['name'] or 'peça'}")
     return jsonify({"ok": True, "aviso": aviso})
 
 
@@ -603,17 +736,17 @@ def add_product():
     data = load_data()
     product = {
         "id": str(uuid.uuid4()),
-        "name": request.form.get("name", "").strip(),
-        "description": request.form.get("description", "").strip(),
-        "price": request.form.get("price", "").strip(),
-        "category": request.form.get("category", "").strip(),
+        "name": "", "description": "", "price": "", "category": "",
         "image": "",
         "images": [],
     }
-    _marcar_disponibilidade(product, request.form.get("unavailable") == "1")
+    problema = _aplicar_campos(data, product, request.form)
+    if problema:
+        return _erro(problema)
 
     product["images"] = _store_images(product["id"], arquivos)
     product["image"] = product["images"][0] if product["images"] else ""
+    _ajustes_das_fotos(product, product["images"])
 
     data["products"].append(product)
 
@@ -648,12 +781,9 @@ def update_product(product_id):
     if problema:
         return _erro(problema)
 
-    product["name"] = request.form.get("name", product["name"]).strip()
-    product["description"] = request.form.get("description", product["description"]).strip()
-    product["price"] = request.form.get("price", product["price"]).strip()
-    product["category"] = request.form.get("category", product["category"]).strip()
-    if "unavailable" in request.form:
-        _marcar_disponibilidade(product, request.form["unavailable"] == "1")
+    problema = _aplicar_campos(data, product, request.form)
+    if problema:
+        return _erro(problema)
 
     novas = _store_images(product_id, arquivos)
     if ordem is None:
@@ -681,6 +811,7 @@ def update_product(product_id):
 
     product["images"] = final
     product["image"] = final[0] if final else ""
+    _ajustes_das_fotos(product, novas)
 
     save_data(data)
     aviso = _auto_publicar(f"Editar {product['name'] or 'peça'}")
@@ -765,6 +896,69 @@ def set_category_icon():
     return jsonify({"ok": True, "aviso": _auto_publicar(f"Trocar o desenho de {nome}")})
 
 
+@app.route("/api/categories/hidden", methods=["POST"])
+def hide_category():
+    body = request.json or {}
+    nome, esconder = body.get("name"), body.get("hidden")
+    if not isinstance(esconder, bool):
+        return _erro("Dados inválidos.")
+    data = load_data()
+    if nome not in data["categories"]:
+        return _erro("Categoria não encontrada. Recarregue a página.", 404)
+    data["hiddenCategories"] = [c for c in data["hiddenCategories"] if c != nome] \
+        + ([nome] if esconder else [])
+    save_data(data)
+    return jsonify({"ok": True, "aviso": _auto_publicar(
+        f"{'Esconder' if esconder else 'Mostrar'} categoria {nome}")})
+
+
+@app.route("/api/categories/subs", methods=["PUT"])
+def set_subcategories():
+    """Lista completa das subcategorias de uma categoria, na ordem do site.
+
+    Cada item traz o nome novo e, se já existia, o antigo em "from": é o que
+    faz as peças acompanharem quando a subcategoria muda de nome.
+    """
+    body = request.json or {}
+    categoria, itens = body.get("category"), body.get("subs")
+    if not isinstance(itens, list) or not all(isinstance(i, dict) for i in itens):
+        return _erro("Dados inválidos.")
+    data = load_data()
+    if categoria not in data["categories"]:
+        return _erro("Categoria não encontrada. Recarregue a página.", 404)
+    nomes = [_nome_categoria(i.get("name"))[:60] for i in itens]
+    if not all(nomes):
+        return _erro("Informe o nome da subcategoria.")
+    if len({n.casefold() for n in nomes}) < len(nomes):
+        return _erro("Já existe uma subcategoria com esse nome.", 409)
+    troca = {i["from"]: n for i, n in zip(itens, nomes) if isinstance(i.get("from"), str)}
+    for p in data["products"]:
+        if p.get("category") == categoria and p.get("subcategory"):
+            p["subcategory"] = troca.get(p["subcategory"], "")
+    data["subcategories"][categoria] = nomes
+    data["products"] = [_normalize_product(p) for p in data["products"]]
+    save_data(data)
+    return jsonify({"ok": True, "aviso": _auto_publicar(f"Subcategorias de {categoria}")})
+
+
+@app.route("/api/products/subcategory", methods=["PUT"])
+def assign_subcategory():
+    """Coloca várias peças de uma categoria na mesma subcategoria."""
+    body = request.json or {}
+    categoria, ids, nome = body.get("category"), body.get("ids"), body.get("name")
+    if not isinstance(ids, list) or not isinstance(nome, str):
+        return _erro("Dados inválidos.")
+    data = load_data()
+    if nome and nome not in data["subcategories"].get(categoria, []):
+        return _erro("Subcategoria não encontrada. Recarregue a página.", 404)
+    for p in data["products"]:
+        if p["id"] in ids and p.get("category") == categoria:
+            p["subcategory"] = nome
+    save_data(data)
+    return jsonify({"ok": True, "aviso": _auto_publicar(
+        f"Colocar peças em {nome}" if nome else f"Tirar peças da subcategoria em {categoria}")})
+
+
 @app.route("/api/categories", methods=["PUT"])
 def order_categories():
     """Grava a prioridade e as categorias fixadas."""
@@ -795,10 +989,11 @@ def rename_category():
     if novo == antigo:
         return jsonify({"ok": True, "aviso": None})
 
-    for chave in ("categories", "pinnedCategories"):
+    for chave in ("categories", "pinnedCategories", "hiddenCategories"):
         data[chave] = [novo if c == antigo else c for c in data[chave]]
-    if antigo in data["categoryIcons"]:
-        data["categoryIcons"][novo] = data["categoryIcons"].pop(antigo)
+    for chave in ("categoryIcons", "subcategories"):
+        if antigo in data[chave]:
+            data[chave][novo] = data[chave].pop(antigo)
     for p in data["products"]:
         if p.get("category") == antigo:
             p["category"] = novo
@@ -969,13 +1164,15 @@ def _merge_catalog(base, remote, local):
     else:
         merged["categories"] = _merge_names(bc, rc, lc)
 
-    bp, rp, lp = (c.get("pinnedCategories", []) for c in (base, remote, local))
-    merged["pinnedCategories"] = lp if set(lp) != set(bp) else rp
+    for chave in ("pinnedCategories", "hiddenCategories"):
+        bp, rp, lp = (c.get(chave, []) for c in (base, remote, local))
+        merged[chave] = lp if set(lp) != set(bp) else rp
 
-    # Desenhos: cada categoria segue o lado que mexeu nela; nos dois, quem publica.
-    bi, ri, li = (c.get("categoryIcons", {}) for c in (base, remote, local))
-    merged["categoryIcons"] = {c: (li if li.get(c) != bi.get(c) else ri).get(c)
-                               for c in {**ri, **li}}
+    # Cada categoria segue o lado que mexeu nela; nos dois, quem publica.
+    for chave in ("categoryIcons", "subcategories"):
+        bi, ri, li = (c.get(chave, {}) for c in (base, remote, local))
+        merged[chave] = {c: (li if li.get(c) != bi.get(c) else ri).get(c)
+                         for c in {**ri, **li}}
     return _normalize(merged)
 
 
@@ -1202,7 +1399,7 @@ def site_files(filename):
     return send_from_directory(SITE_DIR, filename)
 
 
-pedidos.registrar(app, load_data)
+pedidos.registrar(app, load_data, ajustar_estoque)
 
 
 if __name__ == "__main__":

@@ -764,9 +764,11 @@
       background: var(--pink-pale);
     }
 
+    /* A foto nunca é cortada: o enquadramento vem de enquadre.js. */
     .product-img {
       width: 100%; height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #fff;
       display: block;
       transition: transform 0.6s var(--ease);
     }
@@ -903,6 +905,17 @@
 
     /* Continua na vitrine, mas de longe já se vê que não dá para comprar. */
     .indisponivel .product-img, .indisponivel .img-placeholder { filter: grayscale(0.75); opacity: 0.55; }
+    .selo-promo { background: #b8860b; background: linear-gradient(135deg, #9a6b12, #b98a2e); }
+    .preco-antes { margin-right: 6px; color: var(--text-soft); font-size: 0.78em; font-weight: 400; }
+
+    /* Subcategorias da categoria aberta */
+    .subcats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -24px 0 34px; }
+    .subcats[hidden] { display: none; }
+    .subcats button { min-height: 40px; padding: 8px 18px; border: 1px solid var(--border); border-radius: 50px; background: #fff; color: var(--text-soft); font: 500 0.85rem 'DM Sans', sans-serif; cursor: pointer; }
+    .subcats button[aria-pressed="true"] { border-color: var(--pink-dark); background: var(--pink-dark); color: #fff; }
+    .subcats button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+    @media (max-width: 768px) { .subcats { justify-content: flex-start; margin: -10px 0 24px; } }
+
     .selo-indisponivel { background: #4d4147; z-index: 2; }
     .selo-indisponivel.no-detalhe { position: static; order: 1; margin-right: auto; }
     .modal-footer-row .loja-coracao { order: 2; }
@@ -949,6 +962,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2px 8px;
     }
 
     .product-price {
@@ -1065,7 +1080,8 @@
 
     .modal-img {
       width: 100%; height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #fff;
       display: block;
     }
 
@@ -1140,7 +1156,7 @@
       background: var(--pink-pale);
       cursor: pointer;
     }
-    .gal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gal-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .gal-thumb.ativa { border-color: var(--pink); }
 
     /* ── Zoom em tela cheia ─────────────────────────────────────────────── */
@@ -1807,9 +1823,10 @@
     /* Smooth momentum scroll */
     .categories-bar, .modal { -webkit-overflow-scrolling: touch; }
   </style>
-  <link rel="stylesheet" href="loja.css?v=4">
+  <link rel="stylesheet" href="loja.css?v=5">
   <script src="icones.js?v=1"></script>
-  <script src="loja.js?v=4"></script>
+  <script src="enquadre.js?v=1"></script>
+  <script src="loja.js?v=5"></script>
 </head>
 <body>
 
@@ -1995,6 +2012,8 @@
       </div>
       <div class="cat-sheet-list" id="cat-sheet-list"></div>
     </div>
+
+    <div class="subcats" id="subcats" role="group" aria-label="Subcategorias" hidden></div>
 
     <div class="products-grid" id="products-grid">
       <div class="empty-state"><span class="big-icon">💍</span></div>
@@ -2235,6 +2254,14 @@
   }
 
   let allProducts = [];
+  let subcategorias = {};
+  let subAtiva = '';
+  // Enquadramento escolhido no painel, pelo nome do arquivo da foto.
+  let ajusteDasFotos = {};
+  const enquadre = (ref, raio) => {
+    const css = Enquadre.estilo(ajusteDasFotos[ref], raio);
+    return css ? ` style="${css}"` : '';
+  };
   let activeCategory = 'all';
   let searchTerm = '';
   let storeContact = { whatsapp: '', interestTemplate: 'Olá! Tenho interesse no produto:\n*{nome}*{preco}\nEle ainda está disponível?' };
@@ -2243,7 +2270,11 @@
     try {
       const res = await fetch('products.json?v=' + Date.now());
       const data = await res.json();
-      allProducts = data.products || [];
+      // Peça pausada e categoria escondida no painel não existem para o cliente.
+      const escondidas = data.hiddenCategories || [];
+      allProducts = (data.products || []).filter(p => !p.paused && !escondidas.includes(p.category));
+      subcategorias = data.subcategories || {};
+      ajusteDasFotos = Object.assign({}, ...allProducts.map(p => p.photoAdjust));
       categoryIcons = data.categoryIcons || {};
       if (data.contact) storeContact = Object.assign(storeContact, data.contact);
       applyStoreInfo(data.store || {});
@@ -2420,7 +2451,25 @@
     ).join('');
   }
 
+  // Botões das subcategorias da categoria aberta; só as que têm peça.
+  function renderSubcats() {
+    const nomes = (subcategorias[activeCategory] || [])
+      .filter(s => allProducts.some(p => p.category === activeCategory && p.subcategory === s));
+    const area = document.getElementById('subcats');
+    area.hidden = !nomes.length;
+    area.innerHTML = nomes.length ? ['', ...nomes].map(s =>
+      `<button data-sub="${esc(s)}" aria-pressed="${s === subAtiva}">${esc(s || 'Todas')}</button>`).join('') : '';
+  }
+  document.getElementById('subcats').addEventListener('click', e => {
+    const b = e.target.closest('[data-sub]');
+    if (!b) return;
+    subAtiva = b.dataset.sub;
+    document.querySelectorAll('#subcats button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderProducts();
+  });
+
   function setCategory(cat) {
+    subAtiva = '';
     if (pararPasseio) pararPasseio();
     activeCategory = cat;
     document.querySelectorAll('.cat-btn').forEach(b => {
@@ -2435,6 +2484,7 @@
       o.classList.toggle('active', o.dataset.cat === cat)
     );
     updateCategoryTrigger();
+    renderSubcats();
     renderProducts();
   }
 
@@ -2471,11 +2521,18 @@
     return isNaN(n) ? '' : 'R$ ' + n.toFixed(2).replace('.', ',');
   }
 
+  // Com promoção, o preço normal aparece riscado ao lado.
+  function precoHTML(p) {
+    const { cheio, promo } = Loja.preco(p);
+    return promo ? `<s class="preco-antes">${formatPrice(cheio / 100)}</s>${formatPrice(promo / 100)}` : formatPrice(p.price);
+  }
+
   function interestLink(p) {
     const digits = (storeContact.whatsapp || '').replace(/\D/g, '');
     if (!digits) return '';
     const phone = digits.length <= 11 ? '55' + digits : digits; // adiciona país se faltar
-    const priceStr = formatPrice(p.price);
+    const { cheio, promo } = Loja.preco(p);
+    const priceStr = promo ? formatPrice(promo / 100) : formatPrice(p.price);
     const link = location.origin + location.pathname + '#produto-' + p.id;
     const msg = (storeContact.interestTemplate || 'Olá! Tenho interesse no produto: {nome}')
       .replace(/{nome}/g, p.name || '')
@@ -2502,8 +2559,9 @@
         p.name.toLowerCase().includes(searchTerm) ||
         (p.description || '').toLowerCase().includes(searchTerm) ||
         (p.code || '').toLowerCase().includes(searchTerm) ||
+        (p.subcategory || '').toLowerCase().includes(searchTerm) ||
         (p.category || '').toLowerCase().includes(searchTerm);
-      return matchCat && matchSearch;
+      return matchCat && matchSearch && (!subAtiva || p.subcategory === subAtiva);
     });
 
     if (!filtered.length) {
@@ -2531,7 +2589,8 @@
               <span class="arrow">→</span>
             </div>
           </div>
-          ${isNew ? `<span class="card-badge">Novo</span>` : ''}
+          ${!p.unavailable && Loja.preco(p).promo ? '<span class="card-badge selo-promo">Promoção</span>'
+            : isNew ? `<span class="card-badge">Novo</span>` : ''}
           ${p.unavailable ? '<span class="card-badge selo-indisponivel">Indisponível</span>' : ''}
           ${Loja.coracao(p, 'card-fav')}
         </div>
@@ -2540,7 +2599,7 @@
           <div class="product-name">${esc(p.name)}</div>
           ${p.description ? `<div class="product-desc">${p.description}</div>` : ''}
           <div class="product-footer">
-            ${p.price ? `<div class="product-price">${formatPrice(p.price)}</div>` : '<span></span>'}
+            ${p.price ? `<div class="product-price">${precoHTML(p)}</div>` : '<span></span>'}
             ${p.code ? `<span class="peca-codigo">${esc(p.code)}</span>` : ''}
           </div>
           ${Loja.botao(p, '')}
@@ -2575,12 +2634,12 @@
   function fotosDoCartao(p, icon) {
     const fotos = fotosDe(p);
     if (!fotos.length) return `<div class="img-placeholder">${icon}</div>`;
-    const capa = `<img class="product-img" src="${esc(fotos[0])}" alt="${esc(p.name)}" loading="lazy">`;
+    const capa = `<img class="product-img" src="${esc(fotos[0])}" alt="${esc(p.name)}" loading="lazy"${enquadre(fotos[0])}>`;
     if (fotos.length === 1) return capa;
     // As demais só baixam quando alguém mexe no cartão: a vitrine tem muitas
     // peças, e carregar tudo pesaria no plano de dados de quem visita.
     return `<div class="card-fotos">${capa}${fotos.slice(1).map((f, i) =>
-        `<img class="product-img" data-src="${esc(f)}" alt="${esc(p.name)}, foto ${i + 2}">`).join('')}</div>
+        `<img class="product-img" data-src="${esc(f)}" alt="${esc(p.name)}, foto ${i + 2}"${enquadre(f)}>`).join('')}</div>
       <button class="card-seta ant" aria-label="Foto anterior de ${esc(p.name)}" onclick="event.stopPropagation();trocarFoto(this,-1)"><span>&#10094;</span></button>
       <button class="card-seta prox" aria-label="Próxima foto de ${esc(p.name)}" onclick="event.stopPropagation();trocarFoto(this,1)"><span>&#10095;</span></button>
       <div class="card-pontos" aria-hidden="true">${fotos.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>`;
@@ -2637,13 +2696,13 @@
       <div class="modal-img-wrap" id="gal-wrap"></div>
       <div class="gal-thumbs" id="gal-thumbs"></div>
       <div class="modal-body">
-        ${p.category ? `<div class="modal-cat">${esc(p.category)}</div>` : ''}
+        ${p.category ? `<div class="modal-cat">${esc(p.category)}${p.subcategory ? ' · ' + esc(p.subcategory) : ''}</div>` : ''}
         <div class="modal-name">${esc(p.name)}</div>
         ${p.code ? `<span class="peca-codigo">Código ${esc(p.code)}</span>` : ''}
         ${p.description ? `<div class="modal-desc">${p.description}</div>` : ''}
         <div class="modal-footer-row">
           ${p.unavailable ? '<span class="card-badge selo-indisponivel no-detalhe">Indisponível</span>' : ''}
-          ${p.price ? `<div class="modal-price">${formatPrice(p.price)}</div>` : '<span></span>'}
+          ${p.price ? `<div class="modal-price">${precoHTML(p)}</div>` : '<span></span>'}
           ${Loja.coracao(p, '')}
         </div>
         ${Loja.botao(p, 'grande')}
@@ -2683,7 +2742,7 @@
     wrap.innerHTML = `
       ${ehSvg
         ? `<div class="modal-img svg-bg" style="background-image:url('${src}')"></div>`
-        : `<img class="modal-img" src="${esc(src)}" alt="${esc(galNome)}">`}
+        : `<img class="modal-img" src="${esc(src)}" alt="${esc(galNome)}"${ajusteDasFotos[src] ? ` style="background:${ajusteDasFotos[src][3] || '#fff'}"` : ''}>`}
       ${galFotos.length > 1 ? `
         <button class="gal-seta ant" data-passo="-1" aria-label="Foto anterior">&#10094;</button>
         <button class="gal-seta prox" data-passo="1" aria-label="Próxima foto">&#10095;</button>
@@ -2710,7 +2769,7 @@
     thumbs.innerHTML = galFotos.length > 1
       ? galFotos.map((f, i) => `
           <button class="gal-thumb${i === galIdx ? ' ativa' : ''}" data-i="${i}" aria-label="Ver foto ${i + 1}">
-            <img src="${esc(f)}" alt="">
+            <img src="${esc(f)}" alt=""${enquadre(f)}>
           </button>`).join('')
       : '';
     thumbs.querySelectorAll('.gal-thumb').forEach(b => {

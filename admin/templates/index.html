@@ -317,7 +317,7 @@
       cursor: pointer;
     }
     .foto-item:first-child { grid-column: span 2; grid-row: span 2; }
-    .foto-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .foto-item img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .foto-item.vazia { border-style: dashed; color: var(--primary-dark); font-size: 1.5rem; }
     .foto-item.vazia:hover { border-color: var(--primary); background: var(--primary-light); }
     .foto-item.vazia small { display: block; margin-top: 6px; padding: 0 10px; font-size: 0.86rem; font-weight: 600; line-height: 1.4; }
@@ -680,7 +680,7 @@
           <p>Desenho sugerido para <strong id="icone-sug-nome"></strong>. Toque em outro para trocar.</p>
           <div id="icone-sug-lista"></div>
         </div>
-        <p class="category-hint">As categorias aparecem no site nesta ordem. Use as setas para mudar a prioridade e o &#128204; para fixar no topo. O botão &#8645; organiza as peças de dentro. Toque no desenho para trocá-lo.</p>
+        <p class="category-hint">As categorias aparecem no site nesta ordem. Use as setas para mudar a prioridade e o &#128204; para fixar no topo. O &#128065; esconde a categoria do site sem excluir, e o &#8645; organiza as peças de dentro. Toque no desenho para trocá-lo.</p>
         <div class="category-order-bar" id="category-order-bar" hidden>
           <span>A nova ordem será salva em instantes.</span>
           <button class="btn btn-secondary btn-sm" id="btn-discard-order">Desfazer</button>
@@ -829,7 +829,7 @@
         <input type="file" id="field-camera" accept="image/*" capture="environment" hidden>
         <div class="field-hint">
           <span class="so-mouse">Você também pode arrastar as fotos para cá ou colar com Ctrl+V. Arraste uma sobre a outra para mudar a ordem.</span>
-          <span class="so-toque">Toque em uma foto para virar capa, mudar a ordem, girar ou remover.</span>
+          <span class="so-toque">Toque em uma foto para centralizar, virar capa, mudar a ordem, girar ou remover.</span>
         </div>
       </div>
       <div class="form-group">
@@ -840,9 +840,15 @@
         <label>Descrição</label>
         <textarea id="field-description" placeholder="Descrição do produto..."></textarea>
       </div>
-      <div class="form-group">
-        <label>Preço (R$)</label>
-        <input type="number" id="field-price" placeholder="0,00" step="0.01" min="0">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="field-price">Preço (R$)</label>
+          <input type="number" id="field-price" placeholder="0,00" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label for="field-promo">Promoção por (R$)</label>
+          <input type="number" id="field-promo" placeholder="Sem promoção" step="0.01" min="0">
+        </div>
       </div>
       <div class="form-group">
         <label>Categoria</label>
@@ -850,9 +856,23 @@
           <option value="">Sem categoria</option>
         </select>
       </div>
+      <div class="form-group" id="grupo-sub">
+        <label for="field-sub">Subcategoria (opcional)</label>
+        <input type="text" id="field-sub" list="lista-subs" maxlength="60" autocomplete="off" placeholder="Escolha ou digite uma nova">
+        <datalist id="lista-subs"></datalist>
+      </div>
       <div class="form-group">
-        <label class="campo-disp"><input type="checkbox" id="field-unavailable"> Peça indisponível no momento</label>
-        <div class="field-hint">Ela continua no site, com o aviso de indisponível, e quem quiser pode pedir para ser avisado quando voltar.</div>
+        <label for="field-stock">Quantidade em estoque</label>
+        <input type="number" id="field-stock" placeholder="Deixe vazio para não controlar" step="1" min="0" max="9999" inputmode="numeric">
+        <div class="field-hint">Baixa sozinha quando você passa o pedido para <strong>Em produção</strong>, e volta se cancelar. Ao chegar em 0, a peça fica em falta.</div>
+      </div>
+      <div class="form-group">
+        <label for="field-status">Situação</label>
+        <select id="field-status">
+          <option value="venda">À venda</option>
+          <option value="falta">Em falta: aparece com “me avise quando voltar”</option>
+          <option value="pausada">Pausada: não aparece no site</option>
+        </select>
       </div>
     </div>
     <div class="modal-footer">
@@ -875,6 +895,8 @@
     </div>
   </div>
 </div>
+
+{% include '_extras.html' %}
 
 <!-- Order Modal -->
 <div class="modal-overlay" id="order-modal">
@@ -912,6 +934,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="/site/icones.js?v=1"></script>
+<script src="/site/enquadre.js?v=1"></script>
 <script>
 // Versão leve da foto, para listas. A foto inteira fica em '/site/' + ref.
 const mini = ref => ref.startsWith('images/') ? '/site/mini/' + ref.slice(7) + '.jpg' : ref;
@@ -968,9 +991,11 @@ function renderProductsTable(filter = '') {
           : `<div class="product-thumb-placeholder">&#128247;</div>`}
       </td>
       <td><strong>${esc(p.name)}</strong><div class="product-code">${esc(p.code || '')}</div>
-        <button class="disp${p.unavailable ? ' nao' : ''}" data-disp="${esc(p.id)}" title="Toque para trocar" aria-label="${esc(p.name)}: ${p.unavailable ? 'indisponível' : 'disponível'}. Trocar">${p.unavailable ? 'Indisponível' : 'Disponível'}</button></td>
-      <td>${p.category ? `<span class="category-badge">${esc(p.category)}</span>` : '<span style="color:#ccc">—</span>'}</td>
-      <td>${p.price ? `<span class="price-badge">R$ ${parseFloat(p.price).toFixed(2).replace('.', ',')}</span>` : '<span style="color:#ccc">—</span>'}</td>
+        <select class="sit ${situacaoDe(p)}" data-sit="${esc(p.id)}" aria-label="Situação de ${esc(p.name)}">${Object.entries(SITUACOES).map(([k, v]) =>
+          `<option value="${k}"${k === situacaoDe(p) ? ' selected' : ''}>${v}</option>`).join('')}</select>${
+        'stock' in p ? `<span class="estoque${p.stock < 3 ? ' baixo' : ''}">${p.stock} em estoque</span>` : ''}</td>
+      <td>${p.category ? `<span class="category-badge">${esc(p.category)}${p.subcategory ? ' · ' + esc(p.subcategory) : ''}</span>` : '<span style="color:#ccc">—</span>'}</td>
+      <td>${p.price ? `<span class="price-badge">${emPromocao(p) ? `<s>${emReais(p.price)}</s>${emReais(p.promoPrice)}` : emReais(p.price)}</span>` : '<span style="color:#ccc">—</span>'}</td>
       <td>
         <div class="actions">
           <button class="btn btn-secondary btn-sm" onclick="editProduct('${p.id}')">Editar</button>
@@ -981,28 +1006,31 @@ function renderProductsTable(filter = '') {
   `).join('');
 }
 
-// Tira ou devolve a peça à venda sem abrir o cadastro.
-async function trocarDisponibilidade(id, unavailable) {
+const SITUACOES = { venda: 'À venda', falta: 'Em falta', pausada: 'Pausada' };
+const situacaoDe = p => p.paused ? 'pausada' : p.unavailable ? 'falta' : 'venda';
+const emReais = v => 'R$ ' + parseFloat(v).toFixed(2).replace('.', ',');
+const emPromocao = p => parseFloat(p.promoPrice) > 0 && parseFloat(p.promoPrice) < parseFloat(p.price);
+
+// Muda a situação da peça sem abrir o cadastro.
+async function trocarSituacao(id, status) {
   const res = await fetch(`/api/products/${id}/availability`, {
-    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ unavailable }),
+    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }),
   });
   const d = await res.json().catch(() => ({}));
   if (!d.ok) throw new Error(d.error || 'Não deu para salvar. Tente de novo.');
   await loadData();
   renderProductsTable(document.getElementById('product-search').value.toLowerCase().trim());
-  showToast(d.aviso || (unavailable ? 'Peça marcada como indisponível.' : 'Peça disponível de novo!'), d.aviso ? 'error' : 'success');
+  showToast(d.aviso || ({ venda: 'Peça à venda!', falta: 'Peça em falta. O site oferece o aviso de volta.', pausada: 'Peça pausada. Ela não aparece mais no site.' }[status]), d.aviso ? 'error' : 'success');
 }
 
-document.getElementById('products-tbody').addEventListener('click', async e => {
-  const b = e.target.closest('[data-disp]');
-  if (!b) return;
-  const p = storeData.products.find(x => x.id === b.dataset.disp);
-  const voltou = !!p.unavailable;
-  b.disabled = true;
-  b.textContent = 'Salvando...';
+document.getElementById('products-tbody').addEventListener('change', async e => {
+  const s = e.target.closest('[data-sit]');
+  if (!s) return;
+  const id = s.dataset.sit, nova = s.value;
+  s.disabled = true;
   try {
-    await trocarDisponibilidade(p.id, !voltou);
-    if (voltou) Espera.lembrar(p.id);
+    await trocarSituacao(id, nova);
+    if (nova === 'venda') Espera.lembrar(id);
   } catch (err) {
     showToast(err.message || 'Não deu para salvar. Tente de novo.', 'error');
     renderProductsTable(document.getElementById('product-search').value.toLowerCase().trim());
@@ -1023,17 +1051,21 @@ function openProductModal(product = null) {
   document.getElementById('field-name').value = product ? product.name : '';
   document.getElementById('field-description').value = product ? product.description : '';
   document.getElementById('field-price').value = product ? product.price : '';
-  document.getElementById('field-unavailable').checked = !!(product && product.unavailable);
+  document.getElementById('field-promo').value = (product && product.promoPrice) || '';
+  document.getElementById('field-stock').value = product && 'stock' in product ? product.stock : '';
+  document.getElementById('field-status').value = product ? situacaoDe(product) : 'venda';
+  document.getElementById('field-sub').value = (product && product.subcategory) || '';
 
   // Populate category select
   const sel = document.getElementById('field-category');
   sel.innerHTML = '<option value="">Sem categoria</option>' +
     categoriasOrdenadas().map(c => `<option value="${esc(c)}" ${product && product.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  listarSubs();
 
   // Fotos: as já salvas entram como referência; as novas chegam pelo input.
   fotos.forEach(f => { if (f.nova && f.url.startsWith('blob:')) URL.revokeObjectURL(f.url); });
   fotos = ((product && product.images) || []).map(ref => ({
-    nova: false, ref, url: mini(ref)
+    nova: false, ref, url: mini(ref), ajuste: (product.photoAdjust || {})[ref] || null
   }));
   fotoSel = null;
   fotosMudaram = false;
@@ -1044,6 +1076,24 @@ function openProductModal(product = null) {
   // No celular o teclado cobriria as fotos.
   if (matchMedia('(pointer: fine)').matches) setTimeout(() => document.getElementById('field-name').focus(), 100);
 }
+
+// Subcategorias da categoria escolhida no formulário.
+function listarSubs() {
+  const cat = document.getElementById('field-category').value;
+  document.getElementById('grupo-sub').hidden = !cat;
+  document.getElementById('lista-subs').innerHTML = ((storeData.subcategories || {})[cat] || [])
+    .map(s => `<option value="${esc(s)}"></option>`).join('');
+}
+document.getElementById('field-category').addEventListener('change', () => {
+  document.getElementById('field-sub').value = '';
+  listarSubs();
+});
+// Estoque e situação andam juntos: zerou, em falta; chegou peça, à venda.
+document.getElementById('field-stock').addEventListener('input', e => {
+  const s = document.getElementById('field-status'), v = e.target.value.trim();
+  if (v !== '' && +v === 0 && s.value === 'venda') s.value = 'falta';
+  if (+v > 0 && s.value === 'falta') s.value = 'venda';
+});
 
 // Fechar sem querer jogaria fora as fotos recém-escolhidas.
 function closeProductModal(salvou) {
@@ -1079,7 +1129,7 @@ function renderFotos() {
     if (f.preparando) return '<div class="foto-item preparando">Carregando...</div>';
     return `<button type="button" class="foto-item${f === fotoSel ? ' escolhida' : ''}" data-i="${i}" draggable="true"
         aria-pressed="${f === fotoSel}" aria-label="Foto ${i + 1}${i ? '' : ', capa'}">
-      <img src="${esc(f.url)}" alt="" draggable="false">${i ? '' : '<span class="capa-tag">Capa</span>'}</button>`;
+      <img src="${esc(f.url)}" alt="" draggable="false" style="${Enquadre.estilo(f.ajuste)}">${i ? '' : '<span class="capa-tag">Capa</span>'}</button>`;
   }).join('');
 
   const i = fotos.indexOf(fotoSel);
@@ -1087,6 +1137,7 @@ function renderFotos() {
   if (i < 0) return;
   const b = (acao, texto, trava) => `<button type="button" class="btn btn-secondary btn-sm" data-foto="${acao}" ${trava ? 'disabled' : ''}>${texto}</button>`;
   el('foto-acoes').innerHTML = `<strong>Foto ${i + 1} de ${fotos.length}${i ? '' : ' · é a capa, a que aparece na vitrine'}</strong>
+    ${b('ajustar', '&#10021; Centralizar')}
     ${b('capa', '&#11088; Usar como capa', !i)}
     ${b('antes', '&larr; Antes', !i)}
     ${b('depois', 'Depois &rarr;', i === fotos.length - 1)}
@@ -1119,7 +1170,12 @@ async function prepararFoto(origem, giro = 0) {
     c.drawImage(img, 0, 0, w, h);
     const blob = await new Promise(r => tela.toBlob(r, 'image/jpeg', 0.84));
     if (!blob) throw new Error('sem imagem');
-    return { nova: true, file: new File([blob], 'foto.jpg', { type: 'image/jpeg' }), url: URL.createObjectURL(blob) };
+    const nova = { nova: true, file: new File([blob], 'foto.jpg', { type: 'image/jpeg' }), url: URL.createObjectURL(blob) };
+    // Já entra inteira e centralizada; "Centralizar" muda se for preciso.
+    img.src = nova.url;
+    await img.decode();
+    nova.ajuste = Enquadre.auto(img);
+    return nova;
   } finally {
     if (typeof origem !== 'string') URL.revokeObjectURL(url);
   }
@@ -1173,6 +1229,14 @@ el('foto-acoes').addEventListener('click', e => {
   const b = e.target.closest('[data-foto]');
   if (!b || !fotoSel) return;
   const i = fotos.indexOf(fotoSel), acao = b.dataset.foto;
+  if (acao === 'ajustar') {
+    const f = fotoSel;
+    return Enquadrar.abrir(f.nova ? f.url : '/site/' + f.ref + '?local=1', f.ajuste, ajuste => {
+      f.ajuste = ajuste;
+      fotosMudaram = true;
+      renderFotos();
+    });
+  }
   if (acao === 'girar') return girarFoto(fotoSel);
   if (acao === 'capa') moverFoto(fotoSel, 0);
   if (acao === 'antes') moverFoto(fotoSel, i - 1);
@@ -1245,16 +1309,20 @@ document.getElementById('btn-save-product').onclick = async () => {
   formData.append('description', document.getElementById('field-description').value.trim());
   formData.append('price', document.getElementById('field-price').value.trim());
   formData.append('category', document.getElementById('field-category').value);
-  const parada = document.getElementById('field-unavailable').checked;
-  formData.append('unavailable', parada ? '1' : '0');
+  const situacao = document.getElementById('field-status').value;
+  formData.append('status', situacao);
+  formData.append('promoPrice', document.getElementById('field-promo').value.trim());
+  formData.append('stock', document.getElementById('field-stock').value.trim());
+  formData.append('subcategory', document.getElementById('field-sub').value.trim());
   const antes = storeData.products.find(p => p.id === editingId);
-  const voltou = !!(antes && antes.unavailable && !parada);
+  const voltou = !!(antes && antes.unavailable && situacao === 'venda');
   // A ordem vai com marcadores para as fotos que ainda não existem no servidor,
   // na mesma sequência em que são anexadas abaixo.
   let nova = 0;
   const ordem = fotos.map(f => f.nova ? `__nova__${nova++}` : f.ref);
   fotos.filter(f => f.nova).forEach(f => formData.append('images', f.file));
   formData.append('imageOrder', JSON.stringify(ordem));
+  formData.append('imageAdjust', JSON.stringify(fotos.map(f => f.ajuste || null)));
 
   const btn = document.getElementById('btn-save-product');
   btn.disabled = true;
@@ -1353,6 +1421,7 @@ function renderCategories() {
   }
   const fixadas = storeData.pinnedCategories || [];
   const fixa = c => fixadas.includes(c);
+  const escondida = c => (storeData.hiddenCategories || []).includes(c);
 
   list.innerHTML = cats.map((cat, i) => {
     if (cat === renomeando) return `
@@ -1369,16 +1438,18 @@ function renderCategories() {
     const b = (acao, rotulo) =>
       `<button class="btn btn-secondary btn-sm" data-acao="${acao}" data-i="${i}" title="${rotulo}" aria-label="${rotulo} ${esc(cat)}"`;
     return `
-      <div class="category-row${fixa(cat) ? ' pinned' : ''}">
+      <div class="category-row${fixa(cat) ? ' pinned' : ''}${escondida(cat) ? ' escondida' : ''}">
         <button class="icone-cat" data-acao="icone" data-i="${i}" title="Trocar o desenho" aria-label="Trocar o desenho de ${esc(cat)}">${Icones.svg(iconeDe(cat))}</button>
         <div class="category-info">
           <div class="category-name">${esc(cat)}</div>
-          <div class="category-count">${count} produto${count !== 1 ? 's' : ''}${fixa(cat) ? ' · fixada no topo' : ''}</div>
+          <div class="category-count">${count} produto${count !== 1 ? 's' : ''}${fixa(cat) ? ' · fixada no topo' : ''}${escondida(cat) ? ' · <strong>escondida do site</strong>' : ''}</div>
+          <button class="subs-botao" data-acao="subs" data-i="${i}">${((storeData.subcategories || {})[cat] || []).map(esc).join(', ') || '+ Subcategorias'}</button>
         </div>
         <div class="category-actions">
           ${b('subir', 'Subir')} ${sobe ? '' : 'disabled'}>&uarr;</button>
           ${b('descer', 'Descer')} ${desce ? '' : 'disabled'}>&darr;</button>
           ${b('fixar', fixa(cat) ? 'Desafixar' : 'Fixar no topo')} aria-pressed="${fixa(cat)}">&#128204;</button>
+          ${b('esconder', escondida(cat) ? 'Mostrar no site' : 'Esconder do site')} aria-pressed="${!escondida(cat)}">&#128065;</button>
           ${b('pecas', 'Organizar as peças de')} ${count > 1 ? '' : 'disabled'}>&#8645;</button>
           ${b('renomear', 'Renomear')}>&#9998;</button>
           <button class="btn btn-danger btn-sm" data-acao="excluir" data-i="${i}" title="Excluir" aria-label="Excluir ${esc(cat)}">&#128465;</button>
@@ -1412,6 +1483,14 @@ document.getElementById('categories-list').addEventListener('click', e => {
     agendarOrdem();
   } else if (acao === 'icone') {
     abrirBanco(cat);
+    return;
+  } else if (acao === 'esconder') {
+    const esconder = !(storeData.hiddenCategories || []).includes(cat);
+    gravarCategorias(esconder ? 'Categoria escondida do site.' : 'Categoria de volta ao site!',
+      '/api/categories/hidden', 'POST', { name: cat, hidden: esconder });
+    return;
+  } else if (acao === 'subs') {
+    Subcategorias.abrir(cat);
     return;
   } else if (acao === 'pecas') {
     Organizar.categoria(cat);
@@ -1829,14 +1908,18 @@ const fecharModal = m => m.id === 'product-modal' ? closeProductModal() : m.clas
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.open').forEach(fecharModal);
+    // Só a janela de cima: fechar a foto não pode fechar o cadastro junto.
+    const aberta = [...document.querySelectorAll('.modal-overlay.open')].pop();
+    if (aberta) fecharModal(aberta);
   }
 });
 
 loadData();
 </script>
-<script src="/static/pedidos.js?v=3"></script>
-<script src="/static/espera.js?v=1"></script>
-<script src="/static/organizar.js?v=1"></script>
+<script src="/static/pedidos.js?v=4"></script>
+<script src="/static/espera.js?v=2"></script>
+<script src="/static/organizar.js?v=2"></script>
+<script src="/static/enquadrar.js?v=1"></script>
+<script src="/static/subcategorias.js?v=1"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* Lista de espera: quem pediu "me avise quando voltar".
- * Usa esc(), showToast(), storeData e trocarDisponibilidade() de index.html.
+ * Usa esc(), showToast(), storeData e trocarSituacao() de index.html.
  * Como Pedidos, só consulta o banco quando a página é aberta. */
 window.Espera = (() => {
   const $ = id => document.getElementById(id);
@@ -26,7 +26,7 @@ window.Espera = (() => {
 
   function pessoa(r, p) {
     const nome = r.name.split(' ')[0], peca = p ? p.name : r.productName;
-    const texto = p && !p.unavailable
+    const texto = p && !p.unavailable && !p.paused
       ? `Olá, ${nome}! A peça ${peca} voltou na Divina Lolla. Quer que eu separe uma para você?`
       : `Olá, ${nome}! Aqui é da Divina Lolla, sobre a peça ${peca} que você quer.`;
     return `<div class="espera-pessoa${r.feito ? ' feito' : ''}">
@@ -44,13 +44,13 @@ window.Espera = (() => {
     const grupos = new Map();
     lista.forEach(r => grupos.set(r.productId, [...(grupos.get(r.productId) || []), r]));
     const peca = id => storeData.products.find(p => p.id === id);
-    const voltou = id => { const p = peca(id); return !!p && !p.unavailable; };
+    const voltou = id => { const p = peca(id); return !!p && !p.unavailable && !p.paused; };
     // Primeiro as que já voltaram, que dá para avisar agora; depois, as mais desejadas.
     const ordem = [...grupos].sort((a, b) => voltou(b[0]) - voltou(a[0]) || b[1].length - a[1].length);
     $('waitlist').innerHTML = ordem.map(([id, rs]) => {
       const p = peca(id), n = rs.length;
       const estado = !p ? '<span class="disp nao">Saiu do catálogo</span>'
-        : p.unavailable ? `<button class="btn btn-primary btn-sm" data-voltar="${esc(id)}">Marcar que voltou</button>`
+        : p.unavailable || p.paused ? `<button class="btn btn-primary btn-sm" data-voltar="${esc(id)}">Marcar que voltou</button>`
         : '<span class="disp">Voltou: já pode avisar</span>';
       return `<section class="espera"><div class="espera-peca">
           ${p && p.image ? `<img src="${esc(mini(p.image))}" alt="">` : ''}
@@ -66,7 +66,7 @@ window.Espera = (() => {
     b.disabled = true;
     try {
       if (b.dataset.voltar) {
-        await trocarDisponibilidade(b.dataset.voltar, false);
+        await trocarSituacao(b.dataset.voltar, 'venda');
       } else {
         const r = lista.find(x => x.id === +b.dataset.avisado);
         await api('/api/restock/' + r.id, { notified: !r.feito });

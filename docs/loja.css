@@ -25,7 +25,7 @@
 .loja-corpo small { display: block; color: var(--text-soft); font-size: .82rem; }
 
 .loja-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
-.loja-item img, .loja-item .sem-foto { width: 68px; height: 68px; flex-shrink: 0; border-radius: 12px; object-fit: cover; background: var(--pink-pale); }
+.loja-item img, .loja-item .sem-foto { width: 68px; height: 68px; flex-shrink: 0; border-radius: 12px; object-fit: contain; background: var(--pink-pale); }
 .loja-item .sem-foto { display: grid; place-items: center; font-size: 1.6rem; }
 .loja-item .meio { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .loja-item b { white-space: nowrap; font-size: .92rem; }

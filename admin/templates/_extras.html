@@ -1,0 +1,62 @@
+<!-- Ajustar a foto dentro do quadro -->
+<div class="modal-overlay" id="enq-modal">
+  <div class="modal enq" role="dialog" aria-modal="true" aria-labelledby="enq-title">
+    <div class="modal-header">
+      <h2 id="enq-title">Ajustar a foto</h2>
+      <button type="button" data-enq="cancelar" aria-label="Fechar">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <p class="field-hint" style="margin:0 0 10px">Arraste a foto para centralizar. O quadro mostra como ela aparece no site.</p>
+      <div class="enq-quadro" id="enq-quadro" tabindex="0" role="application" aria-label="Foto: use as setas do teclado para mover"><img id="enq-img" alt="" draggable="false"></div>
+      <label class="enq-zoom">Zoom <input type="range" id="enq-zoom" min="1" max="4" step="0.01"></label>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary btn-sm" data-enq="inteira">Mostrar inteira</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-enq="auto">Centralizar sozinha</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-enq="cancelar">Cancelar</button>
+      <button type="button" class="btn btn-primary" data-enq="pronto">Pronto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Subcategorias de uma categoria -->
+<div class="modal-overlay" id="subs-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="subs-title">
+    <div class="modal-header">
+      <h2 id="subs-title"></h2>
+      <button type="button" id="subs-close" aria-label="Fechar">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <p class="field-hint" style="margin:0 0 12px">Viram botões de filtro dentro da categoria, nesta ordem. Para colocar várias peças de uma vez, use <strong>Organizar peças</strong>.</p>
+      <div id="subs-lista"></div>
+      <form class="subs-nova" id="subs-form"><input type="text" id="subs-nome" maxlength="60" placeholder="Nova subcategoria..." aria-label="Nova subcategoria"><button class="btn btn-secondary">Adicionar</button></form>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-primary" id="subs-salvar">Salvar</button></div>
+  </div>
+</div>
+
+<style>
+  .modal.enq { max-width: 420px; }
+  .enq-quadro { position: relative; width: min(100%, 52vh); aspect-ratio: 1; margin: 0 auto; border: 2px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; cursor: grab; touch-action: none; user-select: none; }
+  .enq-quadro:active { cursor: grabbing; }
+  .enq-quadro img { display: block; width: 100%; height: 100%; pointer-events: none; }
+  .enq-quadro::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent calc(50% - .5px), rgba(0,0,0,.22) 0 calc(50% + .5px), transparent 0), linear-gradient(transparent calc(50% - .5px), rgba(0,0,0,.22) 0 calc(50% + .5px), transparent 0); }
+  .enq-zoom { display: flex; align-items: center; gap: 12px; margin: 14px 0; font-size: 0.9rem; font-weight: 600; }
+  .enq-zoom input { flex: 1; min-height: 32px; accent-color: var(--primary-dark); }
+  .subs-linha, .subs-nova { display: flex; gap: 6px; margin-bottom: 8px; }
+  .subs-linha input, .subs-nova input { flex: 1; min-width: 0; min-height: 42px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 16px; }
+  .subs-linha .btn:disabled { opacity: 0.3; }
+  .subs-nova { margin-top: 14px; }
+  .sit { min-height: 34px; margin-top: 6px; padding: 4px 8px; border: 1px solid transparent; border-radius: 50px; background: #dff5e8; color: #14653b; font: 600 0.78rem inherit; font-family: inherit; cursor: pointer; }
+  .sit.falta { background: #ececec; color: #555; }
+  .sit.pausada { background: #fdeccd; color: #7a4b00; }
+  .sit:disabled { opacity: 0.5; }
+  .estoque { display: inline-block; margin-left: 6px; font-size: 0.78rem; color: #6b6b6b; }
+  .estoque.baixo { color: #b3261e; font-weight: 600; }
+  .price-badge s { display: block; font-weight: 400; font-size: 0.78rem; color: #6b6b6b; }
+  .category-row.escondida .icone-cat, .category-row.escondida .category-name { opacity: 0.45; }
+  .subs-botao { padding: 4px 0; border: none; background: none; color: var(--primary-dark); font: inherit; font-size: 0.8rem; text-decoration: underline; cursor: pointer; }
+  @media (max-width: 760px) { .category-actions { flex-wrap: wrap; flex-shrink: 1; } }
+</style>

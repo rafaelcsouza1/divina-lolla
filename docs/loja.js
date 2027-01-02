@@ -4,7 +4,7 @@
  * entrar na conta e ao acompanhar um pedido. Se ele estiver fora do ar, dá
  * para mandar a lista direto pelo WhatsApp: a venda não se perde.
  *
- * Usa de index.html: allProducts, storeContact, esc.
+ * Usa de index.html: allProducts, storeContact, esc, enquadre.
  */
 window.Loja = (() => {
   // Dentro do painel ("Ver site") a API está no mesmo endereço.
@@ -52,7 +52,19 @@ window.Loja = (() => {
     return isNaN(n) ? null : Math.round(n * 100);
   }
   const produto = id => allProducts.find(p => p.id === id);
-  const precoDe = p => p.id in precosNovos ? precosNovos[p.id] : centavos(p.price);
+  // A promoção só vale se for menor que o preço normal (_preco em pedidos.py).
+  function preco(p) {
+    const cheio = centavos(p.price), promo = centavos(p.promoPrice);
+    return { cheio, promo: promo && cheio && promo < cheio ? promo : null };
+  }
+  const precoDe = p => {
+    if (p.id in precosNovos) return precosNovos[p.id];
+    const { cheio, promo } = preco(p);
+    return promo || cheio;
+  };
+  const precoItem = p => `${preco(p).promo && precoDe(p) < preco(p).cheio ? `<s>${reais(preco(p).cheio)}</s> ` : ''}${reais(precoDe(p))}`;
+  const limite = p => Math.min(MAX_QTD, p.stock ?? MAX_QTD);
+  const soTemos = p => `Só temos ${limite(p)} em estoque.`;
   const linhas = () => carrinho.map(i => ({ ...i, p: produto(i.id) })).filter(i => i.p);
   const total = () => linhas().reduce((s, i) => s + (precoDe(i.p) || 0) * i.qtd, 0);
 
@@ -119,7 +131,8 @@ window.Loja = (() => {
   function adicionar(id) {
     if (!disponivel(id)) return avisar('Esta peça está indisponível no momento.');
     const item = carrinho.find(i => i.id === id);
-    if (item) item.qtd = Math.min(MAX_QTD, item.qtd + 1);
+    if (item && item.qtd >= limite(produto(id))) return avisar(produto(id).stock ? soTemos(produto(id)) : 'Essa é a quantidade máxima.');
+    if (item) item.qtd += 1;
     else if (carrinho.length >= 50) return avisar('O carrinho está cheio. Finalize este pedido primeiro.');
     else carrinho.push({ id, qtd: 1 });
     salvarCarrinho();
@@ -275,12 +288,21 @@ window.Loja = (() => {
     document.body.style.overflow = $('modal-overlay').classList.contains('open') ? 'hidden' : '';
   };
 
+  // Devolve se precisou diminuir alguma quantidade.
+  function caberNoEstoque() {
+    const demais = linhas().filter(i => i.qtd > limite(i.p));
+    demais.forEach(i => { carrinho.find(x => x.id === i.id).qtd = limite(i.p); });
+    return demais.length > 0;
+  }
+
   // Chamado quando o catálogo termina de carregar.
   function catalogoPronto() {
     const antes = carrinho.length;
     carrinho = carrinho.filter(i => disponivel(i.id));
+    const sobrou = caberNoEstoque();
     salvarCarrinho();
     if (carrinho.length < antes) avisar('Uma peça do seu carrinho não está mais disponível.');
+    else if (sobrou) avisar('Ajustamos seu carrinho ao que temos em estoque.');
     // Voltou: se faltar de novo um dia, dá para pedir outro aviso.
     guardarAvisos(avisos.filter(id => !disponivel(id)));
     if (['carrinho', 'finalizar', 'favoritos'].includes(tela) && !$('loja-corpo').querySelector('.loja-giro')) desenhar();
@@ -293,8 +315,8 @@ window.Loja = (() => {
   const etiqueta = o => `<span class="loja-status s-${esc(o.status)}">${esc(o.statusLabel)}</span>`;
   const botaoWhats = (url, texto) => url
     ? `<a class="loja-btn whats" href="${esc(url)}" target="_blank" rel="noopener">${texto}</a>` : '';
-  const foto = (src, nome) => src
-    ? `<img src="${esc(src)}" alt="${esc(nome)}" loading="lazy" onerror="this.style.visibility='hidden'">`
+  const foto = (src, nome, raio = 12) => src
+    ? `<img src="${esc(src)}" alt="${esc(nome)}"${enquadre(src, raio)} loading="lazy" onerror="this.style.visibility='hidden'">`
     : '<div class="sem-foto">💍</div>';
   const listaPedidos = os => os.map(o => `
     <button class="loja-pedido" data-acao="pedido" data-token="${esc(o.token)}">
@@ -319,7 +341,7 @@ window.Loja = (() => {
         return abasConta('favoritos') + (ps.length ? `<div class="loja-itens">${ps.map(p => `
           <div class="loja-item">
             <button class="loja-ver" data-acao="verPeca" data-id="${esc(p.id)}" aria-label="Ver ${esc(p.name)}">${foto(p.image, '')}</button>
-            <div class="meio"><strong>${esc(p.name)}</strong><small>${reais(precoDe(p))}${cod(p.code)}</small>
+            <div class="meio"><strong>${esc(p.name)}</strong><small>${precoItem(p)}${cod(p.code)}</small>
               ${p.unavailable ? `<small>Indisponível</small><button class="loja-link loja-avise-link" data-acao="avise" data-id="${esc(p.id)}">Me avise quando voltar</button>`
                 : `<button class="loja-link" data-acao="comprar" data-id="${esc(p.id)}">Adicionar ao carrinho</button>`}</div>
             ${coracao(p, '')}
@@ -336,13 +358,13 @@ window.Loja = (() => {
           <button class="loja-btn" data-acao="fechar">Ver as peças</button></div>`;
         return `<div class="loja-itens">${ls.map(i => `
           <div class="loja-item">${foto(i.p.image, i.p.name)}
-            <div class="meio"><strong>${esc(i.p.name)}</strong><small>${reais(precoDe(i.p))}${cod(i.p.code)}</small>
+            <div class="meio"><strong>${esc(i.p.name)}</strong><small>${precoItem(i.p)}${cod(i.p.code)}</small>
               <div class="loja-qtd">
                 <button data-acao="menos" data-id="${esc(i.id)}" aria-label="Diminuir ${esc(i.p.name)}">−</button>
                 <span>${i.qtd}</span>
-                <button data-acao="mais" data-id="${esc(i.id)}" aria-label="Aumentar ${esc(i.p.name)}" ${i.qtd >= MAX_QTD ? 'disabled' : ''}>+</button>
+                <button data-acao="mais" data-id="${esc(i.id)}" aria-label="Aumentar ${esc(i.p.name)}" ${i.qtd >= limite(i.p) ? 'disabled' : ''}>+</button>
                 <button class="tirar" data-acao="tirar" data-id="${esc(i.id)}" aria-label="Remover ${esc(i.p.name)}">Remover</button>
-              </div></div>
+              </div>${i.p.stock && i.qtd >= i.p.stock ? `<small>${soTemos(i.p)}</small>` : ''}</div>
             <b>${precoDe(i.p) == null ? '' : reais(precoDe(i.p) * i.qtd)}</b>
           </div>`).join('')}</div>
           <div class="loja-total"><span>Total das peças</span><strong>${reais(total())}</strong></div>
@@ -425,7 +447,7 @@ window.Loja = (() => {
       html() {
         const nova = dados.nova, locais = ler('dl_pedidos', []);
         const p = favPendente && produto(favPendente);
-        return `${p ? `<div class="loja-guardar">${foto(p.image, '')}<span>Assim que você entrar, <strong>${esc(p.name)}</strong> vai para os seus favoritos.</span></div>` : ''}
+        return `${p ? `<div class="loja-guardar">${foto(p.image, '', 24)}<span>Assim que você entrar, <strong>${esc(p.name)}</strong> vai para os seus favoritos.</span></div>` : ''}
           <div class="loja-abas" role="tablist">
             <button role="tab" aria-selected="${!nova}" data-acao="aba" data-nova="">Entrar</button>
             <button role="tab" aria-selected="${!!nova}" data-acao="aba" data-nova="1">Criar conta</button></div>
@@ -590,7 +612,11 @@ window.Loja = (() => {
       if (e.codigo === 'mudou') {
         Object.assign(precosNovos, e.precos);
         carrinho = carrinho.filter(i => !e.indisponiveis.includes(i.id));
-        allProducts.forEach(p => { if (e.indisponiveis.includes(p.id)) p.unavailable = true; });
+        allProducts.forEach(p => {
+          if (e.indisponiveis.includes(p.id)) p.unavailable = true;
+          if (e.estoques && p.id in e.estoques) p.stock = e.estoques[p.id];
+        });
+        caberNoEstoque();
         renderProducts();
         salvarCarrinho();
         if (tela === 'finalizar') await abrir('carrinho');
@@ -654,7 +680,7 @@ window.Loja = (() => {
   function mudar(id, quanto) {
     const i = carrinho.find(x => x.id === id);
     if (!i) return;
-    i.qtd = Math.min(MAX_QTD, i.qtd + quanto);
+    i.qtd = Math.min(limite(produto(id)), i.qtd + quanto);
     carrinho = carrinho.filter(x => x.qtd > 0);
     salvarCarrinho();
     desenhar();
@@ -722,7 +748,7 @@ window.Loja = (() => {
   return {
     abrir, catalogoPronto, coracao, favoritar,
     aberta: () => !!tela || $('loja-convite').classList.contains('aberto'),
-    meAvise,
+    meAvise, preco,
     botao: (p, classe) => p.unavailable
       ? `<button class="loja-add loja-avise ${classe} ${avisos.includes(p.id) ? 'feito' : ''}" data-avise="${esc(p.id)}"
         onclick="event.stopPropagation();Loja.meAvise('${esc(p.id)}')">${rotuloAviso(avisos.includes(p.id))}</button>`

@@ -1379,102 +1379,6 @@
       "code": "DL094"
     },
     {
-      "id": "51a1c03f-9bfa-4540-ba82-45b13390206c",
-      "name": "Trio de brincos preto",
-      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
-      "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg",
-      "images": [
-        "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg"
-      ],
-      "code": "DL112"
-    },
-    {
-      "id": "5b61aa85-5811-4757-a8d9-28dd3a8d303b",
-      "name": "Trio de brincos lilàs",
-      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
-      "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg",
-      "images": [
-        "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg"
-      ],
-      "code": "DL113"
-    },
-    {
-      "id": "f0048083-1259-49da-9d33-debe69b64598",
-      "name": "Trio de brincos Azul claro",
-      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
-      "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/f0048083-1259-49da-9d33-debe69b64598-c1273748.jpg",
-      "images": [
-        "images/f0048083-1259-49da-9d33-debe69b64598-c1273748.jpg"
-      ],
-      "code": "DL114"
-    },
-    {
-      "id": "9a9b3f83-ded7-41d0-a742-ca99b67d26df",
-      "name": "Trio de brincos vermelho",
-      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
-      "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg",
-      "images": [
-        "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg"
-      ],
-      "code": "DL115"
-    },
-    {
-      "id": "c64cc618-1f52-410e-908c-34360e246b7f",
-      "name": "Trio de brincos rosa",
-      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
-      "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/c64cc618-1f52-410e-908c-34360e246b7f-119ce7ca.jpg",
-      "images": [
-        "images/c64cc618-1f52-410e-908c-34360e246b7f-119ce7ca.jpg"
-      ],
-      "code": "DL116"
-    },
-    {
-      "id": "3358fd51-5662-4845-9acf-d49d22b04886",
-      "name": "Colar Estrella com pérola",
-      "description": "",
-      "price": "20",
-      "category": "Colares",
-      "image": "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg",
-      "images": [
-        "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg"
-      ],
-      "code": "DL118"
-    },
-    {
-      "id": "0616a351-b929-43b7-8bef-3b34c63da1c3",
-      "name": "Colar sereia com estrela do mar",
-      "description": "",
-      "price": "20",
-      "category": "Colares",
-      "image": "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg",
-      "images": [
-        "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg"
-      ],
-      "code": "DL119"
-    },
-    {
-      "id": "bbba0bd1-b5ba-436a-81bc-8d5647de0f49",
-      "name": "Trio de brincos transparente",
-      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
-      "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
-      "image": "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg",
-      "images": [
-        "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg"
-      ],
-      "code": "DL117"
-    },
-    {
       "id": "7091fb4a-6052-4906-81ce-d4700bbfea65",
       "name": "Brinco verde",
       "description": "",
@@ -1535,6 +1439,30 @@
       "code": "DL125"
     },
     {
+      "id": "3358fd51-5662-4845-9acf-d49d22b04886",
+      "name": "Colar Estrella com pérola",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg",
+      "images": [
+        "images/3358fd51-5662-4845-9acf-d49d22b04886-ecc44ce2.jpg"
+      ],
+      "code": "DL118"
+    },
+    {
+      "id": "0616a351-b929-43b7-8bef-3b34c63da1c3",
+      "name": "Colar sereia com estrela do mar",
+      "description": "",
+      "price": "20",
+      "category": "Colares",
+      "image": "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg",
+      "images": [
+        "images/0616a351-b929-43b7-8bef-3b34c63da1c3-ed8f4132.jpg"
+      ],
+      "code": "DL119"
+    },
+    {
       "id": "a3e9c8b1-b7d7-47c4-aca3-ac9278545348",
       "name": "Brinco amarelo",
       "description": "",
@@ -1545,6 +1473,78 @@
         "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg"
       ],
       "code": "DL126"
+    },
+    {
+      "id": "51a1c03f-9bfa-4540-ba82-45b13390206c",
+      "name": "Trio de brincos preto",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg",
+      "images": [
+        "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg"
+      ],
+      "code": "DL112"
+    },
+    {
+      "id": "5b61aa85-5811-4757-a8d9-28dd3a8d303b",
+      "name": "Trio de brincos lilàs",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg",
+      "images": [
+        "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg"
+      ],
+      "code": "DL113"
+    },
+    {
+      "id": "f0048083-1259-49da-9d33-debe69b64598",
+      "name": "Trio de brincos Azul claro",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/f0048083-1259-49da-9d33-debe69b64598-c1273748.jpg",
+      "images": [
+        "images/f0048083-1259-49da-9d33-debe69b64598-c1273748.jpg"
+      ],
+      "code": "DL114"
+    },
+    {
+      "id": "9a9b3f83-ded7-41d0-a742-ca99b67d26df",
+      "name": "Trio de brincos vermelho",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg",
+      "images": [
+        "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg"
+      ],
+      "code": "DL115"
+    },
+    {
+      "id": "c64cc618-1f52-410e-908c-34360e246b7f",
+      "name": "Trio de brincos rosa",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/c64cc618-1f52-410e-908c-34360e246b7f-119ce7ca.jpg",
+      "images": [
+        "images/c64cc618-1f52-410e-908c-34360e246b7f-119ce7ca.jpg"
+      ],
+      "code": "DL116"
+    },
+    {
+      "id": "bbba0bd1-b5ba-436a-81bc-8d5647de0f49",
+      "name": "Trio de brincos transparente",
+      "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
+      "price": "7.00",
+      "category": "Brincos Pedras e miçangas",
+      "image": "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg",
+      "images": [
+        "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg"
+      ],
+      "code": "DL117"
     },
     {
       "id": "71a61a9c-a295-4f58-a789-bb9d0d7bfa77",

@@ -1786,6 +1786,18 @@
         "images/9910fa2d-b5bd-4e6f-a72e-02dca4f4a20e-fc9425b1.jpg"
       ],
       "code": "DL146"
+    },
+    {
+      "id": "bebba8de-85e4-47ab-a6f7-8a6de5b133a7",
+      "name": "Enfeite \"Que a felicidade vire rotina\"",
+      "description": "",
+      "price": "19.90",
+      "category": "Enfeites",
+      "image": "images/bebba8de-85e4-47ab-a6f7-8a6de5b133a7-061c7219.jpg",
+      "images": [
+        "images/bebba8de-85e4-47ab-a6f7-8a6de5b133a7-061c7219.jpg"
+      ],
+      "code": "DL147"
     }
   ],
   "pinnedCategories": [
@@ -1797,5 +1809,5 @@
     "Colares cute fio preto/ miçangas": "infantil",
     "Enfeites": "novidade"
   },
-  "nextCode": 147
+  "nextCode": 148
 }

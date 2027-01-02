@@ -2995,9 +2995,9 @@
       "code": "DL145",
       "photoAdjust": {
         "images/312cf97b-8a7a-473a-ae1b-332f14abdc9a-cf2bb753.jpg": [
-          1,
-          0,
-          0,
+          1.346,
+          -0.007,
+          0.041,
           "#8e784e"
         ]
       }

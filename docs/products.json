@@ -10,7 +10,7 @@
     "interestTemplate": "Olá! Tenho interesse no produto:\n*{nome}*{preco}\nEle ainda está disponível?"
   },
   "categories": [
-    "Brincos Pedras e miçangas",
+    "Brincos",
     "Colares",
     "Conjuntos",
     "Enfeites",
@@ -1652,7 +1652,7 @@
       "name": "Brinco àgata vermelha",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/138c5069-caa3-4b72-8495-dbfe8552eab8-38a244bc.jpg",
       "images": [
         "images/138c5069-caa3-4b72-8495-dbfe8552eab8-38a244bc.jpg"
@@ -1673,7 +1673,7 @@
       "name": "Brinco àgata vermelha 8mm",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg",
       "images": [
         "images/cc3ad796-c5c4-4dc6-90e0-1dbb864b0f88-fc85cdbc.jpg"
@@ -1694,7 +1694,7 @@
       "name": "Brinco cristal 8mm",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg",
       "images": [
         "images/b56bd797-65c0-4cce-be61-961c33dd2d8e-9376c0bd.jpg"
@@ -1715,7 +1715,7 @@
       "name": "Brinco howlita branca",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg",
       "images": [
         "images/e2dc280c-2361-42f6-968a-0cfced3c4530-f36b79bb.jpg"
@@ -1736,7 +1736,7 @@
       "name": "Brinco jade verde",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg",
       "images": [
         "images/04dab7fc-0b78-4377-99ef-c27ef87834e5-86151f17.jpg"
@@ -1757,7 +1757,7 @@
       "name": "Brinco olho de tiger 8mm",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg",
       "images": [
         "images/56ab9602-ce8e-4083-bd52-f7a575c7b511-077a0fd8.jpg"
@@ -1778,7 +1778,7 @@
       "name": "Brinco ônix 8mm",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg",
       "images": [
         "images/21fbad0a-7dd6-4d6c-849b-589e199b9f83-329bdb05.jpg"
@@ -1799,7 +1799,7 @@
       "name": "Brinco pedra da lua",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg",
       "images": [
         "images/86dccd42-b24a-4b34-a825-504c465c2f04-98d0717a.jpg"
@@ -1820,7 +1820,7 @@
       "name": "Brinco quartzo Rosa 6mm",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg",
       "images": [
         "images/620b68a9-24a5-4ab5-afa2-e3a55d733921-2064aa3e.jpg"
@@ -1841,7 +1841,7 @@
       "name": "Brinco rodonita 8mm",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg",
       "images": [
         "images/c191b087-093d-4a62-b6e1-62246f6e1a69-e3d671c8.jpg"
@@ -1862,7 +1862,7 @@
       "name": "Brinco agata pink",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg",
       "images": [
         "images/c87c0e31-fbd7-4223-9b29-15e639a37e99-e5ff6da3.jpg"
@@ -1883,7 +1883,7 @@
       "name": "Brinco amarelo",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg",
       "images": [
         "images/a3e9c8b1-b7d7-47c4-aca3-ac9278545348-80fc1815.jpg"
@@ -1904,7 +1904,7 @@
       "name": "Brinco azul claro",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg",
       "images": [
         "images/4510c883-ba8a-4899-a5ce-348b703c8a32-9bf64403.jpg"
@@ -2321,7 +2321,7 @@
       "name": "Brinco Azul com entremeio brilho",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/f01f632a-fa9d-4b6a-8e54-565228bdd4b7-ac511984.jpg",
       "images": [
         "images/f01f632a-fa9d-4b6a-8e54-565228bdd4b7-ac511984.jpg"
@@ -2342,7 +2342,7 @@
       "name": "Brinco Azul escuro",
       "description": "",
       "price": "20",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg",
       "images": [
         "images/5651b7dc-8480-4a55-9b44-5fd408ebe892-e10c4c61.jpg"
@@ -2363,7 +2363,7 @@
       "name": "Brinco Cristal transparente",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg",
       "images": [
         "images/56c689cb-7e60-4b62-8c9c-dca5058dcde4-7cd17bf4.jpg"
@@ -2384,7 +2384,7 @@
       "name": "Brinco Cristal vermelho",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg",
       "images": [
         "images/92fb1499-e4e5-4c6b-ab51-d148c863f82f-7dc49600.jpg"
@@ -2405,7 +2405,7 @@
       "name": "Brinco rosa",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg",
       "images": [
         "images/fdde1b4d-a54f-4a3b-94b2-b8148cac703f-b5888115.jpg"
@@ -2426,7 +2426,7 @@
       "name": "Brinco rosa com entremeio brilho",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg",
       "images": [
         "images/6c0c9680-d42e-429f-b9fc-e94778efed50-e256ff5d.jpg"
@@ -2487,7 +2487,7 @@
       "name": "Brinco verde",
       "description": "",
       "price": "15",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg",
       "images": [
         "images/7091fb4a-6052-4906-81ce-d4700bbfea65-5c4583da.jpg"
@@ -2507,7 +2507,7 @@
       "name": "Trio de brincos Azul claro",
       "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
       "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/f0048083-1259-49da-9d33-debe69b64598-c1273748.jpg",
       "images": [
         "images/f0048083-1259-49da-9d33-debe69b64598-c1273748.jpg"
@@ -2527,7 +2527,7 @@
       "name": "Trio de brincos lilàs",
       "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
       "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg",
       "images": [
         "images/5b61aa85-5811-4757-a8d9-28dd3a8d303b-d4338845.jpg"
@@ -2547,7 +2547,7 @@
       "name": "Trio de brincos preto",
       "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
       "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg",
       "images": [
         "images/51a1c03f-9bfa-4540-ba82-45b13390206c-18ae61dd.jpg"
@@ -2567,7 +2567,7 @@
       "name": "Trio de brincos rosa",
       "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
       "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/c64cc618-1f52-410e-908c-34360e246b7f-119ce7ca.jpg",
       "images": [
         "images/c64cc618-1f52-410e-908c-34360e246b7f-119ce7ca.jpg"
@@ -2587,7 +2587,7 @@
       "name": "Trio de brincos transparente",
       "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
       "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg",
       "images": [
         "images/bbba0bd1-b5ba-436a-81bc-8d5647de0f49-e0d1f6b5.jpg"
@@ -2607,7 +2607,7 @@
       "name": "Trio de brincos vermelho",
       "description": "Delicado, elegante e versátil! O trio de brincos ponto de luz possui pedras facetadas e acabamento prateado, trazendo um toque de brilho para qualquer ocasião.\r\n\r\nIdeal para usar individualmente ou combinar no primeiro, segundo e terceiro furo.\r\n\r\n• Contém 3 pares de brincos em tamanhos diferentes.\r\n• Material: bijuteria.\r\n• Cores disponíveis: transparente, rosa, azul, vermelho, lilás e preto.\r\n\r\nCuidados: evite o contato com água, perfumes e cremes para preservar a beleza das peças.",
       "price": "7.00",
-      "category": "Brincos Pedras e miçangas",
+      "category": "Brincos",
       "image": "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg",
       "images": [
         "images/9a9b3f83-ded7-41d0-a742-ca99b67d26df-7fc94fc3.jpg"
@@ -3091,7 +3091,7 @@
     }
   ],
   "pinnedCategories": [
-    "Brincos Pedras e miçangas",
+    "Brincos",
     "Colares",
     "Conjuntos"
   ],
@@ -3101,10 +3101,10 @@
   },
   "nextCode": 150,
   "hiddenCategories": [
-    "Brincos Pedras e miçangas"
+    "Brincos"
   ],
   "subcategories": {
-    "Brincos Pedras e miçangas": [
+    "Brincos": [
       "Pedras naturais",
       "Miçangas",
       "Fofos"
